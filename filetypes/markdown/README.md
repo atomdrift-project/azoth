@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `markdown` slice of the locked test partition: 11 malware / 19,391 benign (19,402 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `markdown` slice of the locked test partition: 31 malware / 28,899 benign (28,930 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.355560 | 0.852406 | 0.166667 | 9.09% | - |
+| 0.292877 | 0.925786 | 0.324324 | 19.35% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `markdo
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.399154 | 0.867188 | 0.166667 | 9.09% | 0.0005 | — |
+| 0.257060 | 0.890256 | 0.324324 | 19.35% | 0.0010 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -28,15 +28,15 @@ Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero ob
 
 ## Routing
 
-Files matching `markdown` are scored by `filetypes/markdown`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
+Files matching `markdown` are scored by `filegroups/documents`, `filetypes/markdown`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
 
 ## Training
 
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 116,866 (51 mal / 116,815 ben) |
-| Feature spec | 1491 features (`route_specific`) |
+| Train rows | 173,002 (56 mal / 172,946 ben) |
+| Feature spec | 1657 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

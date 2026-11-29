@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `jpeg` slice of the locked test partition: 172 malware / 5,675 benign (5,847 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `jpeg` slice of the locked test partition: 128 malware / 5,093 benign (5,221 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.463403 | 0.841169 | 0.504274 | 34.30% | - |
+| 0.634409 | 0.880238 | 0.729064 | 57.81% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `jpeg` 
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.831191 | 0.992852 | 0.422018 | 26.74% | 0.0114 | — |
+| 0.936878 | 0.997397 | 0.693878 | 53.12% | 0.0057 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -28,14 +28,14 @@ Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero ob
 
 ## Routing
 
-Files matching `jpeg` are scored by `filegroups/historical_filegroups_media_frozen`, `filegroups/historical_filetypes_jpeg_frozen`, `filegroups/media`, `filetypes/jpeg`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
+Files matching `jpeg` are scored by `filegroups/historical_filegroups_media_frozen`, `filegroups/historical_filetypes_jpeg_frozen`, `filegroups/images`, `filetypes/jpeg`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
 
 ## Training
 
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 35,458 (864 mal / 34,594 ben) |
+| Train rows | 31,400 (880 mal / 30,520 ben) |
 | Feature spec | 351 features (`accepted_pinned`) |
 | n_estimators | 300 |
 | num_leaves | 128 |

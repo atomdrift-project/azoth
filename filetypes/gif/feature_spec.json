@@ -1,9 +1,10 @@
 {
   "version": 20,
   "abi_version": 20,
-  "feature_layout_hash": "6b245fd387aef2b688552f7a4152e72be197893ffd91cc23b475ab9225685200",
+  "feature_layout_hash": "bc7e560d2eb9257b51a36d8d3b86ef07c56b6e28df3a5c2ba44b054c155ea634",
   "presence_vocab": [
     "metadata",
+    "metadata/encoded-payload",
     "metadata/file",
     "metadata/file/format",
     "metadata/file/magic",
@@ -29,7 +30,8 @@
     "Md",
     "Md(Pa)",
     "MdTh",
-    "O(As)MdTh"
+    "O(As)MdTh",
+    "O(C)H(Db)Md"
   ],
   "bigram_vocab": [
     "metadata/file/format/media + micro-behaviors/data/embedded/payload/media",
@@ -48,7 +50,8 @@
     "MdPa"
   ],
   "rare_element_vocab": [
-    "O(As)MdTh"
+    "O(As)MdTh",
+    "O(C)H(Db)Md"
   ],
   "trigram_vocab": [
     "metadata/file/format/media + micro-behaviors/data/embedded/payload/media + objectives/command-and-control/backdoor/webshell/embedded",
@@ -66,14 +69,20 @@
     "media_stowaway_entropy",
     "media_trailing_bytes"
   ],
-  "crit_unigram_vocab": [],
+  "crit_unigram_vocab": [
+    "h:objectives"
+  ],
   "crit_bigram_vocab": [
     "h:objectives + h:objectives/command-and-control",
     "n:objectives + n:objectives/anti-static"
   ],
   "crit_trigram_vocab": [],
-  "attack_bigram_vocab": [],
-  "attack_trigram_vocab": [],
+  "attack_bigram_vocab": [
+    "T1027.009 + T1027.009,T1505.003"
+  ],
+  "attack_trigram_vocab": [
+    "T1027.009 + T1027.009,T1505.003 + T1505.003"
+  ],
   "mbc_bigram_vocab": [],
   "mbc_trigram_vocab": [],
   "tiered_bigram_vocab": [
@@ -165,6 +174,7 @@
   "base_feature_abi": null,
   "feature_names": [
     "present:metadata",
+    "present:metadata/encoded-payload",
     "present:metadata/file",
     "present:metadata/file/format",
     "present:metadata/file/magic",
@@ -183,6 +193,7 @@
     "present:third_party/SigBase",
     "present:third_party/SigBase/SUSP",
     "maxcrit:metadata",
+    "maxcrit:metadata/encoded-payload",
     "maxcrit:metadata/file",
     "maxcrit:metadata/file/format",
     "maxcrit:metadata/file/magic",
@@ -257,8 +268,11 @@
     "agg:attack_tactic_count",
     "agg:mbc_behavior_count",
     "agg:has_attack_and_objective",
+    "crit:h:objectives",
     "critbi:h:objectives + h:objectives/command-and-control",
     "critbi:n:objectives + n:objectives/anti-static",
+    "atkbi:T1027.009 + T1027.009,T1505.003",
+    "atktri:T1027.009 + T1027.009,T1505.003 + T1505.003",
     "ext:third_party_max_crit",
     "ext:third_party_count",
     "ext:well_known_max_crit",
@@ -306,6 +320,7 @@
     "elements:Md(Pa)",
     "elements:MdTh",
     "elements:O(As)MdTh",
+    "elements:O(C)H(Db)Md",
     "formula:skeleton_len",
     "formula:unique_elements",
     "formula:complexity_ratio",
@@ -392,6 +407,7 @@
     "ghost:metadata/package/testing",
     "skeleton:MdPa",
     "rare:O(As)MdTh",
+    "rare:O(C)H(Db)Md",
     "struct:packaged_capability",
     "struct:mtime_range_hours",
     "struct:mtime_std_dev_hours",
@@ -432,7 +448,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 267,
+  "total_features": 274,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

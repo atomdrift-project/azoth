@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `mp3` slice of the locked test partition: 22 malware / 54 benign (76 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `mp3` slice of the locked test partition: 19 malware / 79 benign (98 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 1.000000 | 1.000000 | 0.871795 | 77.27% | - |
+| 1.000000 | 1.000000 | 0.974359 | 100.00% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `mp3` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.967703 | 0.975168 | 0.000000 | 0.00% | 0.0132 | — |
+| 1.000000 | 1.000000 | 1.000000 | 100.00% | 0.0116 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -28,15 +28,15 @@ Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero ob
 
 ## Routing
 
-Files matching `mp3` are scored by `filegroups/media`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
+Files matching `mp3` are scored by `filegroups/audio`, `filetypes/mp3`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
 
 ## Training
 
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 415 (139 mal / 276 ben) |
-| Feature spec | 217 features (`route_specific`) |
+| Train rows | 553 (109 mal / 444 ben) |
+| Feature spec | 205 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

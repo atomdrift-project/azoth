@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `ico` slice of the locked test partition: 29 malware / 106 benign (135 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `ico` slice of the locked test partition: 12 malware / 124 benign (136 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.967589 | 0.969421 | 0.884615 | 79.31% | - |
+| 1.000000 | 1.000000 | 0.923077 | 100.00% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `ico` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.967589 | 0.969421 | 0.884615 | 79.31% | 0.0256 | — |
+| 1.000000 | 1.000000 | 0.923077 | 100.00% | 0.0932 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -28,15 +28,15 @@ Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero ob
 
 ## Routing
 
-Files matching `ico` are scored by `filetypes/ico`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
+Files matching `ico` are scored by `filegroups/images`, `filetypes/ico`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
 
 ## Training
 
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 826 (173 mal / 653 ben) |
-| Feature spec | 194 features (`route_specific`) |
+| Train rows | 836 (147 mal / 689 ben) |
+| Feature spec | 177 features (`route_specific`) |
 | n_estimators | 250 |
 | num_leaves | 96 |
 | max_depth | 12 |

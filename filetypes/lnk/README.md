@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `lnk` slice of the locked test partition: 577 malware / 154 benign (731 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `lnk` slice of the locked test partition: 546 malware / 154 benign (700 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.999508 | 0.998154 | 0.979700 | 96.19% | - |
+| 0.999668 | 0.998799 | 0.990775 | 98.35% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `lnk` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.998400 | 0.994227 | 0.741549 | 58.93% | 0.1019 | — |
+| 0.998956 | 0.996170 | 0.684337 | 52.01% | 0.0766 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -28,15 +28,15 @@ Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero ob
 
 ## Routing
 
-Files matching `lnk` are scored by `filegroups/filetypes_lnk_oct26`, `filegroups/lnk_general_layout_recovery`, `filegroups/lnk_recovered`, `filetypes/lnk`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
+Files matching `lnk` are scored by `filegroups/config`, `filegroups/filetypes_lnk_oct26`, `filegroups/lnk_general_layout_recovery`, `filegroups/lnk_recovered`, `filetypes/lnk`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
 
 ## Training
 
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 3,797 (2,890 mal / 907 ben) |
-| Feature spec | 507 features (`route_specific`) |
+| Train rows | 3,537 (2,636 mal / 901 ben) |
+| Feature spec | 544 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 128 |
 | max_depth | 12 |

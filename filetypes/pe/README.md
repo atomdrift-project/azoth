@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `pe` slice of the locked test partition: 205,788 malware / 33,895 benign (239,683 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `pe` slice of the locked test partition: 197,463 malware / 31,799 benign (229,262 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.999916 | 0.999501 | 0.905780 | 82.78% | - |
+| 0.999954 | 0.999721 | 0.846288 | 73.35% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `pe` sl
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.999968 | 0.999808 | 0.828991 | 70.79% | 0.0056 | PR +0.001668 / ROC +0.001608 |
+| 0.999973 | 0.999842 | 0.442014 | 28.37% | 0.0037 | PR +0.001673 / ROC +0.001642 |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `pe` are scored by `filegroups/native`, `filegroups/native_previo
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 1,453,675 (1,250,308 mal / 203,367 ben) |
-| Feature spec | 76244 features (`route_specific`) |
+| Train rows | 1,370,144 (1,178,423 mal / 191,721 ben) |
+| Feature spec | 93316 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

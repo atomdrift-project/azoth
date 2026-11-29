@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `chm` slice of the locked test partition: 47 malware / 17 benign (64 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `chm` slice of the locked test partition: 37 malware / 13 benign (50 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.982260 | 0.947434 | 0.259259 | 14.89% | - |
+| 0.995195 | 0.983368 | 0.279070 | 16.22% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `chm` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.994042 | 0.982478 | 0.000000 | 0.00% | 0.0671 | — |
+| 0.999289 | 0.997921 | 0.000000 | 0.00% | 0.0647 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -28,15 +28,15 @@ Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero ob
 
 ## Routing
 
-Files matching `chm` are scored by `filegroups/archive`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
+Files matching `chm` are scored by `filegroups/archives`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
 
 ## Training
 
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 253 (188 mal / 65 ben) |
-| Feature spec | 4681 features (`route_specific`) |
+| Train rows | 254 (182 mal / 72 ben) |
+| Feature spec | 6693 features (`route_specific`) |
 | n_estimators | 200 |
 | num_leaves | 16 |
 | max_depth | 6 |

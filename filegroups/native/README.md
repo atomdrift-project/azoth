@@ -1,12 +1,12 @@
 # `filegroup/native`
 
-LightGBM specialist for `elf`, `macho`, `pe`. Member of the Azoth routed ensemble; bundle root: [../..](../..).
+LightGBM specialist for `elf`, `macho`, `ne`, `pe`, `static-lib`. Member of the Azoth routed ensemble; bundle root: [../..](../..).
 
 Level labels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): L0 allows zero observed calibration FPs; L1 allows one; L25 adds an estimated 24 FP/100M beyond the initial FP.
 
 ## Performance
 
-Training-time benchmark only (no test-partition rows for `native`). ROC 0.999840, PR 0.999893, F1 0.9963 on 383,453 rows (231,271 mal / 152,182 ben).
+Training-time benchmark only (no test-partition rows for `native`). ROC 0.999893, PR 0.999932, F1 0.9974 on 363,057 rows (222,722 mal / 140,335 ben).
 
 ## Routing
 
@@ -17,8 +17,8 @@ Files matching `native` are scored by none. The ensemble's decisions apply the s
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 2,316,903 (1,402,592 mal / 914,311 ben) |
-| Feature spec | 4228 features (`route_specific`) |
+| Train rows | 2,178,794 (1,332,959 mal / 845,835 ben) |
+| Feature spec | 3879 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

@@ -1,16 +1,16 @@
 # `filetype/c`
 
-LightGBM specialist for `c`. Member of the Azoth routed ensemble; bundle root: [../..](../..).
+LightGBM specialist for `c`, `cpp`. Member of the Azoth routed ensemble; bundle root: [../..](../..).
 
 Level labels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): L0 allows zero observed calibration FPs; L1 allows one; L25 adds an estimated 24 FP/100M beyond the initial FP.
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `c` slice of the locked test partition: 2,099 malware / 221,858 benign (223,957 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `c` slice of the locked test partition: 1,881 malware / 200,839 benign (202,720 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.858815 | 0.996153 | 0.556072 | 39.92% | - |
+| 0.918915 | 0.998044 | 0.617474 | 44.71% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `c` sli
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.838521 | 0.995062 | 0.499131 | 34.21% | 0.0048 | — |
+| 0.909438 | 0.996573 | 0.498604 | 33.23% | 0.0033 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `c` are scored by `filegroups/source`, `filetypes/c`, `general`. 
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 1,344,517 (14,228 mal / 1,330,289 ben) |
-| Feature spec | 1709 features (`route_specific`) |
+| Train rows | 1,217,758 (12,652 mal / 1,205,106 ben) |
+| Feature spec | 1700 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

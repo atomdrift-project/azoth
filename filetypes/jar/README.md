@@ -1,16 +1,16 @@
 # `filetype/jar`
 
-LightGBM specialist for `jar`. Member of the Azoth routed ensemble; bundle root: [../..](../..).
+LightGBM specialist for `ear`, `jar`, `war`. Member of the Azoth routed ensemble; bundle root: [../..](../..).
 
 Level labels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): L0 allows zero observed calibration FPs; L1 allows one; L25 adds an estimated 24 FP/100M beyond the initial FP.
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `jar` slice of the locked test partition: 485 malware / 5,252 benign (5,737 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `jar` slice of the locked test partition: 546 malware / 4,292 benign (4,838 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.966046 | 0.996212 | 0.923077 | 90.31% | - |
+| 0.988474 | 0.998511 | 0.917073 | 86.08% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `jar` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.972908 | 0.997354 | 0.883721 | 82.27% | 0.0096 | — |
+| 0.991473 | 0.998902 | 0.863636 | 76.56% | 0.0066 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -28,15 +28,15 @@ Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero ob
 
 ## Routing
 
-Files matching `jar` are scored by `filegroups/archive`, `filetypes/jar`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
+Files matching `jar` are scored by `filegroups/archives`, `filetypes/jar`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
 
 ## Training
 
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 34,429 (3,022 mal / 31,407 ben) |
-| Feature spec | 1910 features (`route_specific`) |
+| Train rows | 29,082 (3,420 mal / 25,662 ben) |
+| Feature spec | 16139 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

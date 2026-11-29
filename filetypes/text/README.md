@@ -1,16 +1,16 @@
 # `filetype/text`
 
-LightGBM specialist for `text`. Member of the Azoth routed ensemble; bundle root: [../..](../..).
+LightGBM specialist for `ini`, `text`, `toml`. Member of the Azoth routed ensemble; bundle root: [../..](../..).
 
 Level labels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): L0 allows zero observed calibration FPs; L1 allows one; L25 adds an estimated 24 FP/100M beyond the initial FP.
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `text` slice of the locked test partition: 801 malware / 63,621 benign (64,422 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `text` slice of the locked test partition: 1,288 malware / 67,645 benign (68,933 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.870752 | 0.992392 | 0.401990 | 25.22% | - |
+| 0.936120 | 0.997729 | 0.580011 | 41.23% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `text` 
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.868156 | 0.992176 | 0.211817 | 11.86% | 0.0096 | — |
+| 0.949844 | 0.998589 | 0.476359 | 31.36% | 0.0073 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -28,15 +28,15 @@ Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero ob
 
 ## Routing
 
-Files matching `text` are scored by `filegroups/text_retained_hnm_recovery`, `filetypes/text`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
+Files matching `text` are scored by `filegroups/text`, `filegroups/text_retained_hnm_recovery`, `filetypes/text`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
 
 ## Training
 
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 386,236 (4,524 mal / 381,712 ben) |
-| Feature spec | 6474 features (`route_specific`) |
+| Train rows | 412,305 (7,425 mal / 404,880 ben) |
+| Feature spec | 10012 features (`route_specific`) |
 | n_estimators | 250 |
 | num_leaves | 96 |
 | max_depth | 12 |

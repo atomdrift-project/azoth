@@ -1,7 +1,7 @@
 {
   "schema": "azoth.model_config.v1",
   "route": "filetypes/npm",
-  "updated_at": "2026-11-14T05:10:59.356634+00:00",
+  "updated_at": "2026-11-29T01:18:47.750822+00:00",
   "train_config": {
     "learner": "azoth",
     "seed": 42,
@@ -50,6 +50,7 @@
     "COLLIMATOR_CONTEXT_KEYWORD_MIN_FREQ": "0",
     "COLLIMATOR_CONTEXT_KEYWORD_SELECTION": "inherit",
     "COLLIMATOR_CONTEXT_KEYWORD_VOCAB_MAX": "0",
+    "COLLIMATOR_CORPUS_PASS_CACHE_DIR": "out/cache/corpus-passes",
     "COLLIMATOR_CRIT_CATEGORY_NGRAMS": "1",
     "COLLIMATOR_DESCRIPTION_KEYWORDS": "0",
     "COLLIMATOR_DESCRIPTION_KEYWORD_MIN_FREQ": "0",

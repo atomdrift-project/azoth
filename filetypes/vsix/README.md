@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `vsix` slice of the locked test partition: 28 malware / 794 benign (822 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `vsix` slice of the locked test partition: 31 malware / 1,037 benign (1,068 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.935627 | 0.988170 | 0.880000 | 78.57% | - |
+| 0.893384 | 0.983824 | 0.877193 | 80.65% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `vsix` 
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.947575 | 0.989070 | 0.880000 | 78.57% | 0.0054 | — |
+| 0.896678 | 0.986237 | 0.877193 | 80.65% | 0.0061 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -28,14 +28,14 @@ Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero ob
 
 ## Routing
 
-Files matching `vsix` are scored by `filegroups/archive`, `filetypes/vsix`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
+Files matching `vsix` are scored by `filegroups/archives`, `filetypes/vsix`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
 
 ## Training
 
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 6,071 (121 mal / 5,950 ben) |
+| Train rows | 6,258 (151 mal / 6,107 ben) |
 | Feature spec | 50111 features (`accepted_pinned`) |
 | n_estimators | 400 |
 | num_leaves | 96 |

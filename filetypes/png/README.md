@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `png` slice of the locked test partition: 959 malware / 68,484 benign (69,443 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `png` slice of the locked test partition: 1,073 malware / 55,282 benign (56,355 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.942462 | 0.992829 | 0.662509 | 49.84% | - |
+| 0.988733 | 0.999705 | 0.888660 | 80.34% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `png` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.956928 | 0.998065 | 0.272072 | 15.75% | 0.0022 | — |
+| 0.992066 | 0.999819 | 0.801787 | 66.92% | 0.0013 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -28,15 +28,15 @@ Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero ob
 
 ## Routing
 
-Files matching `png` are scored by `filegroups/media`, `filegroups/png_general_layout_recovery`, `filegroups/png_retained_hnm_recovery`, `filetypes/png`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
+Files matching `png` are scored by `filegroups/images`, `filegroups/png_general_layout_recovery`, `filegroups/png_retained_hnm_recovery`, `filetypes/png`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
 
 ## Training
 
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 413,842 (5,868 mal / 407,974 ben) |
-| Feature spec | 572 features (`route_specific`) |
+| Train rows | 337,534 (6,756 mal / 330,778 ben) |
+| Feature spec | 601 features (`route_specific`) |
 | n_estimators | 250 |
 | num_leaves | 96 |
 | max_depth | 12 |

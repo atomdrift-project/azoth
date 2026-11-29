@@ -1,9 +1,10 @@
 {
   "version": 20,
   "abi_version": 20,
-  "feature_layout_hash": "b85e835f6828a430c5fb3523ac3e7b5cc25f9b513530feeffb7ea4162aea2744",
+  "feature_layout_hash": "2d3a94a81c048260c7e6d9bd7359739eb7c4c019afda07a3134c5ef5d1c4946a",
   "presence_vocab": [
     "metadata",
+    "metadata/encoded-payload",
     "metadata/file",
     "metadata/file/format",
     "metadata/package",
@@ -23,6 +24,7 @@
     "metadata/file/format/media + objectives/evasion/masquerade/extension-mismatch"
   ],
   "ghost_vocab": [
+    "metadata/encoded-payload",
     "metadata/package",
     "metadata/package/testing"
   ],
@@ -45,13 +47,10 @@
   ],
   "crit_unigram_vocab": [
     "h:objectives",
-    "h:objectives/evasion",
-    "s:objectives",
-    "s:objectives/evasion"
+    "h:objectives/evasion"
   ],
   "crit_bigram_vocab": [
-    "h:objectives + h:objectives/evasion",
-    "s:objectives + s:objectives/evasion"
+    "h:objectives + h:objectives/evasion"
   ],
   "crit_trigram_vocab": [],
   "attack_bigram_vocab": [],
@@ -73,19 +72,7 @@
     "h:objectives/evasion/masquerade + n:metadata/file/format",
     "n:metadata + n:metadata/file",
     "n:metadata + n:metadata/file/format",
-    "n:metadata + s:objectives",
-    "n:metadata + s:objectives/evasion",
-    "n:metadata + s:objectives/evasion/masquerade",
-    "n:metadata/file + n:metadata/file/format",
-    "n:metadata/file + s:objectives",
-    "n:metadata/file + s:objectives/evasion",
-    "n:metadata/file + s:objectives/evasion/masquerade",
-    "n:metadata/file/format + s:objectives",
-    "n:metadata/file/format + s:objectives/evasion",
-    "n:metadata/file/format + s:objectives/evasion/masquerade",
-    "s:objectives + s:objectives/evasion",
-    "s:objectives + s:objectives/evasion/masquerade",
-    "s:objectives/evasion + s:objectives/evasion/masquerade"
+    "n:metadata/file + n:metadata/file/format"
   ],
   "tiered_trigram_vocab": [],
   "tiered_quadgram_vocab": [],
@@ -105,6 +92,7 @@
   "base_feature_abi": null,
   "feature_names": [
     "present:metadata",
+    "present:metadata/encoded-payload",
     "present:metadata/file",
     "present:metadata/file/format",
     "present:metadata/package",
@@ -113,6 +101,7 @@
     "present:objectives/evasion",
     "present:objectives/evasion/masquerade",
     "maxcrit:metadata",
+    "maxcrit:metadata/encoded-payload",
     "maxcrit:metadata/file",
     "maxcrit:metadata/file/format",
     "maxcrit:metadata/package",
@@ -179,10 +168,7 @@
     "agg:has_attack_and_objective",
     "crit:h:objectives",
     "crit:h:objectives/evasion",
-    "crit:s:objectives",
-    "crit:s:objectives/evasion",
     "critbi:h:objectives + h:objectives/evasion",
-    "critbi:s:objectives + s:objectives/evasion",
     "ext:third_party_max_crit",
     "ext:third_party_count",
     "ext:well_known_max_crit",
@@ -249,19 +235,8 @@
     "tierbi:h:objectives/evasion/masquerade + n:metadata/file/format",
     "tierbi:n:metadata + n:metadata/file",
     "tierbi:n:metadata + n:metadata/file/format",
-    "tierbi:n:metadata + s:objectives",
-    "tierbi:n:metadata + s:objectives/evasion",
-    "tierbi:n:metadata + s:objectives/evasion/masquerade",
     "tierbi:n:metadata/file + n:metadata/file/format",
-    "tierbi:n:metadata/file + s:objectives",
-    "tierbi:n:metadata/file + s:objectives/evasion",
-    "tierbi:n:metadata/file + s:objectives/evasion/masquerade",
-    "tierbi:n:metadata/file/format + s:objectives",
-    "tierbi:n:metadata/file/format + s:objectives/evasion",
-    "tierbi:n:metadata/file/format + s:objectives/evasion/masquerade",
-    "tierbi:s:objectives + s:objectives/evasion",
-    "tierbi:s:objectives + s:objectives/evasion/masquerade",
-    "tierbi:s:objectives/evasion + s:objectives/evasion/masquerade",
+    "ghost:metadata/encoded-payload",
     "ghost:metadata/package",
     "ghost:metadata/package/testing",
     "rare:O(Er)Md",
@@ -298,7 +273,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 193,
+  "total_features": 181,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

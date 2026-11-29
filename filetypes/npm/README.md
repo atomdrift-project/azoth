@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `npm` slice of the locked test partition: 3,679 malware / 45,910 benign (49,589 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `npm` slice of the locked test partition: 4,006 malware / 85,581 benign (89,587 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.972783 | 0.994365 | 0.849555 | 73.91% | - |
+| 0.946580 | 0.989054 | 0.778354 | 63.73% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `npm` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.976356 | 0.995698 | 0.811370 | 68.28% | 0.0084 | — |
+| 0.965396 | 0.993569 | 0.655405 | 48.74% | 0.0067 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -28,14 +28,14 @@ Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero ob
 
 ## Routing
 
-Files matching `npm` are scored by `filegroups/archive`, `filegroups/archive_oct31`, `filegroups/filegroups_archive_oct26`, `filegroups/filetypes_npm_oct26`, `filegroups/npm_benign_weight_recovery`, `filegroups/npm_general_layout_recovery`, `filegroups/npm_new_training_recovery`, `filegroups/npm_retained_hnm_recovery`, `filegroups/npm_six_seed_complement`, `filetypes/npm`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
+Files matching `npm` are scored by `filegroups/archive_oct31`, `filegroups/archives`, `filegroups/filegroups_archive_oct26`, `filegroups/filetypes_npm_oct26`, `filegroups/npm_benign_weight_recovery`, `filegroups/npm_general_layout_recovery`, `filegroups/npm_new_training_recovery`, `filegroups/npm_retained_hnm_recovery`, `filegroups/npm_six_seed_complement`, `filetypes/npm`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
 
 ## Training
 
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 303,379 (20,917 mal / 282,462 ben) |
+| Train rows | 517,858 (24,227 mal / 493,631 ben) |
 | Feature spec | 31846 features (`accepted_pinned`) |
 | n_estimators | 800 |
 | num_leaves | 96 |

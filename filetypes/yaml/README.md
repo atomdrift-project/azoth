@@ -1,16 +1,16 @@
 # `filetype/yaml`
 
-LightGBM specialist for `yaml`. Member of the Azoth routed ensemble; bundle root: [../..](../..).
+LightGBM specialist for `yaml`, `yml`. Member of the Azoth routed ensemble; bundle root: [../..](../..).
 
 Level labels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): L0 allows zero observed calibration FPs; L1 allows one; L25 adds an estimated 24 FP/100M beyond the initial FP.
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `yaml` slice of the locked test partition: 8 malware / 7,366 benign (7,374 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `yaml` slice of the locked test partition: 7 malware / 8,763 benign (8,770 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.274406 | 0.880210 | 0.333333 | 25.00% | - |
+| 0.441389 | 0.811879 | 0.600000 | 42.86% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `yaml` 
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.262524 | 0.699260 | 0.222222 | 12.50% | 0.0008 | — |
+| 0.429357 | 0.692362 | 0.545455 | 42.86% | 0.0007 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,7 +35,7 @@ Files matching `yaml` are scored by `filegroups/config`, `filetypes/yaml`, `gene
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 43,679 (7 mal / 43,672 ben) |
+| Train rows | 52,030 (21 mal / 52,009 ben) |
 | Feature spec | 3040 features (`accepted_pinned`) |
 | n_estimators | 250 |
 | num_leaves | 32 |

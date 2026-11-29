@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `rust` slice of the locked test partition: 59 malware / 45,706 benign (45,765 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `rust` slice of the locked test partition: 54 malware / 46,171 benign (46,225 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.388168 | 0.988111 | 0.301370 | 37.29% | - |
+| 0.674508 | 0.999169 | 0.660000 | 61.11% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `rust` 
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.202071 | 0.990741 | 0.097561 | 6.78% | 0.0039 | — |
+| 0.603285 | 0.998985 | 0.281250 | 16.67% | 0.0023 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `rust` are scored by `filegroups/source`, `filetypes/rust`, `gene
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 273,046 (1,499 mal / 271,547 ben) |
-| Feature spec | 2475 features (`route_specific`) |
+| Train rows | 274,262 (1,492 mal / 272,770 ben) |
+| Feature spec | 12864 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

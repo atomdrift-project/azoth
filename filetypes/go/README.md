@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `go` slice of the locked test partition: 1,097 malware / 32,131 benign (33,228 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `go` slice of the locked test partition: 580 malware / 33,539 benign (34,119 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.884854 | 0.983862 | 0.814308 | 70.56% | - |
+| 0.963638 | 0.995470 | 0.897460 | 82.24% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `go` sl
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.822830 | 0.979002 | 0.375462 | 23.15% | 0.0136 | — |
+| 0.926492 | 0.994955 | 0.475561 | 31.25% | 0.0037 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `go` are scored by `filegroups/filegroups_source_oct26`, `filegro
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 196,023 (7,072 mal / 188,951 ben) |
-| Feature spec | 1146 features (`route_specific`) |
+| Train rows | 201,326 (3,530 mal / 197,796 ben) |
+| Feature spec | 1207 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `powershell` slice of the locked test partition: 781 malware / 803 benign (1,584 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `powershell` slice of the locked test partition: 803 malware / 804 benign (1,607 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.995594 | 0.995303 | 0.861718 | 75.80% | - |
+| 0.998552 | 0.998490 | 0.951697 | 90.78% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `powers
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.995753 | 0.995580 | 0.706954 | 54.67% | 0.0260 | — |
+| 0.997586 | 0.997310 | 0.944809 | 89.54% | 0.0187 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `powershell` are scored by `filegroups/scripts`, `filetypes/power
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 9,666 (4,829 mal / 4,837 ben) |
-| Feature spec | 1842 features (`route_specific`) |
+| Train rows | 9,845 (4,993 mal / 4,852 ben) |
+| Feature spec | 4459 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

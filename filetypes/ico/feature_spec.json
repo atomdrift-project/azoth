@@ -1,7 +1,7 @@
 {
   "version": 20,
   "abi_version": 20,
-  "feature_layout_hash": "1bd2699346a45311ddf5865b3e57cc527d1c947dee0aa1cd0e98d1031cee2900",
+  "feature_layout_hash": "2a93ae6e5b23d715b77b020c92f3a3a0bc79e3633235a8796b8dcaaf0a7a6ce1",
   "presence_vocab": [
     "metadata",
     "metadata/file",
@@ -22,10 +22,7 @@
   "bigram_vocab": [
     "metadata/file/format/media + objectives/evasion/masquerade/extension-mismatch"
   ],
-  "ghost_vocab": [
-    "metadata/package",
-    "metadata/package/testing"
-  ],
+  "ghost_vocab": [],
   "skeleton_vocab": [
     "OErMd"
   ],
@@ -47,13 +44,10 @@
   ],
   "crit_unigram_vocab": [
     "h:objectives",
-    "h:objectives/evasion",
-    "s:objectives",
-    "s:objectives/evasion"
+    "h:objectives/evasion"
   ],
   "crit_bigram_vocab": [
-    "h:objectives + h:objectives/evasion",
-    "s:objectives + s:objectives/evasion"
+    "h:objectives + h:objectives/evasion"
   ],
   "crit_trigram_vocab": [],
   "attack_bigram_vocab": [],
@@ -75,19 +69,7 @@
     "h:objectives/evasion/masquerade + n:metadata/file/format",
     "n:metadata + n:metadata/file",
     "n:metadata + n:metadata/file/format",
-    "n:metadata + s:objectives",
-    "n:metadata + s:objectives/evasion",
-    "n:metadata + s:objectives/evasion/masquerade",
-    "n:metadata/file + n:metadata/file/format",
-    "n:metadata/file + s:objectives",
-    "n:metadata/file + s:objectives/evasion",
-    "n:metadata/file + s:objectives/evasion/masquerade",
-    "n:metadata/file/format + s:objectives",
-    "n:metadata/file/format + s:objectives/evasion",
-    "n:metadata/file/format + s:objectives/evasion/masquerade",
-    "s:objectives + s:objectives/evasion",
-    "s:objectives + s:objectives/evasion/masquerade",
-    "s:objectives/evasion + s:objectives/evasion/masquerade"
+    "n:metadata/file + n:metadata/file/format"
   ],
   "tiered_trigram_vocab": [],
   "tiered_quadgram_vocab": [],
@@ -181,10 +163,7 @@
     "agg:has_attack_and_objective",
     "crit:h:objectives",
     "crit:h:objectives/evasion",
-    "crit:s:objectives",
-    "crit:s:objectives/evasion",
     "critbi:h:objectives + h:objectives/evasion",
-    "critbi:s:objectives + s:objectives/evasion",
     "ext:third_party_max_crit",
     "ext:third_party_count",
     "ext:well_known_max_crit",
@@ -251,21 +230,7 @@
     "tierbi:h:objectives/evasion/masquerade + n:metadata/file/format",
     "tierbi:n:metadata + n:metadata/file",
     "tierbi:n:metadata + n:metadata/file/format",
-    "tierbi:n:metadata + s:objectives",
-    "tierbi:n:metadata + s:objectives/evasion",
-    "tierbi:n:metadata + s:objectives/evasion/masquerade",
     "tierbi:n:metadata/file + n:metadata/file/format",
-    "tierbi:n:metadata/file + s:objectives",
-    "tierbi:n:metadata/file + s:objectives/evasion",
-    "tierbi:n:metadata/file + s:objectives/evasion/masquerade",
-    "tierbi:n:metadata/file/format + s:objectives",
-    "tierbi:n:metadata/file/format + s:objectives/evasion",
-    "tierbi:n:metadata/file/format + s:objectives/evasion/masquerade",
-    "tierbi:s:objectives + s:objectives/evasion",
-    "tierbi:s:objectives + s:objectives/evasion/masquerade",
-    "tierbi:s:objectives/evasion + s:objectives/evasion/masquerade",
-    "ghost:metadata/package",
-    "ghost:metadata/package/testing",
     "skeleton:OErMd",
     "rare:O(Er)Md",
     "struct:packaged_capability",
@@ -301,7 +266,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 194,
+  "total_features": 177,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

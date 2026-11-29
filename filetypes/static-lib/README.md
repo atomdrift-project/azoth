@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `static-lib` slice of the locked test partition: 72 malware / 1,740 benign (1,812 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `static-lib` slice of the locked test partition: 67 malware / 1,948 benign (2,015 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.942337 | 0.995027 | 0.931507 | 94.44% | - |
+| 0.991557 | 0.999686 | 0.985075 | 98.51% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `static
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.974251 | 0.996512 | 0.949640 | 91.67% | 0.0048 | — |
+| 0.991682 | 0.999694 | 0.903226 | 83.58% | 0.0100 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -28,21 +28,21 @@ Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero ob
 
 ## Routing
 
-Files matching `static-lib` are scored by `filetypes/static-lib`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
+Files matching `static-lib` are scored by `filegroups/native`, `filetypes/static-lib`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
 
 ## Training
 
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 12,013 (1,418 mal / 10,595 ben) |
-| Feature spec | 3878 features (`route_specific`) |
+| Train rows | 13,024 (1,413 mal / 11,611 ben) |
+| Feature spec | 1057 features (`route_specific`) |
 | n_estimators | 250 |
-| num_leaves | 96 |
-| max_depth | 12 |
-| min_child_samples | 50 |
-| learning_rate | 0.05 |
-| subsample / colsample | 0.8 / 0.8 |
+| num_leaves | 16 |
+| max_depth | 6 |
+| min_child_samples | 10 |
+| learning_rate | 0.02 |
+| subsample / colsample | 0.6 / 0.8 |
 | reg_alpha / reg_lambda | 0 / 1 |
-| early_stopping_rounds | 25 |
+| early_stopping_rounds | 10 |
 | device | auto |

@@ -1,16 +1,16 @@
 # `filetype/tar`
 
-LightGBM specialist for `tar`, `tar.bz2`, `tar.gz`, `tar.xz`, `tar.zst`. Member of the Azoth routed ensemble; bundle root: [../..](../..).
+LightGBM specialist for `tar`, `tar.bz2`, `tar.gz`, `tar.xz`, `tar.zst`, `tgz`. Member of the Azoth routed ensemble; bundle root: [../..](../..).
 
 Level labels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): L0 allows zero observed calibration FPs; L1 allows one; L25 adds an estimated 24 FP/100M beyond the initial FP.
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `tar` slice of the locked test partition: 1,783 malware / 13,620 benign (15,403 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `tar` slice of the locked test partition: 3,060 malware / 19,095 benign (22,155 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.979599 | 0.996224 | 0.820851 | 69.77% | - |
+| 0.990311 | 0.997647 | 0.842760 | 73.04% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `tar` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.987455 | 0.997819 | 0.797707 | 66.35% | 0.0093 | — |
+| 0.990976 | 0.997671 | 0.693014 | 53.04% | 0.0088 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -28,15 +28,15 @@ Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero ob
 
 ## Routing
 
-Files matching `tar` are scored by `filegroups/archive`, `filegroups/filegroups_archive_oct26`, `filegroups/filetypes_tar_oct26`, `filegroups/tar_benign_weight_recovery`, `filegroups/tar_general_layout_recovery`, `filegroups/tar_retained_hnm_recovery`, `filetypes/tar`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
+Files matching `tar` are scored by `filegroups/archives`, `filegroups/filegroups_archive_oct26`, `filegroups/filetypes_tar_oct26`, `filegroups/tar_benign_weight_recovery`, `filegroups/tar_general_layout_recovery`, `filegroups/tar_retained_hnm_recovery`, `filetypes/tar`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
 
 ## Training
 
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 105,156 (19,665 mal / 85,491 ben) |
-| Feature spec | 68870 features (`route_specific`) |
+| Train rows | 133,735 (18,479 mal / 115,256 ben) |
+| Feature spec | 203619 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

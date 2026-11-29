@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `vbs` slice of the locked test partition: 1,869 malware / 551 benign (2,420 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `vbs` slice of the locked test partition: 1,852 malware / 586 benign (2,438 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.999346 | 0.997842 | 0.987369 | 98.29% | - |
+| 0.999595 | 0.998735 | 0.988076 | 98.43% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `vbs` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.999266 | 0.997667 | 0.963822 | 93.37% | 0.0141 | — |
+| 0.999316 | 0.997931 | 0.943954 | 89.58% | 0.0141 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `vbs` are scored by `filegroups/code_pooled_recovery`, `filegroup
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 14,139 (10,877 mal / 3,262 ben) |
-| Feature spec | 4146 features (`route_specific`) |
+| Train rows | 14,068 (10,617 mal / 3,451 ben) |
+| Feature spec | 5422 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

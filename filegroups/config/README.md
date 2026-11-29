@@ -1,12 +1,12 @@
 # `filegroup/config`
 
-LightGBM specialist for `ini`, `json`, `package.json`, `packagejson`, `plist`, `toml`, `xml`, `yaml`, `yml`. Member of the Azoth routed ensemble; bundle root: [../..](../..).
+LightGBM specialist for `cargo.lock`, `cargo.toml`, `cargolock`, `chrome-manifest`, `chrome_manifest`, `chromemanifest`, `composer.json`, `composer.lock`, `composerjson`, `composerlock`, `desktop-entry`, `desktop_entry`, `gemfile.lock`, `gemfilelock`, `github-actions`, `github_actions`, `githubactions`, `go.mod`, `go.sum`, `gomod`, `gosum`, `gyp`, `json`, `lnk`, `nib`, `package-lock.json`, `package.json`, `packagejson`, `pipfile.lock`, `pipfilelock`, `pkg-info`, `pkg_info`, `pkginfo`, `plist`, `pnpm-lock`, `pnpm-lock.yaml`, `pnpm.lock`, `pnpmlock`, `poetry.lock`, `poetrylock`, `pyproject.toml`, `reg`, `registry`, `requirements.txt`, `requirementstxt`, `src_info`, `srcinfo`, `systemd`, `systemd_service`, `vsix_manifest`, `vsixmanifest`, `xml`, `yaml`, `yara`, `yarn.lock`, `yarnlock`, `yml`. Member of the Azoth routed ensemble; bundle root: [../..](../..).
 
 Level labels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): L0 allows zero observed calibration FPs; L1 allows one; L25 adds an estimated 24 FP/100M beyond the initial FP.
 
 ## Performance
 
-Training-time benchmark only (no test-partition rows for `config`). ROC 0.997881, PR 0.986179, F1 0.9651 on 127,227 rows (2,924 mal / 124,303 ben).
+Training-time benchmark only (no test-partition rows for `config`). ROC 0.997773, PR 0.987165, F1 0.9645 on 131,418 rows (3,194 mal / 128,224 ben).
 
 ## Routing
 
@@ -17,8 +17,8 @@ Files matching `config` are scored by none. The ensemble's decisions apply the s
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 765,595 (20,780 mal / 744,815 ben) |
-| Feature spec | 11020 features (`route_specific`) |
+| Train rows | 789,831 (22,258 mal / 767,573 ben) |
+| Feature spec | 11231 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |
