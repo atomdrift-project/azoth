@@ -1,7 +1,7 @@
 {
   "schema": "azoth.model_config.v1",
   "route": "filetypes/cab",
-  "updated_at": "2026-11-29T08:28:08.979940+00:00",
+  "updated_at": "2026-12-02T10:08:52.327118+00:00",
   "train_config": {
     "learner": "azoth",
     "seed": 42,

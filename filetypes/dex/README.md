@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `dex` slice of the locked test partition: 23 malware / 33 benign (56 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `dex` slice of the locked test partition: 23 malware / 34 benign (57 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.987789 | 0.992095 | 0.000000 | 0.00% | - |
+| 0.992251 | 0.994885 | 0.000000 | 0.00% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `dex` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 1.000000 | 1.000000 | 0.000000 | 0.00% | 0.0091 | — |
+| 1.000000 | 1.000000 | 0.000000 | 0.00% | 0.0089 | — |
 
 ## Recall by FP level (pool-adjusted)
 

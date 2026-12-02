@@ -10,7 +10,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `msi` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.993619 | 0.964962 | 0.898361 | 81.55% | - |
+| 0.993248 | 0.962962 | 0.899428 | 81.85% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `msi` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.995545 | 0.975844 | 0.789189 | 65.18% | 0.0667 | — |
+| 0.995157 | 0.973799 | 0.769231 | 62.50% | 0.0680 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `msi` are scored by `filegroups/archives`, `filetypes/msi`, `gene
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 4,160 (3,706 mal / 454 ben) |
-| Feature spec | 20150 features (`route_specific`) |
+| Train rows | 4,159 (3,705 mal / 454 ben) |
+| Feature spec | 20133 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

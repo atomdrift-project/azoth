@@ -4,9 +4,11 @@ LightGBM specialist for `ani`, `avif`, `bmp`, `gif`, `ico`, `jpeg`, `jpg`, `png`
 
 Level labels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): L0 allows zero observed calibration FPs; L1 allows one; L25 adds an estimated 24 FP/100M beyond the initial FP.
 
+> Benchmark AUC degenerate on this split. Routed full-corpus calibration governs deployment.
+
 ## Performance
 
-Training-time benchmark only (no test-partition rows for `images`). ROC 0.535834, PR 0.166677, F1 0.2407 on 123,169 rows (1,239 mal / 121,930 ben).
+Training-time benchmark only (no test-partition rows for `images`). ROC 0.443007, PR 0.120705, F1 0.1899 on 123,341 rows (1,239 mal / 122,102 ben).
 
 ## Routing
 
@@ -17,8 +19,8 @@ Files matching `images` are scored by none. The ensemble's decisions apply the s
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 731,357 (795 mal / 730,562 ben) |
-| Feature spec | 717 features (`route_specific`) |
+| Train rows | 732,073 (796 mal / 731,277 ben) |
+| Feature spec | 726 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `macho` slice of the locked test partition: 465 malware / 4,225 benign (4,690 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `macho` slice of the locked test partition: 474 malware / 4,226 benign (4,700 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.992318 | 0.999123 | 0.937360 | 90.11% | - |
+| 0.992713 | 0.999143 | 0.937568 | 90.30% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `macho`
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.992255 | 0.999114 | 0.867879 | 76.99% | 0.0078 | — |
+| 0.991985 | 0.999051 | 0.909507 | 83.76% | 0.0078 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `macho` are scored by `filegroups/historical_filetypes_macho_froz
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 27,667 (2,848 mal / 24,819 ben) |
-| Feature spec | 22938 features (`route_specific`) |
+| Train rows | 27,766 (2,940 mal / 24,826 ben) |
+| Feature spec | 22987 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

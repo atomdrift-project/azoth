@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `perl` slice of the locked test partition: 44 malware / 9,307 benign (9,351 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `perl` slice of the locked test partition: 44 malware / 9,319 benign (9,363 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.988734 | 0.999951 | 0.930233 | 90.91% | - |
+| 0.989061 | 0.999951 | 0.904762 | 86.36% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `perl` 
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.992096 | 0.999966 | 0.724638 | 56.82% | 0.0002 | — |
+| 0.987538 | 0.999946 | 0.800000 | 68.18% | 0.0003 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `perl` are scored by `filegroups/perl_hnm_recovery`, `filegroups/
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 55,679 (318 mal / 55,361 ben) |
-| Feature spec | 40423 features (`route_specific`) |
+| Train rows | 55,788 (320 mal / 55,468 ben) |
+| Feature spec | 40793 features (`route_specific`) |
 | n_estimators | 250 |
 | num_leaves | 32 |
 | max_depth | 8 |

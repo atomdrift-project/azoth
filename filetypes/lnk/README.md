@@ -10,7 +10,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `lnk` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.999668 | 0.998799 | 0.990775 | 98.35% | - |
+| 0.999665 | 0.998787 | 0.989843 | 98.17% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `lnk` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.998956 | 0.996170 | 0.684337 | 52.01% | 0.0766 | — |
+| 0.999376 | 0.997693 | 0.655172 | 48.72% | 0.0986 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `lnk` are scored by `filegroups/config`, `filegroups/filetypes_ln
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 3,537 (2,636 mal / 901 ben) |
-| Feature spec | 544 features (`route_specific`) |
+| Train rows | 3,541 (2,639 mal / 902 ben) |
+| Feature spec | 549 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 128 |
 | max_depth | 12 |

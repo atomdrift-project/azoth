@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `applescript` slice of the locked test partition: 10 malware / 75 benign (85 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `applescript` slice of the locked test partition: 10 malware / 76 benign (86 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 1.000000 | 1.000000 | 0.666667 | 50.00% | - |
+| 1.000000 | 1.000000 | 0.947368 | 90.00% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `apples
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 1.000000 | 1.000000 | 0.666667 | 50.00% | 0.0001 | — |
+| 1.000000 | 1.000000 | 0.947368 | 90.00% | 0.0001 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -36,7 +36,7 @@ Files matching `applescript` are scored by `filegroups/scripts`, `filetypes/appl
 |---|---:|
 | Algorithm | LightGBM binary classifier |
 | Train rows | 574 (49 mal / 525 ben) |
-| Feature spec | 11217 features (`route_specific`) |
+| Feature spec | 11221 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

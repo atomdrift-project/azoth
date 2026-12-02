@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `deb` slice of the locked test partition: 10 malware / 2,854 benign (2,864 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `deb` slice of the locked test partition: 10 malware / 2,859 benign (2,869 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.241358 | 0.744569 | 0.153846 | 10.00% | - |
+| 0.449191 | 0.797324 | 0.461538 | 30.00% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `deb` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.240031 | 0.916573 | 0.153846 | 10.00% | 0.0393 | — |
+| 0.456155 | 0.878124 | 0.461538 | 30.00% | 0.0447 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `deb` are scored by `filegroups/archives`, `filetypes/deb`, `gene
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 17,331 (23 mal / 17,308 ben) |
-| Feature spec | 7030 features (`route_specific`) |
+| Train rows | 17,358 (23 mal / 17,335 ben) |
+| Feature spec | 7051 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

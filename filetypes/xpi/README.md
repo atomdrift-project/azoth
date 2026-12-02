@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `xpi` slice of the locked test partition: 13 malware / 749 benign (762 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `xpi` slice of the locked test partition: 13 malware / 750 benign (763 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.933715 | 0.991681 | 0.960000 | 92.31% | - |
+| 0.936064 | 0.993436 | 0.960000 | 92.31% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `xpi` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.933830 | 0.991773 | 0.960000 | 92.31% | 0.0016 | — |
+| 0.936064 | 0.993436 | 0.960000 | 92.31% | 0.0016 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,7 +35,7 @@ Files matching `xpi` are scored by `filegroups/archives`, `filegroups/rare_archi
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 4,708 (110 mal / 4,598 ben) |
+| Train rows | 4,714 (110 mal / 4,604 ben) |
 | Feature spec | 19590 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |

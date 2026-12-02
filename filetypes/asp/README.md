@@ -10,7 +10,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `asp` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 1.000000 | 1.000000 | 0.000000 | 0.00% | - |
+| 0.998377 | 0.993658 | 0.000000 | 0.00% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `asp` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.996660 | 0.987315 | 0.000000 | 0.00% | 0.0240 | — |
+| 0.998943 | 0.997886 | 0.000000 | 0.00% | 0.0232 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,7 +35,7 @@ Files matching `asp` are scored by `filegroups/scripts`, `general`. The ensemble
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 306 (230 mal / 76 ben) |
+| Train rows | 310 (231 mal / 79 ben) |
 | Feature spec | 6113 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |

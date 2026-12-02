@@ -10,7 +10,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `rtf` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.999321 | 0.996689 | 0.971295 | 94.42% | - |
+| 0.993887 | 0.971579 | 0.970158 | 94.42% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `rtf` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.993762 | 0.970999 | 0.970692 | 94.31% | 0.0611 | — |
+| 0.993762 | 0.970999 | 0.970692 | 94.31% | 0.0673 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `rtf` are scored by `filegroups/documents`, `filegroups/historica
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 5,396 (4,646 mal / 750 ben) |
-| Feature spec | 258 features (`route_specific`) |
+| Train rows | 5,398 (4,646 mal / 752 ben) |
+| Feature spec | 599 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

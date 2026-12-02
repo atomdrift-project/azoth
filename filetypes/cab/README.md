@@ -10,7 +10,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `cab` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 1.000000 | 1.000000 | 1.000000 | 100.00% | - |
+| 1.000000 | 1.000000 | 0.995261 | 99.06% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `cab` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.999912 | 0.999371 | 0.000000 | 0.00% | 0.0145 | — |
+| 0.999912 | 0.999371 | 0.000000 | 0.00% | 0.0153 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,7 +35,7 @@ Files matching `cab` are scored by `filegroups/archives`, `filegroups/rare_archi
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 733 (651 mal / 82 ben) |
+| Train rows | 734 (651 mal / 83 ben) |
 | Feature spec | 19201 features (`accepted_pinned`) |
 | n_estimators | 400 |
 | num_leaves | 15 |

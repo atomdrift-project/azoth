@@ -1,7 +1,7 @@
 {
   "version": 20,
   "abi_version": 20,
-  "feature_layout_hash": "ef6ba8604c1c096186667d22c64d4576529875dd6ced2c9ed566a802ef280368",
+  "feature_layout_hash": "2a5e05009616226e430bc91a137a8df0b8bbc4b9b8092cf6f19010b0d557e161",
   "presence_vocab": [
     "metadata",
     "metadata/binary",
@@ -131,7 +131,10 @@
     "n:metadata/binary/bundle + s:objectives",
     "n:metadata/binary/bundle + s:objectives/evasion",
     "n:metadata/encoded-payload + n:metadata/encoded-payload/xor",
+    "n:micro-behaviors + n:micro-behaviors/communications",
+    "n:micro-behaviors + n:micro-behaviors/communications/http",
     "n:micro-behaviors + s:objectives",
+    "n:micro-behaviors/communications + n:micro-behaviors/communications/http",
     "s:metadata + s:metadata/binary",
     "s:metadata + s:metadata/binary/signing",
     "s:metadata/binary + s:metadata/binary/signing",
@@ -357,7 +360,10 @@
     "tierbi:n:metadata + s:objectives/evasion",
     "tierbi:n:metadata/binary + s:objectives",
     "tierbi:n:metadata/binary + s:objectives/evasion",
+    "tierbi:n:micro-behaviors + n:micro-behaviors/communications",
+    "tierbi:n:micro-behaviors + n:micro-behaviors/communications/http",
     "tierbi:n:micro-behaviors + s:objectives",
+    "tierbi:n:micro-behaviors/communications + n:micro-behaviors/communications/http",
     "tierbi:s:metadata + s:metadata/binary",
     "tierbi:s:objectives + s:objectives/evasion",
     "tierbi:s:objectives + s:objectives/evasion/masquerade",
@@ -385,7 +391,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 228,
+  "total_features": 231,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

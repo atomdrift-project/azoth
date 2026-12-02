@@ -10,7 +10,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `vsix` 
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.893384 | 0.983824 | 0.877193 | 80.65% | - |
+| 0.894789 | 0.986624 | 0.877193 | 80.65% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `vsix` 
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.896678 | 0.986237 | 0.877193 | 80.65% | 0.0061 | — |
+| 0.894456 | 0.987806 | 0.877193 | 80.65% | 0.0066 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,7 +35,7 @@ Files matching `vsix` are scored by `filegroups/archives`, `filetypes/vsix`, `ge
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 6,258 (151 mal / 6,107 ben) |
+| Train rows | 6,265 (152 mal / 6,113 ben) |
 | Feature spec | 50111 features (`accepted_pinned`) |
 | n_estimators | 400 |
 | num_leaves | 96 |

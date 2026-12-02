@@ -1,7 +1,7 @@
 {
   "version": 20,
   "abi_version": 20,
-  "feature_layout_hash": "b19a1c0b5c2796d2c03b9c70b78438cbd58f30e71adea6d501124cd402f71037",
+  "feature_layout_hash": "48041184a0391d51d3b6510035297459f2ca2d4c90b4771c2ed94ece72652a5e",
   "presence_vocab": [
     "metadata",
     "metadata/binary",
@@ -201,6 +201,7 @@
     "H(CmCrDbDsFOsPo)Md(Bk)",
     "H(CmCrDbF)",
     "H(CmCrDsFOs)",
+    "H(CmCrDsOs)",
     "H(CmCrF)",
     "H(CmCrF)Md",
     "H(CmCrFOs)",
@@ -1251,6 +1252,7 @@
     "elements:H(CmCrDbDsFOsPo)Md(Bk)",
     "elements:H(CmCrDbF)",
     "elements:H(CmCrDsFOs)",
+    "elements:H(CmCrDsOs)",
     "elements:H(CmCrF)",
     "elements:H(CmCrF)Md",
     "elements:H(CmCrFOs)",
@@ -1791,7 +1793,7 @@
     "kv:file.size_bytes:number=pos_1k_9k",
     "kv:file.size_bytes:number=pos_1m_plus"
   ],
-  "total_features": 1057,
+  "total_features": 1058,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

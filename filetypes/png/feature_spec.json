@@ -1,7 +1,7 @@
 {
   "version": 23,
   "abi_version": 23,
-  "feature_layout_hash": "3ac4f804d111c54d21cbc003e425fb4521981cc2bc71480bdaabd6a52d2ef23d",
+  "feature_layout_hash": "640d12025f07295cd89b6b19a80b1dcfe0490b4ebc7d0270d08fc2bb1e1c786a",
   "presence_vocab": [
     "metadata",
     "metadata/binary",
@@ -47,6 +47,7 @@
     "well-known/malware/dropper"
   ],
   "filetype_vocab": [
+    "json",
     "png",
     "text"
   ],
@@ -55,7 +56,6 @@
     "H(Db)",
     "K",
     "K(Am)",
-    "K(Am)Md",
     "K(Am)Md(Pa)",
     "K(Am)O(Er)Md",
     "K(Mc)",
@@ -677,6 +677,7 @@
     "metrics:png_trailing_chunk_count",
     "metrics:png_trailing_iend_count",
     "metrics:png_unknown_chunk_count",
+    "filetype:json",
     "filetype:png",
     "filetype:text",
     "struct:tiny_executable",
@@ -693,7 +694,6 @@
     "elements:H(Db)",
     "elements:K",
     "elements:K(Am)",
-    "elements:K(Am)Md",
     "elements:K(Am)Md(Pa)",
     "elements:K(Am)O(Er)Md",
     "elements:K(Mc)",
@@ -716,6 +716,7 @@
     "formula:complexity_ratio",
     "score:hopper_score",
     "score:density",
+    "inter:json*score",
     "inter:png*score",
     "inter:text*score",
     "bigrams:metadata/file-extension-mismatch + objectives/evasion/masquerade/extension-mismatch",
@@ -1078,7 +1079,7 @@
     "ruletextword:yield",
     "ruletextword:ysss"
   ],
-  "total_features": 601,
+  "total_features": 602,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

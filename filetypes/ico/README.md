@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `ico` slice of the locked test partition: 12 malware / 124 benign (136 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `ico` slice of the locked test partition: 12 malware / 125 benign (137 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 1.000000 | 1.000000 | 0.923077 | 100.00% | - |
+| 1.000000 | 1.000000 | 0.960000 | 100.00% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `ico` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 1.000000 | 1.000000 | 0.923077 | 100.00% | 0.0932 | — |
+| 1.000000 | 1.000000 | 0.960000 | 100.00% | 0.1004 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,7 +35,7 @@ Files matching `ico` are scored by `filegroups/images`, `filetypes/ico`, `genera
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 836 (147 mal / 689 ben) |
+| Train rows | 848 (147 mal / 701 ben) |
 | Feature spec | 177 features (`route_specific`) |
 | n_estimators | 250 |
 | num_leaves | 96 |

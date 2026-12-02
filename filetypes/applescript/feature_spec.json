@@ -1,9 +1,11 @@
 {
   "version": 20,
   "abi_version": 20,
-  "feature_layout_hash": "f2221a99f587d640f7f33c0ffb0e10f69723dcb0a5a40099f8802756a5129599",
+  "feature_layout_hash": "883a1cb275887f533b2552d93f1f3b5197bc50a7d6d5eb892a1bbdf1f76f5184",
   "presence_vocab": [
     "metadata",
+    "metadata/build",
+    "metadata/build/archive",
     "metadata/encoded-payload",
     "metadata/encoded-payload/base64",
     "metadata/file",
@@ -8002,6 +8004,8 @@
   "base_feature_abi": null,
   "feature_names": [
     "present:metadata",
+    "present:metadata/build",
+    "present:metadata/build/archive",
     "present:metadata/encoded-payload",
     "present:metadata/encoded-payload/base64",
     "present:metadata/file",
@@ -8117,6 +8121,8 @@
     "present:well-known/malware",
     "present:well-known/malware/stealer",
     "maxcrit:metadata",
+    "maxcrit:metadata/build",
+    "maxcrit:metadata/build/archive",
     "maxcrit:metadata/encoded-payload",
     "maxcrit:metadata/encoded-payload/base64",
     "maxcrit:metadata/file",
@@ -19219,7 +19225,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 11217,
+  "total_features": 11221,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

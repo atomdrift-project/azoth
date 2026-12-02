@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `php` slice of the locked test partition: 701 malware / 71,162 benign (71,863 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `php` slice of the locked test partition: 699 malware / 71,210 benign (71,909 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.991538 | 0.999861 | 0.946737 | 90.01% | - |
+| 0.994463 | 0.999942 | 0.947526 | 90.41% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `php` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.988783 | 0.999655 | 0.071527 | 3.71% | 0.0007 | — |
+| 0.994091 | 0.999931 | 0.216837 | 12.16% | 0.0006 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `php` are scored by `filegroups/scripts`, `filetypes/php`, `gener
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 432,501 (4,267 mal / 428,234 ben) |
-| Feature spec | 1437 features (`route_specific`) |
+| Train rows | 432,922 (4,284 mal / 428,638 ben) |
+| Feature spec | 1446 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

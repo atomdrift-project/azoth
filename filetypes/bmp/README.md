@@ -10,7 +10,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `bmp` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.952381 | 0.965812 | 0.956522 | 91.67% | - |
+| 0.945238 | 0.950855 | 0.956522 | 91.67% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `bmp` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.936275 | 0.939103 | 0.000000 | 0.00% | 0.0221 | — |
+| 0.936275 | 0.944444 | 0.000000 | 0.00% | 0.0234 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `bmp` are scored by `filegroups/images`, `general`. The ensemble'
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 306 (68 mal / 238 ben) |
-| Feature spec | 181 features (`route_specific`) |
+| Train rows | 309 (68 mal / 241 ben) |
+| Feature spec | 184 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

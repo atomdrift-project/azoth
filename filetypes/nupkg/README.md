@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `nupkg` slice of the locked test partition: 11 malware / 1,866 benign (1,877 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `nupkg` slice of the locked test partition: 13 malware / 1,865 benign (1,878 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.920455 | 0.999123 | 0.857143 | 81.82% | - |
+| 0.935897 | 0.999258 | 0.833333 | 76.92% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `nupkg`
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.977750 | 0.999854 | 0.900000 | 81.82% | 0.0008 | — |
+| 0.978632 | 0.999794 | 0.869565 | 76.92% | 0.0009 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `nupkg` are scored by `filegroups/archives`, `filegroups/rare_arc
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 11,361 (66 mal / 11,295 ben) |
-| Feature spec | 18126 features (`route_specific`) |
+| Train rows | 11,363 (67 mal / 11,296 ben) |
+| Feature spec | 18249 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

@@ -10,7 +10,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `groovy
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.605716 | 0.845056 | 0.545455 | 60.00% | - |
+| 0.605770 | 0.846558 | 0.428571 | 60.00% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `groovy
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.605716 | 0.845056 | 0.545455 | 60.00% | 0.0036 | — |
+| 0.605770 | 0.846558 | 0.428571 | 60.00% | 0.0036 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,7 +35,7 @@ Files matching `groovy` are scored by `filegroups/source`, `filetypes/groovy`, `
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 4,712 (36 mal / 4,676 ben) |
+| Train rows | 4,714 (36 mal / 4,678 ben) |
 | Feature spec | 488 features (`accepted_pinned`) |
 | n_estimators | 400 |
 | num_leaves | 32 |

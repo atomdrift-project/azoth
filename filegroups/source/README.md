@@ -6,7 +6,7 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Performance
 
-Training-time benchmark only (no test-partition rows for `source`). ROC 0.998006, PR 0.966471, F1 0.9196 on 345,128 rows (6,520 mal / 338,608 ben).
+Training-time benchmark only (no test-partition rows for `source`). ROC 0.998023, PR 0.966443, F1 0.9203 on 345,586 rows (6,525 mal / 339,061 ben).
 
 ## Routing
 
@@ -17,8 +17,8 @@ Files matching `source` are scored by none. The ensemble's decisions apply the s
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 2,068,662 (43,562 mal / 2,025,100 ben) |
-| Feature spec | 1688 features (`route_specific`) |
+| Train rows | 2,070,981 (43,565 mal / 2,027,416 ben) |
+| Feature spec | 1690 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

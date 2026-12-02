@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `gif` slice of the locked test partition: 10 malware / 392 benign (402 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `gif` slice of the locked test partition: 10 malware / 432 benign (442 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.598517 | 0.991582 | 0.727273 | 80.00% | - |
+| 0.626012 | 0.992824 | 0.695652 | 80.00% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `gif` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.598517 | 0.991538 | 0.727273 | 80.00% | 0.0287 | — |
+| 0.626012 | 0.992824 | 0.695652 | 80.00% | 0.0220 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,7 +35,7 @@ Files matching `gif` are scored by `filegroups/images`, `filetypes/gif`, `genera
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 2,065 (289 mal / 1,776 ben) |
+| Train rows | 2,262 (289 mal / 1,973 ben) |
 | Feature spec | 274 features (`route_specific`) |
 | n_estimators | 250 |
 | num_leaves | 96 |

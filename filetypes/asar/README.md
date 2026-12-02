@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `asar` 
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 1.000000 | 1.000000 | 0.333333 | 20.00% | 0.0310 | — |
+| 1.000000 | 1.000000 | 0.333333 | 20.00% | 0.0325 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -36,7 +36,7 @@ Files matching `asar` are scored by `filegroups/archives`, `filetypes/asar`, `ge
 |---|---:|
 | Algorithm | LightGBM binary classifier |
 | Train rows | 316 (38 mal / 278 ben) |
-| Feature spec | 20720 features (`route_specific`) |
+| Feature spec | 20813 features (`route_specific`) |
 | n_estimators | 250 |
 | num_leaves | 96 |
 | max_depth | 12 |
