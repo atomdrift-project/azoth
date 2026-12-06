@@ -10,7 +10,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `rtf` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.993887 | 0.971579 | 0.970158 | 94.42% | - |
+| 0.993762 | 0.971526 | 0.970692 | 94.31% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `rtf` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.993762 | 0.970999 | 0.970692 | 94.31% | 0.0673 | — |
+| 0.993762 | 0.971526 | 0.970692 | 94.31% | 0.0862 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -28,15 +28,15 @@ Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero ob
 
 ## Routing
 
-Files matching `rtf` are scored by `filegroups/documents`, `filegroups/historical_filegroups_documents_frozen`, `filegroups/historical_filetypes_rtf_frozen`, `filetypes/rtf`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
+Files matching `rtf` are scored by `filegroups/documents`, `filetypes/rtf`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
 
 ## Training
 
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 5,398 (4,646 mal / 752 ben) |
-| Feature spec | 599 features (`route_specific`) |
+| Train rows | 5,399 (4,649 mal / 750 ben) |
+| Feature spec | 596 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

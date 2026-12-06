@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `jpeg` slice of the locked test partition: 128 malware / 5,094 benign (5,222 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `jpeg` slice of the locked test partition: 118 malware / 5,106 benign (5,224 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.633728 | 0.881339 | 0.731707 | 58.59% | - |
+| 0.828920 | 0.993074 | 0.617143 | 45.76% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `jpeg` 
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.933464 | 0.997764 | 0.700508 | 53.91% | 0.0061 | — |
+| 0.836634 | 0.993914 | 0.583333 | 41.53% | 0.0098 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -28,14 +28,14 @@ Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero ob
 
 ## Routing
 
-Files matching `jpeg` are scored by `filegroups/historical_filegroups_media_frozen`, `filegroups/historical_filetypes_jpeg_frozen`, `filegroups/images`, `filetypes/jpeg`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
+Files matching `jpeg` are scored by `filegroups/images`, `filetypes/jpeg`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
 
 ## Training
 
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 31,439 (881 mal / 30,558 ben) |
+| Train rows | 31,469 (864 mal / 30,605 ben) |
 | Feature spec | 351 features (`accepted_pinned`) |
 | n_estimators | 300 |
 | num_leaves | 128 |

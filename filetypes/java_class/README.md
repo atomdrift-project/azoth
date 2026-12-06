@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `java_class` slice of the locked test partition: 1,626 malware / 185,411 benign (187,037 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `java_class` slice of the locked test partition: 1,630 malware / 185,442 benign (187,072 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.995901 | 0.999972 | 0.943274 | 89.48% | - |
+| 0.997385 | 0.999981 | 0.982544 | 96.69% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `java_c
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.853832 | 0.998380 | 0.400983 | 25.09% | 0.0052 | — |
+| 0.855417 | 0.998490 | 0.365915 | 22.39% | 0.0052 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `java_class` are scored by `filegroups/bytecode`, `filetypes/java
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 1,129,539 (9,877 mal / 1,119,662 ben) |
-| Feature spec | 1149 features (`route_specific`) |
+| Train rows | 1,129,827 (9,883 mal / 1,119,944 ben) |
+| Feature spec | 1148 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

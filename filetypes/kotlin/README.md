@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `kotlin` slice of the locked test partition: 3,253 malware / 6,902 benign (10,155 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `kotlin` slice of the locked test partition: 3,253 malware / 6,882 benign (10,135 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.999602 | 0.999701 | 0.992815 | 99.82% | - |
+| 0.999787 | 0.999771 | 0.997540 | 99.72% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `kotlin
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.999609 | 0.999704 | 0.978189 | 95.82% | 0.0045 | — |
+| 0.999791 | 0.999774 | 0.966974 | 93.61% | 0.0013 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `kotlin` are scored by `filegroups/source`, `filetypes/kotlin`, `
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 61,607 (20,970 mal / 40,637 ben) |
-| Feature spec | 1411 features (`route_specific`) |
+| Train rows | 61,307 (20,955 mal / 40,352 ben) |
+| Feature spec | 1417 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

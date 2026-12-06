@@ -6,7 +6,7 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Performance
 
-Training-time benchmark only (no test-partition rows for `audio`). ROC 0.966176, PR 0.957407, F1 0.9744 on 190 rows (20 mal / 170 ben).
+Training-time benchmark only (no test-partition rows for `audio`). ROC 1.000000, PR 1.000000, F1 1.0000 on 192 rows (19 mal / 173 ben).
 
 ## Routing
 
@@ -17,7 +17,7 @@ Files matching `audio` are scored by none. The ensemble's decisions apply the sa
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 1,167 (110 mal / 1,057 ben) |
+| Train rows | 1,185 (110 mal / 1,075 ben) |
 | Feature spec | 211 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |

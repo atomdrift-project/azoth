@@ -1,7 +1,7 @@
 {
   "version": 20,
   "abi_version": 20,
-  "feature_layout_hash": "48041184a0391d51d3b6510035297459f2ca2d4c90b4771c2ed94ece72652a5e",
+  "feature_layout_hash": "11f8bf0f284cf7714cf669057bc78ef5f02ad74622005269747d713e6d352db0",
   "presence_vocab": [
     "metadata",
     "metadata/binary",
@@ -184,8 +184,7 @@
   "filetype_vocab": [
     "javascript",
     "shell",
-    "static-lib",
-    "static_lib"
+    "static-lib"
   ],
   "element_vocab": [
     "H(Cm)",
@@ -201,7 +200,6 @@
     "H(CmCrDbDsFOsPo)Md(Bk)",
     "H(CmCrDbF)",
     "H(CmCrDsFOs)",
-    "H(CmCrDsOs)",
     "H(CmCrF)",
     "H(CmCrF)Md",
     "H(CmCrFOs)",
@@ -228,7 +226,6 @@
     "H(HfU)",
     "H(Mg)",
     "H(Os)",
-    "H(OsU)",
     "H(Po)",
     "H(U)",
     "K(Am)",
@@ -1228,7 +1225,6 @@
     "filetype:javascript",
     "filetype:shell",
     "filetype:static-lib",
-    "filetype:static_lib",
     "struct:tiny_executable",
     "struct:zero_findings",
     "struct:finding_count_log",
@@ -1252,7 +1248,6 @@
     "elements:H(CmCrDbDsFOsPo)Md(Bk)",
     "elements:H(CmCrDbF)",
     "elements:H(CmCrDsFOs)",
-    "elements:H(CmCrDsOs)",
     "elements:H(CmCrF)",
     "elements:H(CmCrF)Md",
     "elements:H(CmCrFOs)",
@@ -1279,7 +1274,6 @@
     "elements:H(HfU)",
     "elements:H(Mg)",
     "elements:H(Os)",
-    "elements:H(OsU)",
     "elements:H(Po)",
     "elements:H(U)",
     "elements:K(Am)",
@@ -1340,7 +1334,6 @@
     "inter:javascript*score",
     "inter:shell*score",
     "inter:static-lib*score",
-    "inter:static_lib*score",
     "bigrams:metadata/encoded-payload/base64 + micro-behaviors/communications/http/url/domain",
     "bigrams:metadata/encoded-payload/url + micro-behaviors/communications/http/get",
     "bigrams:metadata/encoded-payload/url + micro-behaviors/communications/http/message",
@@ -1793,7 +1786,7 @@
     "kv:file.size_bytes:number=pos_1k_9k",
     "kv:file.size_bytes:number=pos_1m_plus"
   ],
-  "total_features": 1058,
+  "total_features": 1054,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

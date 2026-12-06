@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `msi` slice of the locked test partition: 672 malware / 131 benign (803 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `msi` slice of the locked test partition: 670 malware / 133 benign (803 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.993248 | 0.962962 | 0.899428 | 81.85% | - |
+| 0.993070 | 0.962462 | 0.938486 | 88.81% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `msi` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.995157 | 0.973799 | 0.769231 | 62.50% | 0.0680 | — |
+| 0.995127 | 0.973841 | 0.884263 | 79.25% | 0.0676 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -36,7 +36,7 @@ Files matching `msi` are scored by `filegroups/archives`, `filetypes/msi`, `gene
 |---|---:|
 | Algorithm | LightGBM binary classifier |
 | Train rows | 4,159 (3,705 mal / 454 ben) |
-| Feature spec | 20133 features (`route_specific`) |
+| Feature spec | 20131 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

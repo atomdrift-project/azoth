@@ -1,7 +1,7 @@
 {
   "version": 20,
   "abi_version": 20,
-  "feature_layout_hash": "2a5e05009616226e430bc91a137a8df0b8bbc4b9b8092cf6f19010b0d557e161",
+  "feature_layout_hash": "103f907b8ed5819e26cdc498868af57d549b4b4a50bfb1e915a7c7c57fe64145",
   "presence_vocab": [
     "metadata",
     "metadata/binary",
@@ -47,8 +47,7 @@
     "well-known/tool/development"
   ],
   "filetype_vocab": [
-    "plist",
-    "xml"
+    "plist"
   ],
   "element_vocab": [
     "H(Cm)",
@@ -102,13 +101,15 @@
     "consistency_extension_content_mismatch.config_as_unknown",
     "file_entropy",
     "file_size",
-    "file_size_bytes"
+    "file_size_bytes",
+    "plist_cms_wrapped",
+    "plist_jit_entitlement_requested",
+    "plist_unsigned_executable_memory_entitlement_requested"
   ],
   "crit_unigram_vocab": [
     "n:objectives",
     "n:objectives/evasion",
     "n:well-known",
-    "n:well-known/app",
     "s:well-known",
     "s:well-known/malware"
   ],
@@ -119,6 +120,7 @@
   "mbc_bigram_vocab": [],
   "mbc_trigram_vocab": [],
   "tiered_bigram_vocab": [
+    "h:objectives + h:objectives/persistence",
     "n:metadata + n:metadata/binary",
     "n:metadata + n:metadata/binary/bundle",
     "n:metadata + n:metadata/encoded-payload",
@@ -352,7 +354,6 @@
     "formula:complexity_ratio",
     "score:hopper_score",
     "score:density",
-    "inter:xml*score",
     "tierbi:n:metadata + n:metadata/binary",
     "tierbi:n:metadata + n:metadata/encoded-payload",
     "tierbi:n:metadata + n:metadata/encoded-payload/xor",
@@ -391,7 +392,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 231,
+  "total_features": 230,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `asp` slice of the locked test partition: 43 malware / 11 benign (54 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `asp` slice of the locked test partition: 45 malware / 11 benign (56 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.998377 | 0.993658 | 0.000000 | 0.00% | - |
+| 0.998518 | 0.993939 | 0.000000 | 0.00% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `asp` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.998943 | 0.997886 | 0.000000 | 0.00% | 0.0232 | — |
+| 0.994715 | 0.979798 | 0.000000 | 0.00% | 0.0247 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `asp` are scored by `filegroups/scripts`, `general`. The ensemble
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 310 (231 mal / 79 ben) |
-| Feature spec | 6113 features (`route_specific`) |
+| Train rows | 311 (238 mal / 73 ben) |
+| Feature spec | 6170 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

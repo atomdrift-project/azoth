@@ -10,7 +10,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `lnk` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.999665 | 0.998787 | 0.989843 | 98.17% | - |
+| 0.999716 | 0.998977 | 0.987061 | 97.80% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `lnk` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.999376 | 0.997693 | 0.655172 | 48.72% | 0.0986 | — |
+| 0.998086 | 0.993043 | 0.736111 | 58.24% | 0.1172 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -28,15 +28,15 @@ Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero ob
 
 ## Routing
 
-Files matching `lnk` are scored by `filegroups/config`, `filegroups/filetypes_lnk_oct26`, `filegroups/lnk_general_layout_recovery`, `filegroups/lnk_recovered`, `filetypes/lnk`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
+Files matching `lnk` are scored by `filegroups/config`, `filetypes/lnk`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
 
 ## Training
 
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 3,541 (2,639 mal / 902 ben) |
-| Feature spec | 549 features (`route_specific`) |
+| Train rows | 3,551 (2,649 mal / 902 ben) |
+| Feature spec | 558 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 128 |
 | max_depth | 12 |

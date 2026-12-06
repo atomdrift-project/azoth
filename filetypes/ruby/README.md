@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `ruby` slice of the locked test partition: 1,068 malware / 25,826 benign (26,894 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `ruby` slice of the locked test partition: 1,067 malware / 25,879 benign (26,946 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.999195 | 0.999965 | 0.974113 | 95.13% | - |
+| 0.998965 | 0.999953 | 0.980448 | 96.34% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `ruby` 
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.999341 | 0.999973 | 0.957073 | 91.85% | 0.0147 | — |
+| 0.999458 | 0.999977 | 0.937780 | 88.28% | 0.0104 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `ruby` are scored by `filegroups/scripts`, `filetypes/ruby`, `gen
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 162,080 (6,852 mal / 155,228 ben) |
-| Feature spec | 5473 features (`route_specific`) |
+| Train rows | 162,356 (6,852 mal / 155,504 ben) |
+| Feature spec | 5462 features (`route_specific`) |
 | n_estimators | 250 |
 | num_leaves | 16 |
 | max_depth | 6 |

@@ -6,7 +6,7 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `jsp` slice of the locked test partition: 45 malware / 27 benign (72 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `jsp` slice of the locked test partition: 46 malware / 27 benign (73 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `jsp` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 1.000000 | 1.000000 | 0.000000 | 0.00% | 0.0192 | — |
+| 1.000000 | 1.000000 | 0.000000 | 0.00% | 0.0154 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `jsp` are scored by `filegroups/scripts`, `general`. The ensemble
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 346 (253 mal / 93 ben) |
-| Feature spec | 7079 features (`route_specific`) |
+| Train rows | 358 (254 mal / 104 ben) |
+| Feature spec | 7097 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

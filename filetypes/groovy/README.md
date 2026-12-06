@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `groovy` slice of the locked test partition: 5 malware / 799 benign (804 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `groovy` slice of the locked test partition: 8 malware / 797 benign (805 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.605770 | 0.846558 | 0.428571 | 60.00% | - |
+| 0.546863 | 0.916719 | 0.461538 | 37.50% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `groovy
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.605770 | 0.846558 | 0.428571 | 60.00% | 0.0036 | — |
+| 0.546863 | 0.916719 | 0.461538 | 37.50% | 0.0073 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,7 +35,7 @@ Files matching `groovy` are scored by `filegroups/source`, `filetypes/groovy`, `
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 4,714 (36 mal / 4,678 ben) |
+| Train rows | 4,718 (39 mal / 4,679 ben) |
 | Feature spec | 488 features (`accepted_pinned`) |
 | n_estimators | 400 |
 | num_leaves | 32 |

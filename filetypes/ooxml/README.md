@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `ooxml` slice of the locked test partition: 8,506 malware / 714 benign (9,220 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `ooxml` slice of the locked test partition: 8,512 malware / 712 benign (9,224 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.999844 | 0.998245 | 0.990456 | 98.21% | - |
+| 0.999930 | 0.999164 | 0.984309 | 96.91% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `ooxml`
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.999881 | 0.998691 | 0.980658 | 96.26% | 0.0074 | — |
+| 0.999973 | 0.999680 | 0.974272 | 94.98% | 0.0058 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `ooxml` are scored by `filegroups/documents`, `filetypes/ooxml`, 
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 55,050 (50,843 mal / 4,207 ben) |
-| Feature spec | 8448 features (`route_specific`) |
+| Train rows | 55,056 (50,847 mal / 4,209 ben) |
+| Feature spec | 8517 features (`route_specific`) |
 | n_estimators | 250 |
 | num_leaves | 96 |
 | max_depth | 12 |

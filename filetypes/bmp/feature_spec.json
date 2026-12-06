@@ -1,10 +1,11 @@
 {
   "version": 20,
   "abi_version": 20,
-  "feature_layout_hash": "97d4a98d2835e89109ebfcf5cf7676f04a29b1f5427b94025069558de38eb059",
+  "feature_layout_hash": "e3eb2789ca841fde1c897da32f1da0ca5b55b92393168cc92b42d1441c7b0d66",
   "presence_vocab": [
     "metadata",
     "metadata/encoded-payload",
+    "metadata/encoded-payload/base64",
     "metadata/encoded-payload/hex",
     "metadata/file",
     "metadata/file/format",
@@ -26,6 +27,7 @@
   ],
   "ghost_vocab": [
     "metadata/encoded-payload",
+    "metadata/encoded-payload/base64",
     "metadata/encoded-payload/hex",
     "metadata/package",
     "metadata/package/testing"
@@ -95,6 +97,7 @@
   "feature_names": [
     "present:metadata",
     "present:metadata/encoded-payload",
+    "present:metadata/encoded-payload/base64",
     "present:metadata/encoded-payload/hex",
     "present:metadata/file",
     "present:metadata/file/format",
@@ -105,6 +108,7 @@
     "present:objectives/evasion/masquerade",
     "maxcrit:metadata",
     "maxcrit:metadata/encoded-payload",
+    "maxcrit:metadata/encoded-payload/base64",
     "maxcrit:metadata/encoded-payload/hex",
     "maxcrit:metadata/file",
     "maxcrit:metadata/file/format",
@@ -241,6 +245,7 @@
     "tierbi:n:metadata + n:metadata/file/format",
     "tierbi:n:metadata/file + n:metadata/file/format",
     "ghost:metadata/encoded-payload",
+    "ghost:metadata/encoded-payload/base64",
     "ghost:metadata/encoded-payload/hex",
     "ghost:metadata/package",
     "ghost:metadata/package/testing",
@@ -278,7 +283,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 184,
+  "total_features": 187,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

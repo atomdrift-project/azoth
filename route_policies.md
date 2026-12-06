@@ -2,8 +2,8 @@
 
 Best calibrated decision policy per filetype route. `*_with_escape` policies start from the specialist/group model, then allow general/group/type escape thresholds only when they add detections inside the route FP budget.
 
-- Calibration snapshot: `11256664438`
-- Rows: 2451875 (378648 malware, 2073227 benign)
+- Calibration snapshot: `11644118702`
+- Rows: 2513355 (381710 malware, 2131645 benign)
 
 ## L50 Hostile
 
@@ -11,36 +11,36 @@ Levels use the [shared pool-adjusted allowance](https://github.com/atomdrift-pro
 
 | Route | Policy | Malware | Benign | Recall | FP | FP/100M | 95% CI upper (FP/100M) | Global FP/100M | F1 | Accuracy | Thresholds |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| filetypes/ne† | or_general_primary | 50 | 3 | 100.00% | 1 | 33333333.33 | 86464963.78 | 48.234 | 99.01% | 98.11% | `{"filegroups/native": 1.0000001192092896, "general": 1.0000001192092896}` |
-| filetypes/mp3 | no_policy | 16 | 56 | 100.00% | 0 | 0.00 | 5208952.72 | 0.000 | 100.00% | 100.00% | `{}` |
-| filetypes/ico | no_policy | 15 | 128 | 100.00% | 0 | 0.00 | 2313240.53 | 0.000 | 100.00% | 100.00% | `{}` |
-| filetypes/bmp | calibrate_inherited | 12 | 34 | 100.00% | 0 | 0.00 | 8433964.34 | 0.000 | 100.00% | 100.00% | `{"filegroups/images": 0.9960251070253074, "general": 0.9995744417300346}` |
-| filetypes/groovy | no_policy | 9 | 741 | 100.00% | 0 | 0.00 | 403466.24 | 0.000 | 100.00% | 100.00% | `{}` |
-| filetypes/svg | calibrate_inherited | 2 | 60430 | 100.00% | 0 | 0.00 | 4957.24 | 0.000 | 100.00% | 100.00% | `{"filegroups/images": 0.9960251070253074, "general": 0.9995744417300346}` |
-| filetypes/pbxproj | calibrate_inherited | 1 | 8 | 100.00% | 0 | 0.00 | 31234397.81 | 0.000 | 100.00% | 100.00% | `{"filegroups/build": 0.7900138959390964, "general": 0.9995744417300346}` |
-| filetypes/kotlin† | specialist_primary_with_escape | 3374 | 6760 | 99.82% | 1 | 14792.90 | 70156.08 | 48.234 | 99.90% | 99.93% | `{"filegroups/source": 0.9991449362013204, "filetypes/kotlin": 0.9874171260811946, "general": 0.9882138450853385}` |
-| filetypes/elf | joint_or_at_fp_1 | 25084 | 102381 | 99.51% | 1 | 976.74 | 4633.46 | 48.234 | 99.75% | 99.90% | `{"filegroups/historical_filetypes_elf_frozen": 0.9813887476921082, "filegroups/native": 0.9047781229019165, "filetypes/elf": 0.9646856188774109, "general": 0.995267927646637}` |
-| filetypes/pdf | learned_blend_at_fp_1 | 22288 | 3459 | 98.70% | 1 | 28910.09 | 137071.35 | 48.234 | 99.35% | 98.87% | `{}` |
-| filetypes/batch† | specialist_primary_with_escape | 22561 | 1061 | 98.67% | 1 | 94250.71 | 446324.51 | 48.234 | 99.33% | 98.72% | `{"filegroups/scripts": 0.9970404462124475, "filetypes/batch": 0.9537687547744471, "general": 0.9963235596234664}` |
-| filetypes/rar† | or_general_primary | 2892 | 10 | 98.65% | 1 | 10000000.00 | 39416330.24 | 48.234 | 99.30% | 98.62% | `{"filegroups/archives": 1.0000001192092896, "general": 1.0000001192092896}` |
-| filetypes/cab | max_rule | 112 | 15 | 98.21% | 1 | 6666666.67 | 27939619.36 | 48.234 | 98.65% | 97.64% | `{}` |
-| filetypes/ooxml† | max_rule | 8444 | 677 | 98.16% | 1 | 147710.49 | 698784.01 | 48.234 | 99.07% | 98.29% | `{"filegroups/documents": 0.9950413039409396, "filetypes/ooxml": 0.9950413039409396, "general": 0.9950413039409396}` |
-| filetypes/ole_doc† | max_rule | 10987 | 3078 | 97.97% | 1 | 32488.63 | 154027.95 | 48.234 | 98.97% | 98.41% | `{"filegroups/documents": 0.9955590890836338, "filetypes/ole_doc": 0.9955590890836338, "general": 0.9955590890836338}` |
-| filetypes/lnk† | max_rule | 570 | 150 | 97.72% | 1 | 666666.67 | 3123381.69 | 48.234 | 98.76% | 98.06% | `{"filegroups/config": 0.9988170522220128, "filegroups/filetypes_lnk_oct26": 0.9988170522220128, "filegroups/lnk_general_layout_recovery": 0.9988170522220128, "filegroups/lnk_recovered": 0.9988170522220128, "filetypes/lnk": 0.9988170522220128, "general": 0.9988170522220128}` |
-| filetypes/7z† | max_rule | 1130 | 68 | 97.43% | 1 | 1470588.24 | 6787136.33 | 48.234 | 98.66% | 97.50% | `{"filegroups/archives": 0.9681245965275446, "filetypes/7z": 0.9681245965275446, "general": 0.9681245965275446}` |
-| filetypes/vbs† | max_rule | 1757 | 565 | 97.38% | 1 | 176991.15 | 836845.37 | 48.234 | 98.65% | 97.98% | `{"filegroups/code_pooled_recovery": 0.9990850125630573, "filegroups/scripts": 0.9990850125630573, "filegroups/vbs_hnm_recovery": 0.9990850125630573, "filetypes/vbs": 0.9990850125630573, "general": 0.9990850125630573}` |
-| filetypes/html | joint_or_at_fp_1 | 11736 | 59309 | 96.36% | 1 | 1686.08 | 7998.31 | 48.234 | 98.14% | 99.40% | `{"filegroups/documents": 0.9993305802345276, "filegroups/historical_filegroups_documents_frozen": 0.9527536630630493, "filegroups/historical_filetypes_html_frozen": 0.9733124375343323, "filegroups/html_benign_weight_recovery": 0.9956848621368408, "filegroups/html_general_layout_recovery": 0.9970718622207642, "filegroups/html_hnm_recovery": 0.9312760829925537, "filegroups/nightly_filetypes_html_frozen": 0.9876369833946228, "filetypes/html": 0.9960888624191284, "general": 0.9776138067245483}` |
-| filetypes/static-lib | learned_blend_at_fp_1 | 129 | 1905 | 96.12% | 1 | 52493.44 | 248777.19 | 48.234 | 97.64% | 99.71% | `{}` |
-| filetypes/pkg_info | joint_or_at_fp_1 | 188 | 2079 | 95.74% | 1 | 48100.05 | 227974.76 | 48.234 | 97.56% | 99.60% | `{"filegroups/config": 0.9851402044296265, "filetypes/pkg_info": 0.9199722409248352, "general": 0.5688101053237915}` |
-| filetypes/gem | joint_or_at_fp_0 | 328 | 16210 | 95.73% | 1 | 6169.03 | 29261.67 | 48.234 | 97.67% | 99.91% | `{"filegroups/archives": 0.9556777477264404, "filetypes/gem": 0.9553341269493103, "general": 0.8141842484474182}` |
-| filetypes/json | joint_or_at_fp_1 | 216 | 40803 | 95.37% | 1 | 2450.80 | 11625.73 | 48.234 | 97.40% | 99.97% | `{"filegroups/config": 0.9263185858726501, "filegroups/json_general_layout_recovery": 0.9999882578849792, "filegroups/nightly_filegroups_config_frozen": 0.761475145816803, "filegroups/nightly_filetypes_json_frozen": 0.9651357531547546, "filetypes/json": 0.9466941952705383, "general": 0.850417971611023}` |
-| filetypes/ruby | learned_blend_at_fp_1 | 1170 | 25904 | 94.53% | 1 | 3860.41 | 18311.93 | 48.234 | 97.15% | 99.76% | `{}` |
-| filetypes/pyproject.toml | no_policy | 18 | 147 | 94.44% | 0 | 0.00 | 2017288.01 | 0.000 | 97.14% | 99.39% | `{}` |
-| filetypes/rtf† | max_rule | 864 | 126 | 93.87% | 1 | 793650.79 | 3709497.07 | 48.234 | 96.78% | 94.55% | `{"filegroups/documents": 0.9049994398752844, "filegroups/historical_filegroups_documents_frozen": 0.9049994398752844, "filegroups/historical_filetypes_rtf_frozen": 0.9049994398752844, "filetypes/rtf": 0.9049994398752844, "general": 0.9049994398752844}` |
-| filetypes/java | joint_or_at_fp_0 | 420 | 24002 | 92.38% | 1 | 4166.32 | 19762.91 | 48.234 | 95.92% | 99.86% | `{"filegroups/java_general_layout_recovery": 0.9967110753059387, "filegroups/java_retained_hnm_recovery": 0.9959410429000854, "filegroups/source": 0.9708070158958435, "filetypes/java": 0.7719668745994568, "general": 0.7413116693496704}` |
-| filetypes/gif | no_policy | 13 | 381 | 92.31% | 0 | 0.00 | 783198.33 | 0.000 | 96.00% | 99.75% | `{}` |
-| filetypes/shell | learned_blend_at_fp_0 | 2233 | 26368 | 91.76% | 1 | 3792.48 | 17989.71 | 48.234 | 95.68% | 99.35% | `{}` |
-| filetypes/powershell† | max_rule | 810 | 856 | 91.73% | 1 | 116822.43 | 552979.33 | 48.234 | 95.62% | 95.92% | `{"filegroups/scripts": 0.9979903273387091, "filetypes/powershell": 0.9979903273387091, "general": 0.9979903273387091}` |
+| filetypes/mp3 | no_policy | 16 | 57 | 100.00% | 0 | 0.00 | 5119948.37 | 0.000 | 100.00% | 100.00% | `{}` |
+| filetypes/ico | no_policy | 15 | 136 | 100.00% | 0 | 0.00 | 2178661.06 | 0.000 | 100.00% | 100.00% | `{}` |
+| filetypes/bmp | calibrate_inherited | 12 | 34 | 100.00% | 0 | 0.00 | 8433964.34 | 0.000 | 100.00% | 100.00% | `{"filegroups/images": 0.9886791265232675, "general": 0.9996389188601866}` |
+| filetypes/applescript | no_policy | 11 | 74 | 100.00% | 0 | 0.00 | 3967438.39 | 0.000 | 100.00% | 100.00% | `{}` |
+| filetypes/composer | no_policy | 10 | 701 | 100.00% | 0 | 0.00 | 426439.41 | 0.000 | 100.00% | 100.00% | `{}` |
+| filetypes/groovy | no_policy | 9 | 742 | 100.00% | 0 | 0.00 | 402923.58 | 0.000 | 100.00% | 100.00% | `{}` |
+| filetypes/kotlin† | max_rule | 3372 | 6738 | 99.85% | 1 | 14841.20 | 70385.08 | 46.912 | 99.91% | 99.94% | `{"filegroups/source": 0.9994984797347232, "filetypes/kotlin": 0.9994984797347232, "general": 0.9994984797347232}` |
+| filetypes/elf | joint_or_at_fp_1 | 25267 | 106832 | 99.63% | 1 | 936.05 | 4440.41 | 46.912 | 99.81% | 99.93% | `{"filegroups/native": 0.8500940799713135, "filetypes/elf": 0.9426401257514954, "general": 0.9980369210243225}` |
+| filetypes/cab† | specialist_primary_with_escape | 111 | 16 | 99.10% | 1 | 6250000.00 | 26395739.73 | 46.912 | 99.10% | 98.43% | `{"filegroups/archives": 1.0000001192092896, "filetypes/cab": 1.0000001192092896, "general": 1.0000001192092896}` |
+| filetypes/package.json† | max_rule | 1433 | 9394 | 98.95% | 1 | 10645.09 | 50488.82 | 46.912 | 99.44% | 99.85% | `{"filegroups/config": 0.9991559989546247, "filetypes/package.json": 0.9991559989546247, "general": 0.9991559989546247}` |
+| filetypes/pdf† | max_rule | 22284 | 3461 | 98.73% | 1 | 28893.38 | 136992.18 | 46.912 | 99.36% | 98.90% | `{"filegroups/documents": 0.9900786240746356, "filetypes/pdf": 0.9900786240746356, "general": 0.9900786240746356}` |
+| filetypes/ole_doc† | max_rule | 10999 | 3085 | 98.70% | 1 | 32414.91 | 153678.67 | 46.912 | 99.34% | 98.98% | `{"filegroups/documents": 0.9953477532409706, "filetypes/ole_doc": 0.9953477532409706, "general": 0.9953477532409706}` |
+| filetypes/rar† | or_general_primary | 2936 | 10 | 98.67% | 1 | 10000000.00 | 39416330.24 | 46.912 | 99.31% | 98.64% | `{"filegroups/archives": 1.0000001192092896, "general": 1.0000001192092896}` |
+| filetypes/batch | learned_blend_at_fp_1 | 22578 | 1062 | 98.48% | 1 | 94161.96 | 445904.99 | 46.912 | 99.23% | 98.54% | `{}` |
+| filetypes/dmg | no_policy | 42 | 55 | 97.62% | 0 | 0.00 | 5301105.50 | 0.000 | 98.80% | 98.97% | `{}` |
+| filetypes/lnk† | max_rule | 571 | 149 | 97.55% | 1 | 671140.94 | 3144081.01 | 46.912 | 98.67% | 97.92% | `{"filegroups/config": 0.9891040319854038, "filetypes/lnk": 0.9891040319854038, "general": 0.9891040319854038}` |
+| filetypes/7z† | max_rule | 1133 | 69 | 97.35% | 1 | 1449275.36 | 6691432.89 | 46.912 | 98.61% | 97.42% | `{"filegroups/archives": 0.9850644552962916, "filetypes/7z": 0.9850644552962916, "general": 0.9850644552962916}` |
+| filetypes/json | learned_blend_at_fp_0 | 208 | 41024 | 97.12% | 0 | 0.00 | 7302.12 | 0.000 | 98.54% | 99.99% | `{}` |
+| filetypes/ruby | learned_blend_at_fp_1 | 1169 | 25954 | 96.75% | 1 | 3852.97 | 18276.65 | 46.912 | 98.31% | 99.86% | `{}` |
+| filetypes/vbs | learned_blend_at_fp_1 | 1767 | 563 | 96.72% | 1 | 177619.89 | 839808.29 | 46.912 | 98.30% | 97.47% | `{}` |
+| filetypes/ooxml† | specialist_primary_with_escape | 8440 | 686 | 96.56% | 1 | 145772.59 | 689641.29 | 46.912 | 98.25% | 96.81% | `{"filegroups/documents": 0.9913142126886952, "filetypes/ooxml": 0.9815788889704856, "general": 0.9982714137941896}` |
+| filetypes/java_class† | max_rule | 1634 | 186165 | 96.45% | 1 | 537.16 | 2548.18 | 46.912 | 98.16% | 99.97% | `{"filegroups/bytecode": 0.9998900950623094, "filetypes/java_class": 0.9998900950623094, "general": 0.9998900950623094}` |
+| filetypes/static-lib | learned_blend_at_fp_1 | 129 | 1871 | 96.12% | 1 | 53447.35 | 253293.48 | 46.912 | 97.64% | 99.70% | `{}` |
+| filetypes/pkg_info | joint_or_at_fp_1 | 186 | 2176 | 95.70% | 1 | 45955.88 | 217821.02 | 46.912 | 97.53% | 99.62% | `{"filegroups/config": 0.9873684644699097, "filetypes/pkg_info": 0.7147952318191528, "general": 0.6610947847366333}` |
+| filetypes/java | learned_blend_at_fp_0 | 416 | 24026 | 95.43% | 1 | 4162.16 | 19743.17 | 46.912 | 97.54% | 99.92% | `{}` |
+| filetypes/shell† | specialist_primary_with_escape | 2253 | 27010 | 95.30% | 1 | 3702.33 | 17562.15 | 46.912 | 97.57% | 99.63% | `{"filegroups/scripts": 0.9947089616527455, "filetypes/shell": 0.9988700127342546, "general": 0.9924438815757325}` |
+| filetypes/data† | max_rule | 732 | 25574 | 95.22% | 1 | 3910.22 | 18548.20 | 46.912 | 97.48% | 99.86% | `{"filegroups/data": 0.9967777458345831, "filegroups/data_recovery": 0.9967777458345831, "general": 0.9967777458345831}` |
+| filetypes/gem | joint_or_at_fp_0 | 329 | 16313 | 95.14% | 1 | 6130.08 | 29076.93 | 46.912 | 97.36% | 99.90% | `{"filegroups/archives": 0.9707307815551758, "filetypes/gem": 0.9640169739723206, "general": 0.9269240498542786}` |
+| filetypes/powershell† | max_rule | 816 | 929 | 94.36% | 1 | 107642.63 | 509614.25 | 46.912 | 97.04% | 97.31% | `{"filegroups/scripts": 0.9969555333889176, "filetypes/powershell": 0.9969555333889176, "general": 0.9969555333889176}` |
+| filetypes/rtf† | specialist_primary_with_escape | 865 | 126 | 93.87% | 1 | 793650.79 | 3709497.07 | 46.912 | 96.78% | 94.55% | `{"filegroups/documents": 0.8498341613940026, "filetypes/rtf": 0.8478719845372575, "general": 0.9347460909381946}` |
 
 ## L100 Hostile
 
@@ -48,33 +48,33 @@ Levels use the [shared pool-adjusted allowance](https://github.com/atomdrift-pro
 
 | Route | Policy | Malware | Benign | Recall | FP | FP/100M | 95% CI upper (FP/100M) | Global FP/100M | F1 | Accuracy | Thresholds |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| filetypes/ne† | or_general_primary | 50 | 3 | 100.00% | 1 | 33333333.33 | 86464963.78 | 48.234 | 99.01% | 98.11% | `{"filegroups/native": 1.0000001192092896, "general": 1.0000001192092896}` |
-| filetypes/mp3 | no_policy | 16 | 56 | 100.00% | 0 | 0.00 | 5208952.72 | 0.000 | 100.00% | 100.00% | `{}` |
-| filetypes/ico | no_policy | 15 | 128 | 100.00% | 0 | 0.00 | 2313240.53 | 0.000 | 100.00% | 100.00% | `{}` |
-| filetypes/bmp | calibrate_inherited | 12 | 34 | 100.00% | 0 | 0.00 | 8433964.34 | 0.000 | 100.00% | 100.00% | `{"filegroups/images": 0.9957609100439947, "general": 0.9994953232708265}` |
-| filetypes/groovy | no_policy | 9 | 741 | 100.00% | 0 | 0.00 | 403466.24 | 0.000 | 100.00% | 100.00% | `{}` |
-| filetypes/svg | calibrate_inherited | 2 | 60430 | 100.00% | 0 | 0.00 | 4957.24 | 0.000 | 100.00% | 100.00% | `{"filegroups/images": 0.9957609100439947, "general": 0.9994953232708265}` |
-| filetypes/pbxproj | calibrate_inherited | 1 | 8 | 100.00% | 0 | 0.00 | 31234397.81 | 0.000 | 100.00% | 100.00% | `{"filegroups/build": 0.7893214130610691, "general": 0.9994953232708265}` |
-| filetypes/kotlin† | specialist_primary_with_escape | 3374 | 6760 | 99.82% | 1 | 14792.90 | 70156.08 | 48.234 | 99.90% | 99.93% | `{"filegroups/source": 0.999130665413598, "filetypes/kotlin": 0.9871869956583398, "general": 0.9880805468955205}` |
-| filetypes/elf | joint_or_at_fp_1 | 25084 | 102381 | 99.51% | 1 | 976.74 | 4633.46 | 48.234 | 99.75% | 99.90% | `{"filegroups/historical_filetypes_elf_frozen": 0.9813887476921082, "filegroups/native": 0.9047781229019165, "filetypes/elf": 0.9646856188774109, "general": 0.995267927646637}` |
-| filetypes/pdf | learned_blend_at_fp_1 | 22288 | 3459 | 98.70% | 1 | 28910.09 | 137071.35 | 48.234 | 99.35% | 98.87% | `{}` |
-| filetypes/batch† | specialist_primary_with_escape | 22561 | 1061 | 98.67% | 1 | 94250.71 | 446324.51 | 48.234 | 99.33% | 98.72% | `{"filegroups/scripts": 0.9970401985882249, "filetypes/batch": 0.9537565582245016, "general": 0.9963228035991045}` |
-| filetypes/rar† | or_general_primary | 2892 | 10 | 98.65% | 1 | 10000000.00 | 39416330.24 | 48.234 | 99.30% | 98.62% | `{"filegroups/archives": 1.0000001192092896, "general": 1.0000001192092896}` |
-| filetypes/cab | max_rule | 112 | 15 | 98.21% | 1 | 6666666.67 | 27939619.36 | 48.234 | 98.65% | 97.64% | `{}` |
-| filetypes/ooxml† | max_rule | 8444 | 677 | 98.16% | 1 | 147710.49 | 698784.01 | 48.234 | 99.07% | 98.29% | `{"filegroups/documents": 0.9950378289200845, "filetypes/ooxml": 0.9950378289200845, "general": 0.9950378289200845}` |
-| filetypes/ole_doc† | max_rule | 10987 | 3078 | 97.97% | 1 | 32488.63 | 154027.95 | 48.234 | 98.97% | 98.41% | `{"filegroups/documents": 0.9955453150194044, "filetypes/ole_doc": 0.9955453150194044, "general": 0.9955453150194044}` |
-| filetypes/lnk† | max_rule | 570 | 150 | 97.72% | 1 | 666666.67 | 3123381.69 | 48.234 | 98.76% | 98.06% | `{"filegroups/config": 0.9988167742021807, "filegroups/filetypes_lnk_oct26": 0.9988167742021807, "filegroups/lnk_general_layout_recovery": 0.9988167742021807, "filegroups/lnk_recovered": 0.9988167742021807, "filetypes/lnk": 0.9988167742021807, "general": 0.9988167742021807}` |
-| filetypes/7z† | max_rule | 1130 | 68 | 97.43% | 1 | 1470588.24 | 6787136.33 | 48.234 | 98.66% | 97.50% | `{"filegroups/archives": 0.9681225571929571, "filetypes/7z": 0.9681225571929571, "general": 0.9681225571929571}` |
-| filetypes/vbs† | max_rule | 1757 | 565 | 97.38% | 1 | 176991.15 | 836845.37 | 48.234 | 98.65% | 97.98% | `{"filegroups/code_pooled_recovery": 0.9990844076618208, "filegroups/scripts": 0.9990844076618208, "filegroups/vbs_hnm_recovery": 0.9990844076618208, "filetypes/vbs": 0.9990844076618208, "general": 0.9990844076618208}` |
-| filetypes/html | joint_or_at_fp_1 | 11736 | 59309 | 96.36% | 1 | 1686.08 | 7998.31 | 48.234 | 98.14% | 99.40% | `{"filegroups/documents": 0.9993305802345276, "filegroups/historical_filegroups_documents_frozen": 0.9527536630630493, "filegroups/historical_filetypes_html_frozen": 0.9733124375343323, "filegroups/html_benign_weight_recovery": 0.9956848621368408, "filegroups/html_general_layout_recovery": 0.9970718622207642, "filegroups/html_hnm_recovery": 0.9312760829925537, "filegroups/nightly_filetypes_html_frozen": 0.9876369833946228, "filetypes/html": 0.9960888624191284, "general": 0.9776138067245483}` |
-| filetypes/static-lib | learned_blend_at_fp_1 | 129 | 1905 | 96.12% | 1 | 52493.44 | 248777.19 | 48.234 | 97.64% | 99.71% | `{}` |
-| filetypes/pkg_info | joint_or_at_fp_1 | 188 | 2079 | 95.74% | 1 | 48100.05 | 227974.76 | 48.234 | 97.56% | 99.60% | `{"filegroups/config": 0.9851402044296265, "filetypes/pkg_info": 0.9199722409248352, "general": 0.5688101053237915}` |
-| filetypes/gem | joint_or_at_fp_0 | 328 | 16210 | 95.73% | 1 | 6169.03 | 29261.67 | 48.234 | 97.67% | 99.91% | `{"filegroups/archives": 0.9556777477264404, "filetypes/gem": 0.9553341269493103, "general": 0.8141842484474182}` |
-| filetypes/json | joint_or_at_fp_1 | 216 | 40803 | 95.37% | 1 | 2450.80 | 11625.73 | 48.234 | 97.40% | 99.97% | `{"filegroups/config": 0.9263185858726501, "filegroups/json_general_layout_recovery": 0.9999882578849792, "filegroups/nightly_filegroups_config_frozen": 0.761475145816803, "filegroups/nightly_filetypes_json_frozen": 0.9651357531547546, "filetypes/json": 0.9466941952705383, "general": 0.850417971611023}` |
-| filetypes/ruby | learned_blend_at_fp_1 | 1170 | 25904 | 94.53% | 1 | 3860.41 | 18311.93 | 48.234 | 97.15% | 99.76% | `{}` |
-| filetypes/pyproject.toml | no_policy | 18 | 147 | 94.44% | 0 | 0.00 | 2017288.01 | 0.000 | 97.14% | 99.39% | `{}` |
-| filetypes/rtf† | max_rule | 864 | 126 | 93.87% | 1 | 793650.79 | 3709497.07 | 48.234 | 96.78% | 94.55% | `{"filegroups/documents": 0.9049941535394469, "filegroups/historical_filegroups_documents_frozen": 0.9049941535394469, "filegroups/historical_filetypes_rtf_frozen": 0.9049941535394469, "filetypes/rtf": 0.9049941535394469, "general": 0.9049941535394469}` |
-| filetypes/java | joint_or_at_fp_0 | 420 | 24002 | 92.38% | 1 | 4166.32 | 19762.91 | 48.234 | 95.92% | 99.86% | `{"filegroups/java_general_layout_recovery": 0.9967110753059387, "filegroups/java_retained_hnm_recovery": 0.9959410429000854, "filegroups/source": 0.9708070158958435, "filetypes/java": 0.7719668745994568, "general": 0.7413116693496704}` |
-| filetypes/gif | no_policy | 13 | 381 | 92.31% | 0 | 0.00 | 783198.33 | 0.000 | 96.00% | 99.75% | `{}` |
-| filetypes/shell | learned_blend_at_fp_0 | 2233 | 26368 | 91.76% | 1 | 3792.48 | 17989.71 | 48.234 | 95.68% | 99.35% | `{}` |
-| filetypes/powershell† | max_rule | 810 | 856 | 91.73% | 1 | 116822.43 | 552979.33 | 48.234 | 95.62% | 95.92% | `{"filegroups/scripts": 0.9979890673461193, "filetypes/powershell": 0.9979890673461193, "general": 0.9979890673461193}` |
+| filetypes/mp3 | no_policy | 16 | 57 | 100.00% | 0 | 0.00 | 5119948.37 | 0.000 | 100.00% | 100.00% | `{}` |
+| filetypes/ico | no_policy | 15 | 136 | 100.00% | 0 | 0.00 | 2178661.06 | 0.000 | 100.00% | 100.00% | `{}` |
+| filetypes/bmp | calibrate_inherited | 12 | 34 | 100.00% | 0 | 0.00 | 8433964.34 | 0.000 | 100.00% | 100.00% | `{"filegroups/images": 0.9881443012670988, "general": 0.99954610730617}` |
+| filetypes/applescript | no_policy | 11 | 74 | 100.00% | 0 | 0.00 | 3967438.39 | 0.000 | 100.00% | 100.00% | `{}` |
+| filetypes/composer | no_policy | 10 | 701 | 100.00% | 0 | 0.00 | 426439.41 | 0.000 | 100.00% | 100.00% | `{}` |
+| filetypes/groovy | no_policy | 9 | 742 | 100.00% | 0 | 0.00 | 402923.58 | 0.000 | 100.00% | 100.00% | `{}` |
+| filetypes/kotlin† | max_rule | 3372 | 6738 | 99.85% | 1 | 14841.20 | 70385.08 | 46.912 | 99.91% | 99.94% | `{"filegroups/source": 0.9994939467668027, "filetypes/kotlin": 0.9994939467668027, "general": 0.9994939467668027}` |
+| filetypes/elf | joint_or_at_fp_1 | 25267 | 106832 | 99.63% | 1 | 936.05 | 4440.41 | 46.912 | 99.81% | 99.93% | `{"filegroups/native": 0.8500940799713135, "filetypes/elf": 0.9426401257514954, "general": 0.9980369210243225}` |
+| filetypes/cab† | specialist_primary_with_escape | 111 | 16 | 99.10% | 1 | 6250000.00 | 26395739.73 | 46.912 | 99.10% | 98.43% | `{"filegroups/archives": 1.0000001192092896, "filetypes/cab": 1.0000001192092896, "general": 1.0000001192092896}` |
+| filetypes/package.json† | max_rule | 1433 | 9394 | 98.95% | 1 | 10645.09 | 50488.82 | 46.912 | 99.44% | 99.85% | `{"filegroups/config": 0.9991481177112321, "filetypes/package.json": 0.9991481177112321, "general": 0.9991481177112321}` |
+| filetypes/pdf† | max_rule | 22284 | 3461 | 98.73% | 1 | 28893.38 | 136992.18 | 46.912 | 99.36% | 98.90% | `{"filegroups/documents": 0.9900734564162984, "filetypes/pdf": 0.9900734564162984, "general": 0.9900734564162984}` |
+| filetypes/ole_doc† | max_rule | 10999 | 3085 | 98.70% | 1 | 32414.91 | 153678.67 | 46.912 | 99.34% | 98.98% | `{"filegroups/documents": 0.9953435745407355, "filetypes/ole_doc": 0.9953435745407355, "general": 0.9953435745407355}` |
+| filetypes/rar† | or_general_primary | 2936 | 10 | 98.67% | 1 | 10000000.00 | 39416330.24 | 46.912 | 99.31% | 98.64% | `{"filegroups/archives": 1.0000001192092896, "general": 1.0000001192092896}` |
+| filetypes/batch | learned_blend_at_fp_1 | 22578 | 1062 | 98.48% | 1 | 94161.96 | 445904.99 | 46.912 | 99.23% | 98.54% | `{}` |
+| filetypes/dmg | no_policy | 42 | 55 | 97.62% | 0 | 0.00 | 5301105.50 | 0.000 | 98.80% | 98.97% | `{}` |
+| filetypes/lnk† | max_rule | 571 | 149 | 97.55% | 1 | 671140.94 | 3144081.01 | 46.912 | 98.67% | 97.92% | `{"filegroups/config": 0.9891035448895641, "filetypes/lnk": 0.9891035448895641, "general": 0.9891035448895641}` |
+| filetypes/7z† | max_rule | 1133 | 69 | 97.35% | 1 | 1449275.36 | 6691432.89 | 46.912 | 98.61% | 97.42% | `{"filegroups/archives": 0.9850633690181688, "filetypes/7z": 0.9850633690181688, "general": 0.9850633690181688}` |
+| filetypes/json | learned_blend_at_fp_0 | 208 | 41024 | 97.12% | 0 | 0.00 | 7302.12 | 0.000 | 98.54% | 99.99% | `{}` |
+| filetypes/ruby | learned_blend_at_fp_1 | 1169 | 25954 | 96.75% | 1 | 3852.97 | 18276.65 | 46.912 | 98.31% | 99.86% | `{}` |
+| filetypes/vbs | learned_blend_at_fp_1 | 1767 | 563 | 96.72% | 1 | 177619.89 | 839808.29 | 46.912 | 98.30% | 97.47% | `{}` |
+| filetypes/ooxml† | specialist_primary_with_escape | 8440 | 686 | 96.56% | 1 | 145772.59 | 689641.29 | 46.912 | 98.25% | 96.81% | `{"filegroups/documents": 0.9913118207707187, "filetypes/ooxml": 0.981571166683643, "general": 0.9982707529997048}` |
+| filetypes/java_class† | max_rule | 1634 | 186165 | 96.45% | 1 | 537.16 | 2548.18 | 46.912 | 98.16% | 99.97% | `{"filegroups/bytecode": 0.9998826877580826, "filetypes/java_class": 0.9998826877580826, "general": 0.9998826877580826}` |
+| filetypes/static-lib | learned_blend_at_fp_1 | 129 | 1871 | 96.12% | 1 | 53447.35 | 253293.48 | 46.912 | 97.64% | 99.70% | `{}` |
+| filetypes/pkg_info | joint_or_at_fp_1 | 186 | 2176 | 95.70% | 1 | 45955.88 | 217821.02 | 46.912 | 97.53% | 99.62% | `{"filegroups/config": 0.9873684644699097, "filetypes/pkg_info": 0.7147952318191528, "general": 0.6610947847366333}` |
+| filetypes/java | learned_blend_at_fp_0 | 416 | 24026 | 95.43% | 1 | 4162.16 | 19743.17 | 46.912 | 97.54% | 99.92% | `{}` |
+| filetypes/shell† | specialist_primary_with_escape | 2253 | 27010 | 95.30% | 1 | 3702.33 | 17562.15 | 46.912 | 97.57% | 99.63% | `{"filegroups/scripts": 0.9944848098021154, "filetypes/shell": 0.9988515268937332, "general": 0.992109736771956}` |
+| filetypes/data† | max_rule | 732 | 25574 | 95.22% | 1 | 3910.22 | 18548.20 | 46.912 | 97.48% | 99.86% | `{"filegroups/data": 0.996675742451732, "filegroups/data_recovery": 0.996675742451732, "general": 0.996675742451732}` |
+| filetypes/gem | joint_or_at_fp_0 | 329 | 16313 | 95.14% | 1 | 6130.08 | 29076.93 | 46.912 | 97.36% | 99.90% | `{"filegroups/archives": 0.9707307815551758, "filetypes/gem": 0.9640169739723206, "general": 0.9269240498542786}` |
+| filetypes/powershell† | max_rule | 816 | 929 | 94.36% | 1 | 107642.63 | 509614.25 | 46.912 | 97.04% | 97.31% | `{"filegroups/scripts": 0.9969534848854156, "filetypes/powershell": 0.9969534848854156, "general": 0.9969534848854156}` |
+| filetypes/rtf† | specialist_primary_with_escape | 865 | 126 | 93.87% | 1 | 793650.79 | 3709497.07 | 46.912 | 96.78% | 94.55% | `{"filegroups/documents": 0.849832293669682, "filetypes/rtf": 0.8478680571752407, "general": 0.9347390398619969}` |

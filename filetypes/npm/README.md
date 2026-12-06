@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `npm` slice of the locked test partition: 4,055 malware / 86,973 benign (91,028 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `npm` slice of the locked test partition: 4,123 malware / 96,433 benign (100,556 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.932508 | 0.986647 | 0.764545 | 61.90% | - |
+| 0.982204 | 0.998070 | 0.719851 | 56.25% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `npm` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.962783 | 0.992400 | 0.568953 | 39.76% | 0.0067 | — |
+| 0.982438 | 0.998161 | 0.570388 | 39.90% | 0.0056 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -28,14 +28,14 @@ Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero ob
 
 ## Routing
 
-Files matching `npm` are scored by `filegroups/archive_oct31`, `filegroups/archives`, `filegroups/filegroups_archive_oct26`, `filegroups/filetypes_npm_oct26`, `filegroups/npm_benign_weight_recovery`, `filegroups/npm_general_layout_recovery`, `filegroups/npm_new_training_recovery`, `filegroups/npm_retained_hnm_recovery`, `filegroups/npm_six_seed_complement`, `filetypes/npm`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
+Files matching `npm` are scored by `filegroups/archives`, `filetypes/npm`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
 
 ## Training
 
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 543,542 (24,648 mal / 518,894 ben) |
+| Train rows | 572,896 (25,588 mal / 547,308 ben) |
 | Feature spec | 31846 features (`accepted_pinned`) |
 | n_estimators | 800 |
 | num_leaves | 96 |

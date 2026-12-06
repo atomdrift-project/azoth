@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `vsix` slice of the locked test partition: 31 malware / 1,037 benign (1,068 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `vsix` slice of the locked test partition: 31 malware / 1,056 benign (1,087 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.894789 | 0.986624 | 0.877193 | 80.65% | - |
+| 0.948824 | 0.994593 | 0.912281 | 83.87% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `vsix` 
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.894456 | 0.987806 | 0.877193 | 80.65% | 0.0066 | — |
+| 0.947799 | 0.994257 | 0.912281 | 83.87% | 0.0041 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,7 +35,7 @@ Files matching `vsix` are scored by `filegroups/archives`, `filetypes/vsix`, `ge
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 6,265 (152 mal / 6,113 ben) |
+| Train rows | 6,349 (151 mal / 6,198 ben) |
 | Feature spec | 50111 features (`accepted_pinned`) |
 | n_estimators | 400 |
 | num_leaves | 96 |

@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `html` slice of the locked test partition: 12,046 malware / 59,650 benign (71,696 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `html` slice of the locked test partition: 12,063 malware / 64,732 benign (76,795 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.999579 | 0.999872 | 0.980284 | 96.17% | - |
+| 0.998996 | 0.999583 | 0.931390 | 87.16% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `html` 
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.989754 | 0.996587 | 0.926381 | 86.29% | 0.0082 | — |
+| 0.988015 | 0.995819 | 0.902865 | 82.29% | 0.0077 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -28,14 +28,14 @@ Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero ob
 
 ## Routing
 
-Files matching `html` are scored by `filegroups/documents`, `filegroups/historical_filegroups_documents_frozen`, `filegroups/historical_filetypes_html_frozen`, `filegroups/html_benign_weight_recovery`, `filegroups/html_general_layout_recovery`, `filegroups/html_hnm_recovery`, `filegroups/nightly_filetypes_html_frozen`, `filetypes/html`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
+Files matching `html` are scored by `filegroups/documents`, `filetypes/html`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
 
 ## Training
 
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 423,359 (67,685 mal / 355,674 ben) |
+| Train rows | 452,501 (67,787 mal / 384,714 ben) |
 | Feature spec | 19224 features (`accepted_pinned`) |
 | n_estimators | 250 |
 | num_leaves | 96 |

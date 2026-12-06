@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `csharp` slice of the locked test partition: 363 malware / 10,864 benign (11,227 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `csharp` slice of the locked test partition: 361 malware / 10,877 benign (11,238 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.990868 | 0.999731 | 0.835200 | 71.90% | - |
+| 0.994208 | 0.999823 | 0.882716 | 79.22% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `csharp
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.976422 | 0.999340 | 0.427646 | 27.27% | 0.0049 | — |
+| 0.985383 | 0.999549 | 0.697842 | 53.74% | 0.0032 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `csharp` are scored by `filegroups/source`, `filetypes/csharp`, `
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 67,645 (2,394 mal / 65,251 ben) |
-| Feature spec | 20281 features (`route_specific`) |
+| Train rows | 67,739 (2,387 mal / 65,352 ben) |
+| Feature spec | 20343 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

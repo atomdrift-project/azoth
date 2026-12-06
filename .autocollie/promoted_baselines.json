@@ -1,0 +1,27 @@
+{
+  "schema": "autocollie.promoted_baselines.v1",
+  "routes": {
+    "general": {
+      "route": "general",
+      "promote_key": "de3d825ab6389793",
+      "full_train_key": "de3d825ab6389793",
+      "updated_at": "2026-12-04T16:24:44.280441+00:00",
+      "candidate_root": "/home/t/src/collimator/out/autocollie/staged-validation/de3d825ab6389793-gp970953",
+      "configuration_only": true,
+      "source": "autocollie_staged_validation",
+      "model_revision": "df37c811830ffa13a460f3495d6f21a201f99be74230275a09b4c625f1296998",
+      "feature_spec_sha256": "c09202a81d059f73ca1d473620553098703525f5bdf16360c55bb5c07c87c3a5"
+    },
+    "filegroups/data_recovery": {
+      "route": "filegroups/data_recovery",
+      "promote_key": "7f435c9b423d2f2f",
+      "full_train_key": "7f435c9b423d2f2f",
+      "updated_at": "2026-12-04T16:57:17.008593+00:00",
+      "candidate_root": "/home/t/src/collimator/out/autocollie/staged-validation/7f435c9b423d2f2f-wtmdcdc4",
+      "configuration_only": true,
+      "source": "autocollie_staged_validation",
+      "model_revision": "3b40902e12627d69fb87f67680533e56635833e07c819a3810e60c6990d611f8",
+      "feature_spec_sha256": "1035e4349189b4a25ec03d63b9d3e90c0fb92307d7c7a0b5cd212a6d00b396dc"
+    }
+  }
+}

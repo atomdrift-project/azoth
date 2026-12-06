@@ -6,11 +6,11 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `tar` slice of the locked test partition: 3,064 malware / 19,436 benign (22,500 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `tar` slice of the locked test partition: 3,069 malware / 21,519 benign (24,588 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.990210 | 0.997546 | 0.855067 | 74.90% | - |
+| 0.990322 | 0.998109 | 0.851374 | 74.19% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `tar` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.990948 | 0.997789 | 0.716380 | 55.83% | 0.0087 | — |
+| 0.991650 | 0.998402 | 0.729417 | 57.45% | 0.0080 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -28,15 +28,15 @@ Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero ob
 
 ## Routing
 
-Files matching `tar` are scored by `filegroups/archives`, `filegroups/filegroups_archive_oct26`, `filegroups/filetypes_tar_oct26`, `filegroups/tar_benign_weight_recovery`, `filegroups/tar_general_layout_recovery`, `filegroups/tar_retained_hnm_recovery`, `filetypes/tar`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
+Files matching `tar` are scored by `filegroups/archives`, `filetypes/tar`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
 
 ## Training
 
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 135,566 (18,495 mal / 117,071 ben) |
-| Feature spec | 208636 features (`route_specific`) |
+| Train rows | 147,195 (18,538 mal / 128,657 ben) |
+| Feature spec | 255558 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

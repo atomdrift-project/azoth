@@ -10,7 +10,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `chm` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.993499 | 0.976496 | 0.000000 | 0.00% | - |
+| 0.993499 | 0.976496 | 0.153846 | 8.33% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `chm` s
 
 | PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.999249 | 0.997863 | 0.000000 | 0.00% | 0.0622 | — |
+| 1.000000 | 1.000000 | 0.000000 | 0.00% | 0.0661 | — |
 
 ## Recall by FP level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `chm` are scored by `filegroups/archives`, `general`. The ensembl
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 254 (182 mal / 72 ben) |
-| Feature spec | 6707 features (`route_specific`) |
+| Train rows | 253 (186 mal / 67 ben) |
+| Feature spec | 6811 features (`route_specific`) |
 | n_estimators | 200 |
 | num_leaves | 16 |
 | max_depth | 6 |

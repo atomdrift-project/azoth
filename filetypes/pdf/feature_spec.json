@@ -1,7 +1,7 @@
 {
   "version": 20,
   "abi_version": 20,
-  "feature_layout_hash": "9e01a31c9e505b5be9ddcc83e3664dc6ed61ccaf7640b9d9b0707c6cde83441c",
+  "feature_layout_hash": "62ef8af6125db5ec151fef09464febbab11d2d53100ce25dc888a3b712e6c60a",
   "presence_vocab": [
     "metadata",
     "metadata/document",
@@ -39,6 +39,7 @@
     "micro-behaviors/process",
     "micro-behaviors/process/create",
     "micro-behaviors/process/interpreter",
+    "micro-behaviors/ui",
     "objectives",
     "objectives/anti-analysis",
     "objectives/anti-analysis/analysis-bomb",
@@ -931,6 +932,7 @@
     "present:micro-behaviors/process",
     "present:micro-behaviors/process/create",
     "present:micro-behaviors/process/interpreter",
+    "present:micro-behaviors/ui",
     "present:objectives",
     "present:objectives/anti-analysis",
     "present:objectives/anti-analysis/analysis-bomb",
@@ -987,6 +989,7 @@
     "maxcrit:micro-behaviors/process",
     "maxcrit:micro-behaviors/process/create",
     "maxcrit:micro-behaviors/process/interpreter",
+    "maxcrit:micro-behaviors/ui",
     "maxcrit:objectives",
     "maxcrit:objectives/anti-analysis",
     "maxcrit:objectives/anti-analysis/analysis-bomb",
@@ -1278,7 +1281,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 382,
+  "total_features": 384,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",
