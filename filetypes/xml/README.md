@@ -6,25 +6,25 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `xml` slice of the locked test partition: 281 malware / 43,960 benign (44,241 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `xml` slice of the locked test partition: 280 malware / 43,943 benign (44,223 rows).
 
-| PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
+| PR AUC | ROC AUC | F1 | Recall @ FPR 6000 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.852879 | 0.989022 | 0.713318 | 56.23% | - |
+| 0.840376 | 0.987949 | 0.666667 | 50.36% | - |
 
 ## Specialist Performance
 
 `filetypes/xml` specialist scored alone on the same held-out slice, using its saved thresholds.
 
-| PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
+| PR AUC | ROC AUC | F1 | Recall @ FPR 6000 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.865441 | 0.989617 | 0.505319 | 33.81% | 0.0112 | — |
+| 0.853803 | 0.988346 | 0.469945 | 30.71% | 0.0111 | — |
 
 ## Recall by FP level (pool-adjusted)
 
 <img src="recall_curve.svg" alt="xml: recall by FP level (pool-adjusted)" height="300" />
 
-Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero observed calibration FPs; positive L allows `1 + (L - 1) * N / 100_000_000` for N benigns. See the [shared level definition](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md). The vertical dashed line marks the L25 deploy operating point.
+Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero observed calibration FPs; positive L allows `1 + (L - 1) * N / 100_000_000` for N benigns. See the [shared level definition](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md). The vertical dashed line marks the FPR 6000 reported operating point.
 
 ## Routing
 
@@ -35,7 +35,7 @@ Files matching `xml` are scored by `filegroups/config`, `filetypes/xml`, `genera
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 264,631 (2,888 mal / 261,743 ben) |
+| Train rows | 264,583 (2,877 mal / 261,706 ben) |
 | Feature spec | 645 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |

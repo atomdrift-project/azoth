@@ -6,25 +6,25 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `static-lib` slice of the locked test partition: 67 malware / 1,912 benign (1,979 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `static-lib` slice of the locked test partition: 67 malware / 1,900 benign (1,967 rows).
 
-| PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
+| PR AUC | ROC AUC | F1 | Recall @ FPR 6000 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.994509 | 0.999696 | 0.984848 | 97.01% | - |
+| 0.995713 | 0.999788 | 0.910569 | 83.58% | - |
 
 ## Specialist Performance
 
 `filetypes/static-lib` specialist scored alone on the same held-out slice, using its saved thresholds.
 
-| PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
+| PR AUC | ROC AUC | F1 | Recall @ FPR 6000 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.994598 | 0.999703 | 0.928000 | 86.57% | 0.0186 | — |
+| 0.995713 | 0.999788 | 0.873950 | 77.61% | 0.0174 | — |
 
 ## Recall by FP level (pool-adjusted)
 
 <img src="recall_curve.svg" alt="static-lib: recall by FP level (pool-adjusted)" height="300" />
 
-Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero observed calibration FPs; positive L allows `1 + (L - 1) * N / 100_000_000` for N benigns. See the [shared level definition](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md). The vertical dashed line marks the L25 deploy operating point.
+Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero observed calibration FPs; positive L allows `1 + (L - 1) * N / 100_000_000` for N benigns. See the [shared level definition](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md). The vertical dashed line marks the FPR 6000 reported operating point.
 
 ## Routing
 
@@ -35,8 +35,8 @@ Files matching `static-lib` are scored by `filegroups/native`, `filetypes/static
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 12,821 (1,413 mal / 11,408 ben) |
-| Feature spec | 1054 features (`route_specific`) |
+| Train rows | 12,728 (1,412 mal / 11,316 ben) |
+| Feature spec | 1047 features (`route_specific`) |
 | n_estimators | 250 |
 | num_leaves | 16 |
 | max_depth | 6 |

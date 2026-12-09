@@ -17,7 +17,7 @@ Files matching `audio` are scored by none. The ensemble's decisions apply the sa
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 1,185 (110 mal / 1,075 ben) |
+| Train rows | 1,190 (111 mal / 1,079 ben) |
 | Feature spec | 211 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |

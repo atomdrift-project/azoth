@@ -1,7 +1,7 @@
 {
-  "version": 20,
+  "version": 28,
   "abi_version": 20,
-  "feature_layout_hash": "832cb2e717154e5be6b13d4ff6728b26ffcb99e815a3269d98a8f9c264b02d81",
+  "feature_layout_hash": "890147474026e31c1d049c591c1a3b487c471109563be4078ef17822888f1b4e",
   "presence_vocab": [
     "metadata",
     "metadata/build",
@@ -32,7 +32,8 @@
     "well-known/malware",
     "well-known/malware/supply-chain",
     "well-known/tool",
-    "well-known/tool/development"
+    "well-known/tool/development",
+    "well-known/tool/packaging"
   ],
   "filetype_vocab": [
     "pyproject.toml"
@@ -223,6 +224,7 @@
     "present:well-known/malware/supply-chain",
     "present:well-known/tool",
     "present:well-known/tool/development",
+    "present:well-known/tool/packaging",
     "maxcrit:metadata",
     "maxcrit:metadata/build",
     "maxcrit:metadata/build/pip",
@@ -253,6 +255,7 @@
     "maxcrit:well-known/malware/supply-chain",
     "maxcrit:well-known/tool",
     "maxcrit:well-known/tool/development",
+    "maxcrit:well-known/tool/packaging",
     "agg:max_crit",
     "agg:category_breadth",
     "agg:path_breadth_any",
@@ -504,7 +507,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 310,
+  "total_features": 312,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

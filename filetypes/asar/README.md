@@ -8,7 +8,7 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 Routed ensemble (general + filegroup + filetype where applicable) on the `asar` slice of the locked test partition: 5 malware / 43 benign (48 rows).
 
-| PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
+| PR AUC | ROC AUC | F1 | Recall @ FPR 6000 | Brier |
 |---:|---:|---:|---:|---:|
 | 1.000000 | 1.000000 | 0.571429 | 40.00% | - |
 
@@ -16,15 +16,15 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `asar` 
 
 `filetypes/asar` specialist scored alone on the same held-out slice, using its saved thresholds.
 
-| PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
+| PR AUC | ROC AUC | F1 | Recall @ FPR 6000 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 1.000000 | 1.000000 | 0.571429 | 40.00% | 0.0309 | — |
+| 1.000000 | 1.000000 | 0.571429 | 40.00% | 0.0323 | — |
 
 ## Recall by FP level (pool-adjusted)
 
 <img src="recall_curve.svg" alt="asar: recall by FP level (pool-adjusted)" height="300" />
 
-Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero observed calibration FPs; positive L allows `1 + (L - 1) * N / 100_000_000` for N benigns. See the [shared level definition](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md). The vertical dashed line marks the L25 deploy operating point.
+Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero observed calibration FPs; positive L allows `1 + (L - 1) * N / 100_000_000` for N benigns. See the [shared level definition](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md). The vertical dashed line marks the FPR 6000 reported operating point.
 
 ## Routing
 
@@ -36,7 +36,7 @@ Files matching `asar` are scored by `filegroups/archives`, `filetypes/asar`, `ge
 |---|---:|
 | Algorithm | LightGBM binary classifier |
 | Train rows | 317 (38 mal / 279 ben) |
-| Feature spec | 20738 features (`route_specific`) |
+| Feature spec | 20813 features (`route_specific`) |
 | n_estimators | 250 |
 | num_leaves | 96 |
 | max_depth | 12 |

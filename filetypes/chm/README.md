@@ -8,23 +8,23 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 Routed ensemble (general + filegroup + filetype where applicable) on the `chm` slice of the locked test partition: 36 malware / 13 benign (49 rows).
 
-| PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
+| PR AUC | ROC AUC | F1 | Recall @ FPR 6000 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.993499 | 0.976496 | 0.153846 | 8.33% | - |
+| 0.993499 | 0.976496 | 0.105263 | 5.56% | - |
 
 ## Specialist Performance
 
 `filetypes/chm` specialist scored alone on the same held-out slice, using its saved thresholds.
 
-| PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
+| PR AUC | ROC AUC | F1 | Recall @ FPR 6000 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 1.000000 | 1.000000 | 0.000000 | 0.00% | 0.0661 | — |
+| 0.999249 | 0.997863 | 0.000000 | 0.00% | 0.0586 | — |
 
 ## Recall by FP level (pool-adjusted)
 
 <img src="recall_curve.svg" alt="chm: recall by FP level (pool-adjusted)" height="300" />
 
-Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero observed calibration FPs; positive L allows `1 + (L - 1) * N / 100_000_000` for N benigns. See the [shared level definition](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md). The vertical dashed line marks the L25 deploy operating point.
+Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero observed calibration FPs; positive L allows `1 + (L - 1) * N / 100_000_000` for N benigns. See the [shared level definition](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md). The vertical dashed line marks the FPR 6000 reported operating point.
 
 ## Routing
 
@@ -36,7 +36,7 @@ Files matching `chm` are scored by `filegroups/archives`, `general`. The ensembl
 |---|---:|
 | Algorithm | LightGBM binary classifier |
 | Train rows | 253 (186 mal / 67 ben) |
-| Feature spec | 6811 features (`route_specific`) |
+| Feature spec | 6826 features (`route_specific`) |
 | n_estimators | 200 |
 | num_leaves | 16 |
 | max_depth | 6 |

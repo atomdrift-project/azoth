@@ -1,7 +1,7 @@
 {
-  "version": 20,
+  "version": 28,
   "abi_version": 20,
-  "feature_layout_hash": "2a93ae6e5b23d715b77b020c92f3a3a0bc79e3633235a8796b8dcaaf0a7a6ce1",
+  "feature_layout_hash": "bcb3ec9c62ac1f36ec2d09241ab6f808e4ed7f91ca1d3b292ce40570568e30c0",
   "presence_vocab": [
     "metadata",
     "metadata/file",
@@ -26,9 +26,7 @@
   "skeleton_vocab": [
     "OErMd"
   ],
-  "rare_element_vocab": [
-    "O(Er)Md"
-  ],
+  "rare_element_vocab": [],
   "trigram_vocab": [],
   "metric_vocab": [
     "ast_depth_capped",
@@ -232,7 +230,6 @@
     "tierbi:n:metadata + n:metadata/file/format",
     "tierbi:n:metadata/file + n:metadata/file/format",
     "skeleton:OErMd",
-    "rare:O(Er)Md",
     "struct:packaged_capability",
     "struct:mtime_range_hours",
     "struct:mtime_std_dev_hours",
@@ -266,7 +263,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 177,
+  "total_features": 176,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

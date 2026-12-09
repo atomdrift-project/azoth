@@ -1,7 +1,7 @@
 {
-  "version": 20,
+  "version": 28,
   "abi_version": 20,
-  "feature_layout_hash": "2f80d9febaf1c1074f16b660cbe9858c7a597ae2e824f448ae7cf27e178d8da8",
+  "feature_layout_hash": "02750f24b382b1f2362964be9c46d7c892d113340ea4b06e4c445bf196ebab70",
   "presence_vocab": [
     "metadata",
     "metadata/build",
@@ -152,7 +152,6 @@
     "well-known/lib/format/charset-normalizer",
     "well-known/lib/network",
     "well-known/lib/network/pypi-packages",
-    "well-known/lib/network/pysocks",
     "well-known/lib/network/requests",
     "well-known/lib/platform",
     "well-known/lib/platform/browser-automation",
@@ -453,6 +452,7 @@
     "text_top_char_ratio"
   ],
   "crit_unigram_vocab": [
+    "h:objectives",
     "h:well-known",
     "h:well-known/malware",
     "n:objectives",
@@ -1203,7 +1203,6 @@
     "present:well-known/lib/format/charset-normalizer",
     "present:well-known/lib/network",
     "present:well-known/lib/network/pypi-packages",
-    "present:well-known/lib/network/pysocks",
     "present:well-known/lib/network/requests",
     "present:well-known/lib/platform",
     "present:well-known/lib/platform/browser-automation",
@@ -1376,7 +1375,6 @@
     "maxcrit:well-known/lib/format/charset-normalizer",
     "maxcrit:well-known/lib/network",
     "maxcrit:well-known/lib/network/pypi-packages",
-    "maxcrit:well-known/lib/network/pysocks",
     "maxcrit:well-known/lib/network/requests",
     "maxcrit:well-known/lib/platform",
     "maxcrit:well-known/lib/platform/browser-automation",
@@ -1457,6 +1455,7 @@
     "agg:attack_tactic_count",
     "agg:mbc_behavior_count",
     "agg:has_attack_and_objective",
+    "crit:h:objectives",
     "crit:h:well-known",
     "crit:h:well-known/malware",
     "crit:n:objectives",
@@ -2435,7 +2434,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 1380,
+  "total_features": 1379,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

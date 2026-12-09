@@ -3,9 +3,9 @@
 ## How a file is scored
 
 1. `cleave` identifies the file's format — `elf`, `pe`, `pdf`, `javascript`, and so on.
-2. `route_policies.json` answers: given that format and a severity level L0..L20, which routes are allowed, and at what calibrated thresholds?
+2. `route_policies.json` identifies the base decisions for that format and the routes they use.
 3. Each allowed route scores the file with its own model and feature spec.
-4. If any allowed route's score crosses its threshold, the file is flagged at that severity.
+4. Scan evaluates the base decisions (or general fallback) and maps the resulting coordinate to the first firing FPR using `config.json`.
 
 A route is one of: the general model, a filegroup specialist (`filegroups/<name>`), or a filetype specialist (`filetypes/<name>`). Specialists are trained only on files of their domain; the general model is trained on everything.
 
@@ -24,10 +24,8 @@ Per filetype per level, `azoth_route_policy_search.py` picks one of these policy
 - `calibrate_inherited` — the level inherits its threshold from a stricter level (no fresh calibration was warranted).
 - `no_policy` — no configuration meets the shared FP allowance at this level; the route does not fire at this severity.
 
-## Severity levels (L0..L25000)
+## False-positive rates
 
-L0 allows zero observed calibration FPs. For N benign files, positive L has continuous allowance `1 + (L - 1) * N / 100_000_000`, rounded down for a count budget. L1 allows one FP; L25 adds an estimated 24 FP/100M. General, group, and specialist models share the final decision allowance. Interpolation or extrapolation does not guarantee live-traffic rates. See the [shared level definition](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md).
+Scan compares a file's first firing marker on the served curve with the requested FPR. The budget targets false positives per 100 million benign files. FPR 0 targets 0.5 per 100 million.
 
-Litmus reads the per-level thresholds from `route_policies.json` and assigns severity per file.
-
-Default deploy level: L25 (one FP plus an estimated additional 24 FP/100M) (Scan loads the hostile threshold at that level; any suspicious band is derived consumer-side). Per-route thresholds and observed FP/100M live in [route_policies.md](route_policies.md) and each `filetypes/<name>/README.md`.
+Default: FPR 6000 (targeting 6,000 false positives per 100,000,000 benign files). See the bundle README for locked-test observations and coverage.

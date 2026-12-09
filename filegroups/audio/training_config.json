@@ -1,7 +1,7 @@
 {
   "schema": "azoth.model_config.v1",
   "route": "filegroups/audio",
-  "updated_at": "2026-12-05T23:08:17.326512+00:00",
+  "updated_at": "2026-12-08T19:07:40.984791+00:00",
   "train_config": {
     "learner": "azoth",
     "seed": 42,
@@ -115,7 +115,7 @@
     "COLLIMATOR_RULE_KEYWORD_VOCAB_MAX": "0",
     "COLLIMATOR_SCORE_WEIGHTED_TRAITS": "1",
     "COLLIMATOR_SEVERITY_FRACTION_FEATURES": "0",
-    "COLLIMATOR_SHARED_VOCAB_DIR": "out/nightly/resume/4764e7b61175c964159161cbaf3bf8ea2236e3654805713cabe012a1c831a9dc/11644118702/shared-vocabulary",
+    "COLLIMATOR_SHARED_VOCAB_DIR": "out/nightly/resume/4764e7b61175c964159161cbaf3bf8ea2236e3654805713cabe012a1c831a9dc/11789948121/shared-vocabulary",
     "COLLIMATOR_SILENT_PACKER_SIGNAL": "0",
     "COLLIMATOR_SIZE_NORMALIZED_METRICS": "0",
     "COLLIMATOR_SOFT_PRESENCE": "1",

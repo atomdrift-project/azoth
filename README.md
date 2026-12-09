@@ -4,17 +4,34 @@ Static malware detection by routed ensemble. A general LightGBM model scores eve
 
 The point of routing is that the evidence differs by format. A PE's section table is signal. A PDF's stream dictionary is signal. A shell script's token distribution is signal. One generalist trained over all of them learns averages; a specialist trained on one of them learns the format.
 
-Thresholds were fit on a 2,513,355-row dev partition (12.5% of the labeled corpus). The numbers in this README come from a locked 2,513,546-row test partition, disjoint from training and calibration. The bundle is loaded at scan time by [Atomdrift Scan](https://github.com/atomdrift-project/scan). EMBER 2024 reference: Joyce et al., *KDD'25*.
+Thresholds were fit on a 2,554,984-row dev partition (12.5% of the labeled corpus). The numbers in this README come from a locked 2,555,289-row test partition, disjoint from training and calibration. The bundle is loaded at scan time by [Atomdrift Scan](https://github.com/atomdrift-project/scan). EMBER 2024 reference: Joyce et al., *KDD'25*.
 
 ## Use
 
-Input is a JSON report produced by `cleave`. Output is one verdict — `benign` or `hostile` — qualified by a severity level L0..L25000. Scan reads the hostile threshold at the chosen level (consumers can label anything firing above the configured critical level as suspicious if they want a softer tier); the deployed default is L25 (one FP plus an estimated additional 24 FP/100M). Lower levels tighten the operating point; higher levels loosen it.
+Input is a JSON report produced by `cleave`. Output is one verdict — `benign` or `hostile` — qualified by a severity level L0..L25000. Scan reads the hostile threshold at the chosen level (consumers can label anything firing above the configured critical level as suspicious if they want a softer tier); the deployed default is FPR 6000 (targeting 6,000 false positives per 100,000,000 benign files). Lower levels tighten the operating point; higher levels loosen it.
 
 ## False-positive levels
 
-For N benign files, L0 allows zero observed calibration FPs; positive L has a continuous allowance `1 + (L - 1) * N / 100_000_000`, rounded down for an integer count budget. L1 allows one FP; L25 adds an estimated 24 FP/100M beyond that initial FP. Components share the final filetype decision allowance. These are calibration targets, not guaranteed future rates; interpolated or extrapolated estimates and uncertainty are separate from observed counts. See the [shared level definition](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md).
+The recommended operating point is **FPR 6000 (targeting 6,000 false positives per 100,000,000 benign files)**. The FPR cuts are continuous: each file gets one real level from a smooth curve fitted on dev held out from the policy fit, so any level between the rows below is meaningful and neighbouring levels differ. The curve is weighted by each file type's share of the population (97.4% of it is measurable on dev; the rest is not covered by the estimate). The table gives the target, the fitted dev rate at the level's cut beside the raw held-out count it smooths, and what the locked test partition measures for the frozen decision. Rates are per file, from the model's decision alone (rule-based escalation in Scan is not included); an archive is flagged when any member is, so packages with many files are flagged more often than one file.
 
-Only detection regressions at L0 through L25 (inclusive) can block model acceptance. Higher levels remain reportable. Calibration allowances apply at every level; empirical test FP overruns do not block installation by default.
+| Level | Target per 100M | Dev fit | Dev raw (events) | Basis | Test per 100M, covered types | Test coverage | Uncovered rate to reach target | Test FP | Test per 100M, corpus mix (95% interval) | Test recall |
+|---|---|---|---|---|---|---|---|---|---|---|
+| L0 | 0.5 | 0.5 | 0.0 (0) | tail | 0.00 | 97.4% | 18.99 | 0 | 0 (0-170) | 0.00% |
+| L1 | 1 | 1.0 | 0.0 (0) | tail | 0.00 | 97.4% | 37.98 | 0 | 0 (0-170) | 0.00% |
+| L10 | 10 | 10.0 | 0.0 (0) | tail | 7.82 | 97.4% | 90.45 | 1 | 46 (1-257) | 0.00% |
+| L25 | 25 | 25.0 | 0.0 (0) | tail | 7.82 | 97.4% | 660.18 | 1 | 46 (1-257) | 0.02% |
+| L50 | 50 | 50.0 | 30.3 (1) | tail | 7.82 | 97.4% | 1,609.72 | 1 | 46 (1-257) | 0.30% |
+| L100 | 100 | 100.0 | 30.3 (1) | tail | 7.82 | 97.4% | 3,508.81 | 2 | 92 (11-333) | 5.26% |
+| L250 | 250 | 250.0 | 186.2 (2) | tail | 7.82 | 97.4% | 9,206.09 | 3 | 138 (29-404) | 16.38% |
+| L500 | 500 | 500.0 | 552.1 (7) | tail | 78.65 | 97.4% | 16,082.46 | 6 | 277 (101-602) | 24.63% |
+| L1000 | 1,000 | 1,000.0 | 1,188.6 (15) | tail | 120.73 | 97.4% | 33,516.84 | 10 | 461 (221-848) | 42.42% |
+| L2500 | 2,500 | 2,540.3 | 2,581.7 (47) | measured | 1,988.35 | 97.4% | 21,421.77 | 42 | 1,936 (1,395-2,617) | 68.22% |
+| L6000 | 6,000 | 6,045.3 | 6,073.0 (121) | measured | 4,451.15 | 97.4% | 63,279.42 | 100 | 4,610 (3,750-5,606) | 79.89% |
+| L10000 | 10,000 | 9,998.6 | 10,056.8 (211) | measured | 8,470.98 | 97.4% | 66,546.06 | 482 | 22,218 (20,278-24,293) | 84.48% |
+
+The weighted test rate is conditional on the population share measurable on dev and represented by benign rows at that FPR on test. The uncovered rate column shows how high that remaining share's rate (per 100,000,000 benign files) could be before the whole-population target is used up. It is a sensitivity calculation, not a claim about the missing types. The corpus-mix rate is the plain count over the test partition, whose file-type mix differs from the population's.
+
+Basis: *measured* is the smoothed held-out dev curve; *tail* is the strict end, a generalized Pareto fit to the 40 strictest held-out events, never lighter than exponential, so it errs toward caution. The raw column is the unsmoothed held-out rate and its event count; where they differ, the raw count is the noisier of the two. Below about L10 the test partition sees too few false positives to confirm a rate. See [LEVEL_PLAN.md](https://github.com/atomdrift-project/collimator/blob/main/LEVEL_PLAN.md).
 
 ## Bundle layout
 
@@ -24,80 +41,79 @@ Further reading: [ENSEMBLE_MODEL.md](ENSEMBLE_MODEL.md) for routing details, [GE
 
 ## Per-filetype Ensemble Performance
 
-Each row reports the frozen routing policy on the locked test partition. PR AUC and ROC AUC rank signed policy margins; F1 and recall measure actual decisions at L25 (one FP plus an estimated additional 24 FP/100M). Observed false-positive rates can differ from the dev calibration target.
+Each row reports the frozen routing policy on the locked test partition. PR AUC and ROC AUC rank served curve coordinates; F1 and recall measure actual decisions at FPR 6000 (targeting 6,000 false positives per 100,000,000 benign files). Observed false-positive rates can differ from the dev calibration target.
 
 A filetype appears here when it has at least 25 malware and 25 benign in the test slice, or at least 100 of each across the full labeled corpus. Pure archive wrappers (zip, tar, gz, …), `data`, and `unknown` are excluded — their score reflects the container's shape, not the classifier's quality.
 
 **Selection and reporting.** Models train on train; thresholds and routing policies are selected on dev using the exported production ensembles. Test measures those saved decisions. An ensemble can perform worse than a specialist on test; the report preserves that result.
 
-| File type | Test mal / ben | PR AUC | ROC AUC | F1 | Recall @ L25 | Δ vs EMBER 2024 |
+| File type | Test mal / ben | PR AUC | ROC AUC | F1 | Recall @ FPR 6000 | Δ vs EMBER 2024 |
 |---|---:|---:|---:|---:|---:|---:|
-| [`kotlin`](filetypes/kotlin/README.md) | 3,253 / 6,882 | 0.999787 | 0.999771 | 0.997540 | 99.72% | — |
-| [`elf`](filetypes/elf/README.md) | 24,916 / 106,795 | 0.999924 | 0.999963 | 0.998432 | 99.69% | PR +0.006624 / ROC +0.006663 |
-| [`pdf`](filetypes/pdf/README.md) | 22,485 / 3,532 | 0.999897 | 0.999307 | 0.993960 | 98.80% | PR +0.006597 / ROC +0.008107 |
-| [`ole_doc`](filetypes/ole_doc/README.md) | 10,614 / 3,272 | 0.999921 | 0.999737 | 0.993462 | 98.78% | — |
-| [`batch`](filetypes/batch/README.md) | 22,372 / 1,051 | 0.999995 | 0.999891 | 0.993273 | 98.66% | — |
-| [`package.json`](filetypes/package.json/README.md) | 1,364 / 9,381 | 0.999680 | 0.999945 | 0.991504 | 98.39% | — |
-| [`7z`](filetypes/7z/README.md) | 1,122 / 61 | 0.999636 | 0.993242 | 0.989228 | 98.22% | — |
-| [`lnk`](filetypes/lnk/README.md) | 546 / 154 | 0.999716 | 0.998977 | 0.987061 | 97.80% | — |
-| [`gem`](filetypes/gem/README.md) | 312 / 16,403 | 0.996105 | 0.997051 | 0.983766 | 97.12% | — |
-| [`static-lib`](filetypes/static-lib/README.md) | 67 / 1,912 | 0.994509 | 0.999696 | 0.984848 | 97.01% | — |
-| [`ooxml`](filetypes/ooxml/README.md) | 8,512 / 712 | 0.999930 | 0.999164 | 0.984309 | 96.91% | — |
-| [`java_class`](filetypes/java_class/README.md) | 1,630 / 185,442 | 0.997385 | 0.999981 | 0.982544 | 96.69% | — |
-| [`vbs`](filetypes/vbs/README.md) | 1,874 / 585 | 0.999529 | 0.998481 | 0.981275 | 96.48% | — |
-| [`ruby`](filetypes/ruby/README.md) | 1,067 / 25,879 | 0.998965 | 0.999953 | 0.980448 | 96.34% | — |
-| [`json`](filetypes/json/README.md) | 134 / 41,370 | 0.999665 | 0.999999 | 0.977273 | 96.27% | — |
-| [`java`](filetypes/java/README.md) | 374 / 23,728 | 0.997490 | 0.999953 | 0.980926 | 96.26% | — |
-| [`shell`](filetypes/shell/README.md) | 2,295 / 27,377 | 0.997874 | 0.999476 | 0.979365 | 96.17% | — |
-| [`dmg`](filetypes/dmg/README.md) | 39 / 100 | 0.985823 | 0.993333 | 0.902439 | 94.87% | — |
-| [`rtf`](filetypes/rtf/README.md) | 878 / 108 | 0.993762 | 0.971526 | 0.970692 | 94.31% | — |
-| [`macho`](filetypes/macho/README.md) | 568 / 4,514 | 0.995346 | 0.999335 | 0.963834 | 93.84% | — |
-| [`powershell`](filetypes/powershell/README.md) | 814 / 875 | 0.998473 | 0.998543 | 0.961171 | 92.75% | — |
-| [`pkg_info`](filetypes/pkg_info/README.md) | 202 / 2,175 | 0.995253 | 0.999511 | 0.958974 | 92.57% | — |
-| [`javascript`](filetypes/javascript/README.md) | 17,121 / 234,395 | 0.999035 | 0.999934 | 0.954641 | 91.40% | — |
-| [`msi`](filetypes/msi/README.md) | 670 / 133 | 0.993070 | 0.962462 | 0.938486 | 88.81% | — |
-| [`jar`](filetypes/jar/README.md) | 571 / 4,434 | 0.989369 | 0.998698 | 0.934944 | 88.09% | — |
-| [`html`](filetypes/html/README.md) | 12,063 / 64,732 | 0.998996 | 0.999583 | 0.931390 | 87.16% | — |
-| [`php`](filetypes/php/README.md) | 702 / 71,288 | 0.994324 | 0.999927 | 0.929278 | 87.04% | — |
-| [`perl`](filetypes/perl/README.md) | 45 / 9,392 | 0.991337 | 0.999957 | 0.928571 | 86.67% | — |
-| [`pe`](filetypes/pe/README.md) | 200,854 / 32,990 | 0.999965 | 0.999794 | 0.919449 | 85.09% | PR +0.001665 / ROC +0.001594 |
-| [`vsix`](filetypes/vsix/README.md) | 31 / 1,056 | 0.948824 | 0.994593 | 0.912281 | 83.87% | — |
-| [`png`](filetypes/png/README.md) | 1,036 / 56,390 | 0.993659 | 0.999853 | 0.907846 | 83.20% | — |
-| [`python_sdist`](filetypes/python_sdist/README.md) | 462 / 2,395 | 0.953160 | 0.978089 | 0.900000 | 81.82% | — |
-| [`apk_android`](filetypes/apk_android/README.md) | 750 / 69 | 0.993167 | 0.936232 | 0.883617 | 79.47% | — |
-| [`csharp`](filetypes/csharp/README.md) | 361 / 10,877 | 0.994208 | 0.999823 | 0.882716 | 79.22% | — |
-| [`dos_com`](filetypes/dos_com/README.md) | 1,255 / 33 | 0.998707 | 0.955644 | 0.870112 | 77.13% | — |
-| [`python_bytecode`](filetypes/python_bytecode/README.md) | 130 / 128,246 | 0.934967 | 0.998782 | 0.842553 | 76.15% | — |
-| [`tar`](filetypes/tar/README.md) | 3,069 / 21,519 | 0.990322 | 0.998109 | 0.851374 | 74.19% | — |
-| [`python`](filetypes/python/README.md) | 1,475 / 86,015 | 0.965763 | 0.998638 | 0.831956 | 71.66% | — |
-| [`zip`](filetypes/zip/README.md) | 14,321 / 18,452 | 0.997469 | 0.997962 | 0.796673 | 66.21% | — |
-| [`makefile`](filetypes/makefile/README.md) | 31 / 7,548 | 0.825119 | 0.997765 | 0.769231 | 64.52% | — |
-| [`rust`](filetypes/rust/README.md) | 70 / 46,317 | 0.842330 | 0.999464 | 0.756303 | 64.29% | — |
-| [`npm`](filetypes/npm/README.md) | 4,123 / 96,433 | 0.982204 | 0.998070 | 0.719851 | 56.25% | — |
-| [`xml`](filetypes/xml/README.md) | 281 / 43,960 | 0.852879 | 0.989022 | 0.713318 | 56.23% | — |
-| [`crx`](filetypes/crx/README.md) | 243 / 2,360 | 0.930208 | 0.987625 | 0.694960 | 53.91% | — |
-| [`go_module`](filetypes/go_module/README.md) | 267 / 15,982 | 0.966251 | 0.993603 | 0.686131 | 52.81% | — |
-| [`whl`](filetypes/whl/README.md) | 604 / 13,166 | 0.948110 | 0.991497 | 0.684039 | 52.15% | — |
-| [`github_actions`](filetypes/github_actions/README.md) | 33 / 2,870 | 0.796866 | 0.995544 | 0.629630 | 51.52% | — |
-| [`go`](filetypes/go/README.md) | 574 / 33,609 | 0.960555 | 0.998822 | 0.651817 | 48.43% | — |
-| [`c`](filetypes/c/README.md) | 1,872 / 201,283 | 0.925495 | 0.998297 | 0.651062 | 48.29% | — |
-| [`jpeg`](filetypes/jpeg/README.md) | 118 / 5,106 | 0.828920 | 0.993074 | 0.617143 | 45.76% | — |
-| [`text`](filetypes/text/README.md) | 1,286 / 75,134 | 0.940089 | 0.998282 | 0.587206 | 41.76% | — |
-| [`markdown`](filetypes/markdown/README.md) | 29 / 29,017 | 0.277657 | 0.943932 | 0.388889 | 24.14% | — |
-| [`jsp`](filetypes/jsp/README.md) | 46 / 27 | 1.000000 | 1.000000 | 0.000000 | 0.00% | — |
-| **Weighted avg** (by test pop) | **2,147,467** | **0.9647** | **0.9981** | **0.8599** | **78.2%** | — |
+| [`kotlin`](filetypes/kotlin/README.md) | 3,253 / 6,868 | 0.999863 | 0.999909 | 0.997999 | 99.66% | — |
+| [`elf`](filetypes/elf/README.md) | 25,067 / 106,825 | 0.999924 | 0.999966 | 0.997380 | 99.48% | PR +0.006624 / ROC +0.006666 |
+| [`pdf`](filetypes/pdf/README.md) | 22,484 / 3,534 | 0.999910 | 0.999397 | 0.992788 | 98.57% | PR +0.006610 / ROC +0.008197 |
+| [`json`](filetypes/json/README.md) | 134 / 41,384 | 0.999038 | 0.999997 | 0.985075 | 98.51% | — |
+| [`batch`](filetypes/batch/README.md) | 22,384 / 1,054 | 0.999995 | 0.999884 | 0.992098 | 98.43% | — |
+| [`7z`](filetypes/7z/README.md) | 1,130 / 62 | 0.999587 | 0.992378 | 0.988874 | 98.32% | — |
+| [`package.json`](filetypes/package.json/README.md) | 1,364 / 9,385 | 0.999170 | 0.999778 | 0.989255 | 97.87% | — |
+| [`ole_doc`](filetypes/ole_doc/README.md) | 10,631 / 3,273 | 0.999922 | 0.999738 | 0.988970 | 97.84% | — |
+| [`gem`](filetypes/gem/README.md) | 313 / 16,466 | 0.994912 | 0.998561 | 0.988691 | 97.76% | — |
+| [`ooxml`](filetypes/ooxml/README.md) | 8,513 / 712 | 0.999947 | 0.999366 | 0.984189 | 96.89% | — |
+| [`java`](filetypes/java/README.md) | 375 / 23,730 | 0.997762 | 0.999960 | 0.980978 | 96.27% | — |
+| [`lnk`](filetypes/lnk/README.md) | 547 / 154 | 0.999440 | 0.997946 | 0.978525 | 95.80% | — |
+| [`vbs`](filetypes/vbs/README.md) | 1,877 / 585 | 0.999626 | 0.998811 | 0.975490 | 95.42% | — |
+| [`java_class`](filetypes/java_class/README.md) | 1,632 / 185,487 | 0.997875 | 0.999978 | 0.973296 | 94.91% | — |
+| [`dmg`](filetypes/dmg/README.md) | 39 / 104 | 0.991370 | 0.996055 | 0.948718 | 94.87% | — |
+| [`powershell`](filetypes/powershell/README.md) | 827 / 906 | 0.998302 | 0.998388 | 0.970223 | 94.56% | — |
+| [`rtf`](filetypes/rtf/README.md) | 878 / 108 | 0.993762 | 0.971263 | 0.970692 | 94.31% | — |
+| [`macho`](filetypes/macho/README.md) | 681 / 4,520 | 0.996225 | 0.999363 | 0.965257 | 93.83% | — |
+| [`ruby`](filetypes/ruby/README.md) | 1,067 / 25,883 | 0.999560 | 0.999981 | 0.959024 | 92.13% | — |
+| [`shell`](filetypes/shell/README.md) | 2,315 / 27,500 | 0.997401 | 0.999638 | 0.958380 | 92.01% | — |
+| [`javascript`](filetypes/javascript/README.md) | 17,158 / 234,558 | 0.999209 | 0.999940 | 0.956524 | 91.75% | — |
+| [`jar`](filetypes/jar/README.md) | 580 / 4,469 | 0.988938 | 0.997995 | 0.925483 | 86.72% | — |
+| [`html`](filetypes/html/README.md) | 12,067 / 66,070 | 0.998431 | 0.999473 | 0.928854 | 86.72% | — |
+| [`php`](filetypes/php/README.md) | 703 / 71,323 | 0.992903 | 0.999909 | 0.926941 | 86.63% | — |
+| [`msi`](filetypes/msi/README.md) | 670 / 132 | 0.993224 | 0.963190 | 0.917874 | 85.07% | — |
+| [`static-lib`](filetypes/static-lib/README.md) | 67 / 1,900 | 0.995713 | 0.999788 | 0.910569 | 83.58% | — |
+| [`python_sdist`](filetypes/python_sdist/README.md) | 463 / 2,765 | 0.942861 | 0.960888 | 0.905660 | 82.94% | — |
+| [`png`](filetypes/png/README.md) | 1,037 / 56,419 | 0.992774 | 0.999830 | 0.906217 | 82.93% | — |
+| [`apk_android`](filetypes/apk_android/README.md) | 774 / 69 | 0.995000 | 0.954481 | 0.879596 | 78.81% | — |
+| [`vsix`](filetypes/vsix/README.md) | 32 / 1,059 | 0.939471 | 0.995633 | 0.877193 | 78.12% | — |
+| [`perl`](filetypes/perl/README.md) | 45 / 9,393 | 0.993308 | 0.999967 | 0.875000 | 77.78% | — |
+| [`dos_com`](filetypes/dos_com/README.md) | 1,255 / 33 | 0.998898 | 0.962200 | 0.869096 | 76.97% | — |
+| [`pe`](filetypes/pe/README.md) | 205,250 / 33,017 | 0.999956 | 0.999738 | 0.852108 | 74.23% | PR +0.001656 / ROC +0.001538 |
+| [`python_bytecode`](filetypes/python_bytecode/README.md) | 130 / 128,259 | 0.861920 | 0.998516 | 0.826667 | 71.54% | — |
+| [`tar`](filetypes/tar/README.md) | 3,087 / 23,662 | 0.988125 | 0.997679 | 0.833679 | 71.53% | — |
+| [`makefile`](filetypes/makefile/README.md) | 33 / 7,563 | 0.882013 | 0.998938 | 0.807018 | 69.70% | — |
+| [`csharp`](filetypes/csharp/README.md) | 361 / 10,877 | 0.985000 | 0.999555 | 0.760274 | 61.50% | — |
+| [`zip`](filetypes/zip/README.md) | 14,506 / 18,502 | 0.997853 | 0.998263 | 0.744852 | 59.35% | — |
+| [`python`](filetypes/python/README.md) | 1,480 / 86,050 | 0.961127 | 0.998563 | 0.744383 | 59.32% | — |
+| [`npm`](filetypes/npm/README.md) | 4,287 / 116,547 | 0.949400 | 0.993384 | 0.673166 | 50.73% | — |
+| [`xml`](filetypes/xml/README.md) | 280 / 43,943 | 0.840376 | 0.987949 | 0.666667 | 50.36% | — |
+| [`jpeg`](filetypes/jpeg/README.md) | 118 / 5,110 | 0.810635 | 0.992030 | 0.617978 | 46.61% | — |
+| [`c`](filetypes/c/README.md) | 1,872 / 201,312 | 0.927687 | 0.998430 | 0.626559 | 45.62% | — |
+| [`whl`](filetypes/whl/README.md) | 608 / 14,336 | 0.946889 | 0.990135 | 0.624577 | 45.56% | — |
+| [`crx`](filetypes/crx/README.md) | 243 / 2,360 | 0.923321 | 0.986008 | 0.621469 | 45.27% | — |
+| [`pkg_info`](filetypes/pkg_info/README.md) | 202 / 2,179 | 0.997074 | 0.999705 | 0.616438 | 44.55% | — |
+| [`go_module`](filetypes/go_module/README.md) | 271 / 16,966 | 0.947292 | 0.993181 | 0.600000 | 43.17% | — |
+| [`go`](filetypes/go/README.md) | 572 / 33,622 | 0.938095 | 0.998100 | 0.599022 | 42.83% | — |
+| [`rust`](filetypes/rust/README.md) | 70 / 46,345 | 0.739660 | 0.999109 | 0.554455 | 40.00% | — |
+| [`text`](filetypes/text/README.md) | 1,288 / 75,265 | 0.936324 | 0.998151 | 0.490941 | 32.61% | — |
+| [`markdown`](filetypes/markdown/README.md) | 29 / 29,025 | 0.269417 | 0.975777 | 0.294118 | 17.24% | — |
+| [`jsp`](filetypes/jsp/README.md) | 46 / 28 | 1.000000 | 1.000000 | 0.000000 | 0.00% | — |
+| **Weighted avg** (by test pop) | **2,176,793** | **0.9559** | **0.9982** | **0.8267** | **73.6%** | — |
 
-PR AUC summarizes recall against precision across operating points. Recall@L25 is the selection-budget headline; for filetypes whose calibration slice cannot resolve L25 (one FP plus an estimated additional 24 FP/100M) empirically, that level shares an operating point with its neighbours (its measured ceiling). EMBER 2024 deltas are reported where Joyce et al. publish per-filetype numbers (Table 5, All files → X).
+PR AUC summarizes recall against precision across operating points. Recall at FPR 6000 is the headline operating point. EMBER 2024 deltas are reported where Joyce et al. publish per-filetype numbers (Table 5, All files → X).
 
 ## Recall by FP level (pool-adjusted)
 
 <img src="recall_curve.svg" alt="Corpus-weighted recall by FP level (pool-adjusted)" height="300" />
 
-The corpus-weighted ensemble curve weights each filetype's ensemble recall by the number of labeled files in that filetype, answering: "If I draw a random file from the labeled corpus, what fraction of malware do we catch at this FP budget?" The general curve is the single-model baseline on the full evaluated dataset. filetypes/elf is shown for comparison — a single strong route that resolves across levels, so the corpus-weighted line (dominated by large, near-flat routes like pe) can be read against it. The vertical dashed line marks the L25 deploy operating point.
+The corpus-weighted ensemble curve weights each filetype's ensemble recall by the number of labeled files in that filetype, answering: "If I draw a random file from the labeled corpus, what fraction of malware do we catch at this FP budget?" The general curve is the single-model baseline on the full evaluated dataset. filetypes/elf is shown for comparison — a single strong route that resolves across levels, so the corpus-weighted line (dominated by large, near-flat routes like pe) can be read against it. The vertical dashed line marks the FPR 6000 reported operating point.
 
 ## Provenance
 
-Calibration snapshot `11644118702`, score-table `c5cd5bdcbb1a`, model-set `bf3814bb726e`. 1 general, 14 filegroup, 73 filetype routes.
+Calibration snapshot `11789948121`, score-table `071c28b5a6af`, model-set `9cff2ed3bd1e`. 1 general, 14 filegroup, 73 filetype routes.
 
 ## Limits
 

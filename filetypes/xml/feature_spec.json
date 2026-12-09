@@ -1,7 +1,7 @@
 {
-  "version": 20,
+  "version": 28,
   "abi_version": 20,
-  "feature_layout_hash": "158fd5655b0a00c20d6cb63fc67eb420e91fa119752742e035b402bf4f738141",
+  "feature_layout_hash": "0af3e8cb137f95bba187797968614319ff6248ddb9c7189733167a73e2b5efa0",
   "presence_vocab": [
     "metadata",
     "metadata/binary",
@@ -148,11 +148,11 @@
     "well-known/malware/botnet",
     "well-known/tool",
     "well-known/tool/development",
-    "well-known/tool/offensive",
-    "well-known/tool/sysadmin"
+    "well-known/tool/offensive"
   ],
   "filetype_vocab": [
     "javascript",
+    "shell",
     "text",
     "xml"
   ],
@@ -277,7 +277,9 @@
   ],
   "skeleton_vocab": [
     "HCm",
+    "HCmDb",
     "HDb",
+    "HDbMd",
     "HF",
     "HOs",
     "HTi",
@@ -1308,7 +1310,6 @@
     "present:well-known/tool",
     "present:well-known/tool/development",
     "present:well-known/tool/offensive",
-    "present:well-known/tool/sysadmin",
     "maxcrit:metadata",
     "maxcrit:metadata/binary",
     "maxcrit:metadata/binary/metrics",
@@ -1455,7 +1456,6 @@
     "maxcrit:well-known/tool",
     "maxcrit:well-known/tool/development",
     "maxcrit:well-known/tool/offensive",
-    "maxcrit:well-known/tool/sysadmin",
     "agg:max_crit",
     "agg:category_breadth",
     "agg:path_breadth_any",
@@ -1598,6 +1598,7 @@
     "score:hopper_score",
     "score:density",
     "inter:javascript*score",
+    "inter:shell*score",
     "inter:text*score",
     "inter:xml*score",
     "tierbi:h:objectives + h:objectives/command-and-control/dropper",
@@ -1780,6 +1781,7 @@
     "tierbi:s:objectives/command-and-control + s:objectives/command-and-control/dropper",
     "skeleton:HCm",
     "skeleton:HDb",
+    "skeleton:HDbMd",
     "skeleton:HF",
     "skeleton:HOs",
     "skeleton:Md",

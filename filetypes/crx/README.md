@@ -8,23 +8,23 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 Routed ensemble (general + filegroup + filetype where applicable) on the `crx` slice of the locked test partition: 243 malware / 2,360 benign (2,603 rows).
 
-| PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
+| PR AUC | ROC AUC | F1 | Recall @ FPR 6000 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.930208 | 0.987625 | 0.694960 | 53.91% | - |
+| 0.923321 | 0.986008 | 0.621469 | 45.27% | - |
 
 ## Specialist Performance
 
 `filetypes/crx` specialist scored alone on the same held-out slice, using its saved thresholds.
 
-| PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
+| PR AUC | ROC AUC | F1 | Recall @ FPR 6000 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.941920 | 0.992124 | 0.513761 | 34.57% | 0.0214 | — |
+| 0.939749 | 0.991752 | 0.531722 | 36.21% | 0.0227 | — |
 
 ## Recall by FP level (pool-adjusted)
 
 <img src="recall_curve.svg" alt="crx: recall by FP level (pool-adjusted)" height="300" />
 
-Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero observed calibration FPs; positive L allows `1 + (L - 1) * N / 100_000_000` for N benigns. See the [shared level definition](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md). The vertical dashed line marks the L25 deploy operating point.
+Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero observed calibration FPs; positive L allows `1 + (L - 1) * N / 100_000_000` for N benigns. See the [shared level definition](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md). The vertical dashed line marks the FPR 6000 reported operating point.
 
 ## Routing
 
@@ -35,8 +35,8 @@ Files matching `crx` are scored by `filegroups/archives`, `filetypes/crx`, `gene
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 15,653 (1,505 mal / 14,148 ben) |
-| Feature spec | 20214 features (`route_specific`) |
+| Train rows | 15,645 (1,504 mal / 14,141 ben) |
+| Feature spec | 20200 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 128 |
 | max_depth | 12 |

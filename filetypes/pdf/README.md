@@ -6,25 +6,25 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `pdf` slice of the locked test partition: 22,485 malware / 3,532 benign (26,017 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `pdf` slice of the locked test partition: 22,484 malware / 3,534 benign (26,018 rows).
 
-| PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
+| PR AUC | ROC AUC | F1 | Recall @ FPR 6000 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.999897 | 0.999307 | 0.993960 | 98.80% | - |
+| 0.999910 | 0.999397 | 0.992788 | 98.57% | - |
 
 ## Specialist Performance
 
 `filetypes/pdf` specialist scored alone on the same held-out slice, using its saved thresholds.
 
-| PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
+| PR AUC | ROC AUC | F1 | Recall @ FPR 6000 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.999862 | 0.999052 | 0.984394 | 96.93% | 0.0082 | PR +0.006562 / ROC +0.007852 |
+| 0.999860 | 0.999041 | 0.983636 | 96.78% | 0.0093 | PR +0.006560 / ROC +0.007841 |
 
 ## Recall by FP level (pool-adjusted)
 
 <img src="recall_curve.svg" alt="pdf: recall by FP level (pool-adjusted)" height="300" />
 
-Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero observed calibration FPs; positive L allows `1 + (L - 1) * N / 100_000_000` for N benigns. See the [shared level definition](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md). The vertical dashed line marks the L25 deploy operating point.
+Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero observed calibration FPs; positive L allows `1 + (L - 1) * N / 100_000_000` for N benigns. See the [shared level definition](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md). The vertical dashed line marks the FPR 6000 reported operating point.
 
 ## Routing
 
@@ -35,8 +35,8 @@ Files matching `pdf` are scored by `filegroups/documents`, `filetypes/pdf`, `gen
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 155,001 (133,956 mal / 21,045 ben) |
-| Feature spec | 384 features (`route_specific`) |
+| Train rows | 155,006 (133,957 mal / 21,049 ben) |
+| Feature spec | 390 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

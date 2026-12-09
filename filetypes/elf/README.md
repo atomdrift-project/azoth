@@ -6,25 +6,25 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `elf` slice of the locked test partition: 24,916 malware / 106,795 benign (131,711 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `elf` slice of the locked test partition: 25,067 malware / 106,825 benign (131,892 rows).
 
-| PR AUC | ROC AUC | F1 | Recall @ L25 | Brier |
+| PR AUC | ROC AUC | F1 | Recall @ FPR 6000 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.999924 | 0.999963 | 0.998432 | 99.69% | - |
+| 0.999924 | 0.999966 | 0.997380 | 99.48% | - |
 
 ## Specialist Performance
 
 `filetypes/elf` specialist scored alone on the same held-out slice, using its saved thresholds.
 
-| PR AUC | ROC AUC | F1 | Recall @ L25 | Brier | Δ vs EMBER 2024 |
+| PR AUC | ROC AUC | F1 | Recall @ FPR 6000 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.999993 | 0.999998 | 0.995262 | 99.06% | 0.0002 | PR +0.006693 / ROC +0.006698 |
+| 0.999994 | 0.999999 | 0.995311 | 99.07% | 0.0003 | PR +0.006694 / ROC +0.006699 |
 
 ## Recall by FP level (pool-adjusted)
 
 <img src="recall_curve.svg" alt="elf: recall by FP level (pool-adjusted)" height="300" />
 
-Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero observed calibration FPs; positive L allows `1 + (L - 1) * N / 100_000_000` for N benigns. See the [shared level definition](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md). The vertical dashed line marks the L25 deploy operating point.
+Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero observed calibration FPs; positive L allows `1 + (L - 1) * N / 100_000_000` for N benigns. See the [shared level definition](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md). The vertical dashed line marks the FPR 6000 reported operating point.
 
 ## Routing
 
@@ -35,8 +35,8 @@ Files matching `elf` are scored by `filegroups/native`, `filetypes/elf`, `genera
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 796,365 (151,648 mal / 644,717 ben) |
-| Feature spec | 33876 features (`route_specific`) |
+| Train rows | 797,549 (152,711 mal / 644,838 ben) |
+| Feature spec | 33958 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

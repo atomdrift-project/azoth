@@ -1,7 +1,7 @@
 {
-  "version": 20,
+  "version": 28,
   "abi_version": 20,
-  "feature_layout_hash": "5b47197c4ca49375567407710924f9134fee52e429fad98a44775ce015ea4c31",
+  "feature_layout_hash": "47488f744251d2ab6b7e9ef39c29d426188c32b74c85e1e796da9c98cb590752",
   "presence_vocab": [
     "metadata",
     "metadata/binary",
@@ -227,9 +227,7 @@
   ],
   "filetype_vocab": [
     "javascript",
-    "kotlin",
-    "shell",
-    "text"
+    "kotlin"
   ],
   "element_vocab": [
     "H(Cm)",
@@ -313,6 +311,7 @@
     "K(Te)",
     "K(Te)H(Db)",
     "K(Te)H(F)",
+    "K(Te)H(FOs)",
     "K(Te)H(U)",
     "KO(AsCSXeAlErI)H(DbFOsPoCm)Md(Pa)",
     "KO(AsCXeSAlI)H(DbFOsPoCm)Md(Pa)",
@@ -474,6 +473,7 @@
     "metadata/file/profile",
     "metadata/file/string",
     "metadata/import",
+    "metadata/import/framework",
     "metadata/lang/natural",
     "metadata/lang/source",
     "well-known",
@@ -8692,8 +8692,6 @@
     "score:density",
     "inter:javascript*score",
     "inter:kotlin*score",
-    "inter:shell*score",
-    "inter:text*score",
     "tierbi:h:objectives + h:objectives/anti-static",
     "tierbi:h:objectives + h:objectives/anti-static/obfuscation",
     "tierbi:h:objectives + h:objectives/command-and-control/dropper",
@@ -9390,7 +9388,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 1417,
+  "total_features": 1415,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",
