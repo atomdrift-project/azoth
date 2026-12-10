@@ -2,8 +2,8 @@
 
 Azoth exposes two ways to pick an operating point:
 
-- **Level (`L0`–`L9`):** relative gzip-style presets (`scan -0`..`-9`, API `level=0..9`) scaled around this bundle's recommended default, **L5** (`FPR 6,000`, targeting 6,000 false positives per 100,000,000 benign files). Each step moves ±20% of the default budget (`round(default_fpr * level / 5)`, floored at 1 when the default is positive); `L0` selects `FPR 0` (targeting 0.5 per 100M).
-- **FPR (`--fpr N` / `fpr=N`):** an exact false-positive budget (`0`–`65,535`, calibrated continuously up to `FPR 65,535` on this bundle), expressed as false positives per **100M benign files**.
+- **Level (`L0`–`L9`):** relative gzip-style presets (`scan -0`..`-9`, API `level=0..9`) scaled around this bundle's recommended default, **L5** (`FPR 6,000`, targeting 6,000 false positives per 100,000,000 benign files). Each step halves or doubles the budget (`default_fpr * 2^(level - 5)`, floored at 1 when positive, capped at `32,767`); use `--fpr 0` for the fitted 0.5 per 100M cut.
+- **FPR (`--fpr N` / `fpr=N`):** an exact false-positive budget (`0`–`32,767`, calibrated continuously up to `FPR 32,767` on this bundle), expressed as false positives per **100M benign files**.
 
 ## Preset levels (L0–L9)
 
@@ -11,20 +11,20 @@ Locked test partition: 2,555,289 rows (385,865 malware, 2,169,424 benign). Lower
 
 | Level | CLI / API | Effective FPR (per 100M) | Test recall | Test FP / 100M (covered pop) | Test FP / 100M (corpus mix, 95% CI) | Test FP |
 |---|---|---|---|---|---|---|
-| L0 | `-0` / `level=0` | `0` (0.5 target) | 0.00% | 0.00 | 0 (0-170) | 0 |
-| L1 | `-1` / `level=1` | `1,200` | 48.24% | 154.42 | 645 (353-1,083) | 14 |
-| L2 | `-2` / `level=2` | `2,400` | 68.18% | 1,988.35 | 1,936 (1,395-2,617) | 42 |
-| L3 | `-3` / `level=3` | `3,600` | 72.80% | 3,254.72 | 2,720 (2,070-3,508) | 59 |
-| L4 | `-4` / `level=4` | `4,800` | 75.13% | 3,573.01 | 3,181 (2,475-4,025) | 69 |
+| L0 | `-0` / `level=0` | `188` | 12.55% | 7.82 | 92 (11-333) | 2 |
+| L1 | `-1` / `level=1` | `375` | 20.29% | 78.65 | 277 (101-602) | 6 |
+| L2 | `-2` / `level=2` | `750` | 35.22% | 120.73 | 369 (159-727) | 8 |
+| L3 | `-3` / `level=3` | `1,500` | 54.99% | 154.42 | 645 (353-1,083) | 14 |
+| L4 | `-4` / `level=4` | `3,000` | 70.41% | 2,263.44 | 2,213 (1,631-2,934) | 48 |
 | **L5 (default)** | `-5` / `level=5` (or omit) | `6,000` | 79.89% | 4,451.15 | 4,610 (3,750-5,606) | 100 |
-| L6 | `-6` / `level=6` | `7,200` | 81.49% | 5,043.04 | 5,301 (4,376-6,363) | 115 |
-| L7 | `-7` / `level=7` | `8,400` | 82.98% | 7,024.58 | 8,159 (7,001-9,453) | 177 |
-| L8 | `-8` / `level=8` | `9,600` | 84.13% | 7,936.64 | 16,548 (14,880-18,352) | 359 |
-| L9 | `-9` / `level=9` | `10,800` | 85.04% | 9,366.26 | 22,909 (20,939-25,015) | 497 |
+| L6 | `-6` / `level=6` | `12,000` | 86.26% | 10,359.96 | 24,477 (22,439-26,650) | 531 |
+| L7 | `-7` / `level=7` | `24,000` | 90.46% | 23,441.60 | 46,648 (43,818-49,613) | 1,012 |
+| L8 | `-8` / `level=8` | `32,767` | 91.88% | 33,205.05 | 57,942 (54,782-61,236) | 1,257 |
+| L9 | `-9` / `level=9` | `32,767` | 91.88% | 33,205.05 | 57,942 (54,782-61,236) | 1,257 |
 
 ## Exact FPR reference (`--fpr N`)
 
-The underlying calibration curve is continuous: any integer `--fpr` between `0` and `65,535` is accepted (above `FPR 65,535` no additional model firings occur). Use the table below to choose an approximate per-100M budget directly.
+The underlying calibration curve is continuous: any integer `--fpr` between `0` and `32,767` is accepted (above `FPR 32,767` no additional model firings occur). Use the table below to choose an approximate per-100M budget directly.
 
 | FPR | CLI / API | Target / 100M | Test recall | Test FP / 100M (covered pop) | Test FP / 100M (corpus mix, 95% CI) | Test FP |
 |---|---|---|---|---|---|---|
