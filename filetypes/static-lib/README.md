@@ -6,25 +6,25 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `static-lib` slice of the locked test partition: 67 malware / 1,900 benign (1,967 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `static-lib` slice of the locked test partition: 67 malware / 2,309 benign (2,376 rows).
 
-| PR AUC | ROC AUC | F1 | Recall @ FPR 6000 | Brier |
+| PR AUC | ROC AUC | F1 | Recall @ FPR 500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.995713 | 0.999788 | 0.910569 | 83.58% | - |
+| 0.989073 | 0.999470 | 0.112676 | 5.97% | - |
 
 ## Specialist Performance
 
 `filetypes/static-lib` specialist scored alone on the same held-out slice, using its saved thresholds.
 
-| PR AUC | ROC AUC | F1 | Recall @ FPR 6000 | Brier | Δ vs EMBER 2024 |
+| PR AUC | ROC AUC | F1 | Recall @ FPR 500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.995713 | 0.999788 | 0.873950 | 77.61% | 0.0174 | — |
+| 0.992371 | 0.999567 | 0.000000 | 0.00% | 0.0261 | — |
 
 ## Recall by FP level (pool-adjusted)
 
 <img src="recall_curve.svg" alt="static-lib: recall by FP level (pool-adjusted)" height="300" />
 
-Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero observed calibration FPs; positive L allows `1 + (L - 1) * N / 100_000_000` for N benigns. See the [shared level definition](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md). The vertical dashed line marks the FPR 6000 reported operating point.
+Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero observed calibration FPs; positive L allows `1 + (L - 1) * N / 100_000_000` for N benigns. See the [shared level definition](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md). The vertical dashed line marks the FPR 500 reported operating point.
 
 ## Routing
 
@@ -35,7 +35,7 @@ Files matching `static-lib` are scored by `filegroups/native`, `filetypes/static
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 12,728 (1,412 mal / 11,316 ben) |
+| Train rows | 12,592 (1,412 mal / 11,180 ben) |
 | Feature spec | 1047 features (`route_specific`) |
 | n_estimators | 250 |
 | num_leaves | 16 |

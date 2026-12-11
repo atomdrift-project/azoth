@@ -1,334 +1,587 @@
 # Azoth Global Policy Metrics
 
-- Rows: 2555289 (385865 malware, 2169424 benign)
-- Calibration snapshot: `11789948121`
+- Rows: 6469101 (391762 malware, 6077339 benign)
+- Calibration snapshot: `11899786282`
 - Decision rule: `served_curve`
 - Budget: one resolution-adjusted allowance per filetype; the served curve's FPR 0 uses its nominal allowance.
 - Passing this empirical gate does not certify the nominal population FP rate.
 
 | L | Severity | Nominal level | Sum of allowances | Recall | Precision | F1 | FP | Observed FP/100M | Status |
 | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| 0 | hostile | 0.5 | 0 | 0.00% | 100.00% | 0.00% | 0 | 0.0 | within_adjusted_budget |
-| 1 | hostile | 1.0 | 157 | 0.00% | 100.00% | 0.00% | 0 | 0.0 | within_adjusted_budget |
-| 2 | hostile | 2.0 | 157 | 0.00% | 50.00% | 0.00% | 1 | 46.09518471262418 | within_adjusted_budget |
-| 3 | hostile | 3.0 | 157 | 0.00% | 50.00% | 0.00% | 1 | 46.09518471262418 | within_adjusted_budget |
-| 4 | hostile | 4.0 | 157 | 0.00% | 50.00% | 0.00% | 1 | 46.09518471262418 | within_adjusted_budget |
-| 5 | hostile | 5.0 | 157 | 0.00% | 66.67% | 0.00% | 1 | 46.09518471262418 | within_adjusted_budget |
-| 10 | hostile | 10.0 | 157 | 0.00% | 90.00% | 0.00% | 1 | 46.09518471262418 | within_adjusted_budget |
-| 15 | hostile | 15.0 | 157 | 0.01% | 96.43% | 0.01% | 1 | 46.09518471262418 | within_adjusted_budget |
-| 20 | hostile | 20.0 | 157 | 0.01% | 97.62% | 0.02% | 1 | 46.09518471262418 | within_adjusted_budget |
-| 25 | hostile | 25.0 | 157 | 0.02% | 98.51% | 0.03% | 1 | 46.09518471262418 | within_adjusted_budget |
-| 30 | hostile | 30.0 | 157 | 0.03% | 99.09% | 0.06% | 1 | 46.09518471262418 | within_adjusted_budget |
-| 40 | hostile | 40.0 | 157 | 0.05% | 99.45% | 0.09% | 1 | 46.09518471262418 | within_adjusted_budget |
-| 50 | hostile | 50.0 | 157 | 0.30% | 99.91% | 0.60% | 1 | 46.09518471262418 | within_adjusted_budget |
-| 60 | hostile | 60.0 | 157 | 1.21% | 99.98% | 2.39% | 1 | 46.09518471262418 | within_adjusted_budget |
-| 70 | hostile | 70.0 | 157 | 2.61% | 99.99% | 5.09% | 1 | 46.09518471262418 | within_adjusted_budget |
-| 80 | hostile | 80.0 | 157 | 3.45% | 99.98% | 6.67% | 2 | 92.19036942524836 | within_adjusted_budget |
-| 90 | hostile | 90.0 | 157 | 4.07% | 99.99% | 7.82% | 2 | 92.19036942524836 | within_adjusted_budget |
-| 100 | hostile | 100.0 | 157 | 5.26% | 99.99% | 10.00% | 2 | 92.19036942524836 | within_adjusted_budget |
-| 125 | hostile | 125.0 | 157 | 10.22% | 99.99% | 18.54% | 2 | 92.19036942524836 | within_adjusted_budget |
-| 150 | hostile | 150.0 | 157 | 11.61% | 100.00% | 20.81% | 2 | 92.19036942524836 | within_adjusted_budget |
-| 175 | hostile | 175.0 | 157 | 12.27% | 100.00% | 21.86% | 2 | 92.19036942524836 | within_adjusted_budget |
-| 200 | hostile | 200.0 | 157 | 12.82% | 100.00% | 22.72% | 2 | 92.19036942524836 | within_adjusted_budget |
-| 250 | hostile | 250.0 | 157 | 16.38% | 100.00% | 28.15% | 3 | 138.28555413787254 | exceeds_adjusted_budget |
-| 300 | hostile | 300.0 | 157 | 17.76% | 99.99% | 30.17% | 5 | 230.47592356312092 | exceeds_adjusted_budget |
-| 500 | hostile | 500.0 | 159 | 24.63% | 99.99% | 39.52% | 6 | 276.5711082757451 | exceeds_adjusted_budget |
-| 750 | hostile | 750.0 | 160 | 35.22% | 99.99% | 52.09% | 8 | 368.76147770099345 | exceeds_adjusted_budget |
-| 1000 | hostile | 1000.0 | 165 | 42.42% | 99.99% | 59.57% | 10 | 460.95184712624183 | exceeds_adjusted_budget |
-| 1250 | hostile | 1250.0 | 167 | 49.32% | 99.99% | 66.06% | 14 | 645.3325859767385 | exceeds_adjusted_budget |
-| 1500 | hostile | 1500.0 | 171 | 54.99% | 99.99% | 70.96% | 14 | 645.3325859767385 | exceeds_adjusted_budget |
-| 1750 | hostile | 1750.0 | 177 | 59.99% | 99.99% | 74.99% | 20 | 921.9036942524837 | exceeds_adjusted_budget |
-| 2000 | hostile | 2000.0 | 181 | 64.07% | 99.99% | 78.10% | 28 | 1290.665171953477 | exceeds_adjusted_budget |
-| 2250 | hostile | 2250.0 | 185 | 67.68% | 99.98% | 80.72% | 41 | 1889.9025732175915 | exceeds_adjusted_budget |
-| 2500 | hostile | 2500.0 | 190 | 68.22% | 99.98% | 81.10% | 42 | 1935.9977579302156 | exceeds_adjusted_budget |
-| 3000 | hostile | 3000.0 | 201 | 70.41% | 99.98% | 82.63% | 48 | 2212.5688662059606 | exceeds_adjusted_budget |
-| 4000 | hostile | 4000.0 | 222 | 73.15% | 99.98% | 84.48% | 64 | 2950.0918216079476 | exceeds_adjusted_budget |
-| 5000 | hostile | 5000.0 | 241 | 75.68% | 99.97% | 86.15% | 74 | 3411.0436687341894 | exceeds_adjusted_budget |
-| 6000 | hostile | 6000.0 | 261 | 79.89% | 99.97% | 88.81% | 100 | 4609.518471262418 | exceeds_adjusted_budget |
-| 7500 | hostile | 7500.0 | 292 | 81.85% | 99.96% | 90.00% | 124 | 5715.802904365399 | exceeds_adjusted_budget |
-| 10000 | hostile | 10000.0 | 344 | 84.48% | 99.85% | 91.52% | 482 | 22217.879031484856 | exceeds_adjusted_budget |
-| 15000 | hostile | 15000.0 | 450 | 88.04% | 99.81% | 93.56% | 642 | 29593.108585504724 | exceeds_adjusted_budget |
-| 20000 | hostile | 20000.0 | 557 | 89.72% | 99.76% | 94.47% | 828 | 38166.81294205282 | exceeds_adjusted_budget |
-| 25000 | hostile | 25000.0 | 663 | 90.68% | 99.71% | 94.98% | 1028 | 47385.849884577656 | exceeds_adjusted_budget |
+| 0 | hostile | 0.5 | 0 | 0.00% | 0.00% | 0.00% | 0 | 0.0 | within_adjusted_budget |
+| 1 | hostile | 1.0 | 161 | 0.00% | 0.00% | 0.00% | 0 | 0.0 | within_adjusted_budget |
+| 2 | hostile | 2.0 | 161 | 0.00% | 100.00% | 0.00% | 0 | 0.0 | within_adjusted_budget |
+| 3 | hostile | 3.0 | 161 | 0.01% | 100.00% | 0.01% | 0 | 0.0 | within_adjusted_budget |
+| 4 | hostile | 4.0 | 161 | 0.01% | 100.00% | 0.01% | 0 | 0.0 | within_adjusted_budget |
+| 5 | hostile | 5.0 | 161 | 0.01% | 100.00% | 0.02% | 0 | 0.0 | within_adjusted_budget |
+| 10 | hostile | 10.0 | 161 | 0.06% | 100.00% | 0.13% | 0 | 0.0 | within_adjusted_budget |
+| 15 | hostile | 15.0 | 161 | 3.72% | 100.00% | 7.18% | 0 | 0.0 | within_adjusted_budget |
+| 20 | hostile | 20.0 | 161 | 8.11% | 100.00% | 15.00% | 0 | 0.0 | within_adjusted_budget |
+| 25 | hostile | 25.0 | 161 | 13.62% | 100.00% | 23.97% | 0 | 0.0 | within_adjusted_budget |
+| 30 | hostile | 30.0 | 161 | 15.61% | 100.00% | 27.00% | 0 | 0.0 | within_adjusted_budget |
+| 40 | hostile | 40.0 | 161 | 20.94% | 100.00% | 34.62% | 1 | 16.454570001772158 | within_adjusted_budget |
+| 50 | hostile | 50.0 | 161 | 28.70% | 100.00% | 44.60% | 2 | 32.909140003544316 | within_adjusted_budget |
+| 60 | hostile | 60.0 | 162 | 34.15% | 100.00% | 50.91% | 4 | 65.81828000708863 | within_adjusted_budget |
+| 70 | hostile | 70.0 | 162 | 38.46% | 100.00% | 55.55% | 4 | 65.81828000708863 | within_adjusted_budget |
+| 80 | hostile | 80.0 | 162 | 42.32% | 100.00% | 59.47% | 5 | 82.27285000886079 | within_adjusted_budget |
+| 90 | hostile | 90.0 | 162 | 45.55% | 100.00% | 62.59% | 5 | 82.27285000886079 | within_adjusted_budget |
+| 100 | hostile | 100.0 | 162 | 48.47% | 100.00% | 65.29% | 6 | 98.72742001063294 | within_adjusted_budget |
+| 125 | hostile | 125.0 | 163 | 54.26% | 99.99% | 70.34% | 11 | 181.00027001949374 | exceeds_adjusted_budget |
+| 150 | hostile | 150.0 | 163 | 58.94% | 99.99% | 74.17% | 14 | 230.3639800248102 | exceeds_adjusted_budget |
+| 175 | hostile | 175.0 | 164 | 62.55% | 99.99% | 76.96% | 16 | 263.2731200283545 | exceeds_adjusted_budget |
+| 200 | hostile | 200.0 | 164 | 65.14% | 99.99% | 78.89% | 21 | 345.5459700372153 | exceeds_adjusted_budget |
+| 250 | hostile | 250.0 | 167 | 69.26% | 99.99% | 81.83% | 29 | 477.1825300513926 | exceeds_adjusted_budget |
+| 300 | hostile | 300.0 | 168 | 72.52% | 99.99% | 84.07% | 37 | 608.8190900655699 | exceeds_adjusted_budget |
+| 500 | hostile | 500.0 | 178 | 78.60% | 99.98% | 88.01% | 52 | 855.6376400921522 | exceeds_adjusted_budget |
+| 750 | hostile | 750.0 | 191 | 81.34% | 99.98% | 89.70% | 70 | 1151.819900124051 | exceeds_adjusted_budget |
+| 1000 | hostile | 1000.0 | 205 | 82.94% | 99.97% | 90.67% | 84 | 1382.1838801488611 | exceeds_adjusted_budget |
+| 1250 | hostile | 1250.0 | 219 | 83.76% | 99.97% | 91.15% | 96 | 1579.638720170127 | exceeds_adjusted_budget |
+| 1500 | hostile | 1500.0 | 231 | 84.17% | 99.97% | 91.39% | 114 | 1875.820980202026 | exceeds_adjusted_budget |
+| 1750 | hostile | 1750.0 | 243 | 84.31% | 99.96% | 91.47% | 118 | 1941.6392602091146 | exceeds_adjusted_budget |
+| 2000 | hostile | 2000.0 | 259 | 84.78% | 99.96% | 91.75% | 142 | 2336.5489402516464 | exceeds_adjusted_budget |
+| 2250 | hostile | 2250.0 | 275 | 85.21% | 99.95% | 91.99% | 155 | 2550.4583502746846 | exceeds_adjusted_budget |
+| 2500 | hostile | 2500.0 | 292 | 85.58% | 99.95% | 92.21% | 165 | 2715.0040502924057 | exceeds_adjusted_budget |
+| 3000 | hostile | 3000.0 | 317 | 86.20% | 99.94% | 92.56% | 207 | 3406.0959903668368 | exceeds_adjusted_budget |
+| 4000 | hostile | 4000.0 | 373 | 87.21% | 99.91% | 93.13% | 308 | 5068.007560545824 | exceeds_adjusted_budget |
+| 5000 | hostile | 5000.0 | 434 | 88.10% | 99.84% | 93.61% | 542 | 8918.376940960508 | exceeds_adjusted_budget |
+| 6000 | hostile | 6000.0 | 493 | 88.60% | 99.83% | 93.88% | 600 | 9872.742001063294 | exceeds_adjusted_budget |
+| 7500 | hostile | 7500.0 | 586 | 89.37% | 99.66% | 94.23% | 1191 | 19597.39287211064 | exceeds_adjusted_budget |
+| 10000 | hostile | 10000.0 | 735 | 90.23% | 99.49% | 94.63% | 1817 | 29897.95369322001 | exceeds_adjusted_budget |
+| 15000 | hostile | 15000.0 | 1028 | 90.65% | 99.27% | 94.77% | 2608 | 42913.51856462179 | exceeds_adjusted_budget |
+| 20000 | hostile | 20000.0 | 1333 | 90.84% | 99.15% | 94.81% | 3061 | 50367.438775424576 | exceeds_adjusted_budget |
+| 25000 | hostile | 25000.0 | 1637 | 90.86% | 98.83% | 94.67% | 4227 | 69553.46739749091 | exceeds_adjusted_budget |
 
-At L6000, the one-sided 95% upper bound is 5442.863209815568 FP/100M (informational).
+At L500, the one-sided 95% upper bound is 1078.0319523546393 FP/100M (informational).
 
 ## Routes exceeding their allowance
 
 | L | Route | Benign | FP | Allowance | Effective gate allowance |
 | ---: | --- | ---: | ---: | ---: | ---: |
-| 250 | filetypes/groovy | 797 | 2 | 1 | 1 |
-| 300 | filetypes/groovy | 797 | 2 | 1 | 1 |
-| 500 | filetypes/groovy | 797 | 2 | 1 | 1 |
-| 500 | filetypes/python_bytecode | 128259 | 2 | 1 | 1 |
-| 750 | filetypes/groovy | 797 | 2 | 1 | 1 |
-| 750 | filetypes/python_bytecode | 128259 | 2 | 1 | 1 |
-| 750 | filetypes/text | 75265 | 2 | 1 | 1 |
-| 1000 | filetypes/apk_android | 69 | 2 | 1 | 1 |
-| 1000 | filetypes/groovy | 797 | 2 | 1 | 1 |
-| 1000 | filetypes/text | 75265 | 2 | 1 | 1 |
-| 1250 | filetypes/apk_android | 69 | 2 | 1 | 1 |
-| 1250 | filetypes/groovy | 797 | 2 | 1 | 1 |
-| 1250 | filetypes/powershell | 906 | 2 | 1 | 1 |
-| 1250 | filetypes/text | 75265 | 2 | 1 | 1 |
-| 1500 | filetypes/apk_android | 69 | 2 | 1 | 1 |
-| 1500 | filetypes/groovy | 797 | 2 | 1 | 1 |
-| 1500 | filetypes/powershell | 906 | 2 | 1 | 1 |
-| 1750 | filetypes/apk_android | 69 | 2 | 1 | 1 |
-| 1750 | filetypes/groovy | 797 | 2 | 1 | 1 |
-| 1750 | filetypes/powershell | 906 | 2 | 1 | 1 |
-| 2000 | filetypes/apk_android | 69 | 2 | 1 | 1 |
-| 2000 | filetypes/dmg | 104 | 2 | 1 | 1 |
-| 2000 | filetypes/groovy | 797 | 2 | 1 | 1 |
-| 2000 | filetypes/lua | 3208 | 3 | 1 | 1 |
-| 2000 | filetypes/ole_doc | 3273 | 2 | 1 | 1 |
-| 2000 | filetypes/plist | 12676 | 2 | 1 | 1 |
-| 2000 | filetypes/powershell | 906 | 2 | 1 | 1 |
-| 2000 | filetypes/whl | 14336 | 2 | 1 | 1 |
-| 2250 | filetypes/apk_android | 69 | 2 | 1 | 1 |
-| 2250 | filetypes/data | 26164 | 2 | 1 | 1 |
-| 2250 | filetypes/dmg | 104 | 2 | 1 | 1 |
-| 2250 | filetypes/groovy | 797 | 2 | 1 | 1 |
-| 2250 | filetypes/lua | 3208 | 3 | 1 | 1 |
-| 2250 | filetypes/ole_doc | 3273 | 2 | 1 | 1 |
-| 2250 | filetypes/plist | 12676 | 2 | 1 | 1 |
-| 2250 | filetypes/powershell | 906 | 3 | 1 | 1 |
-| 2250 | filetypes/vbs | 585 | 2 | 1 | 1 |
-| 2250 | filetypes/whl | 14336 | 2 | 1 | 1 |
-| 2500 | filetypes/apk_android | 69 | 2 | 1 | 1 |
-| 2500 | filetypes/data | 26164 | 2 | 1 | 1 |
-| 2500 | filetypes/dmg | 104 | 2 | 1 | 1 |
-| 2500 | filetypes/groovy | 797 | 2 | 1 | 1 |
-| 2500 | filetypes/lua | 3208 | 3 | 1 | 1 |
-| 2500 | filetypes/ole_doc | 3273 | 2 | 1 | 1 |
-| 2500 | filetypes/plist | 12676 | 2 | 1 | 1 |
-| 2500 | filetypes/powershell | 906 | 3 | 1 | 1 |
-| 2500 | filetypes/vbs | 585 | 2 | 1 | 1 |
-| 2500 | filetypes/whl | 14336 | 2 | 1 | 1 |
-| 3000 | filetypes/apk_android | 69 | 2 | 1 | 1 |
-| 3000 | filetypes/data | 26164 | 2 | 1 | 1 |
-| 3000 | filetypes/dmg | 104 | 2 | 1 | 1 |
-| 3000 | filetypes/groovy | 797 | 2 | 1 | 1 |
-| 3000 | filetypes/lua | 3208 | 3 | 1 | 1 |
-| 3000 | filetypes/ole_doc | 3273 | 2 | 1 | 1 |
-| 3000 | filetypes/plist | 12676 | 2 | 1 | 1 |
-| 3000 | filetypes/powershell | 906 | 3 | 1 | 1 |
-| 3000 | filetypes/vbs | 585 | 2 | 1 | 1 |
-| 3000 | filetypes/whl | 14336 | 2 | 1 | 1 |
-| 4000 | filetypes/apk_android | 69 | 2 | 1 | 1 |
-| 4000 | filetypes/dmg | 104 | 2 | 1 | 1 |
-| 4000 | filetypes/groovy | 797 | 2 | 1 | 1 |
+| 125 | filetypes/deb | 2993 | 2 | 1 | 1 |
+| 125 | filetypes/lua | 4646 | 3 | 1 | 1 |
+| 150 | filetypes/apk_android | 165 | 2 | 1 | 1 |
+| 150 | filetypes/deb | 2993 | 2 | 1 | 1 |
+| 150 | filetypes/lua | 4646 | 3 | 1 | 1 |
+| 150 | filetypes/python | 321542 | 2 | 1 | 1 |
+| 175 | filetypes/apk_android | 165 | 2 | 1 | 1 |
+| 175 | filetypes/deb | 2993 | 2 | 1 | 1 |
+| 175 | filetypes/lua | 4646 | 4 | 1 | 1 |
+| 175 | filetypes/python | 321542 | 2 | 1 | 1 |
+| 200 | filetypes/apk_android | 165 | 2 | 1 | 1 |
+| 200 | filetypes/deb | 2993 | 2 | 1 | 1 |
+| 200 | filetypes/dmg | 105 | 2 | 1 | 1 |
+| 200 | filetypes/lua | 4646 | 4 | 1 | 1 |
+| 200 | filetypes/python | 321542 | 2 | 1 | 1 |
+| 250 | filetypes/apk_android | 165 | 2 | 1 | 1 |
+| 250 | filetypes/deb | 2993 | 2 | 1 | 1 |
+| 250 | filetypes/dmg | 105 | 2 | 1 | 1 |
+| 250 | filetypes/lua | 4646 | 4 | 1 | 1 |
+| 250 | filetypes/powershell | 3817 | 3 | 1 | 1 |
+| 250 | filetypes/python | 321542 | 2 | 1 | 1 |
+| 300 | filetypes/apk_android | 165 | 2 | 1 | 1 |
+| 300 | filetypes/deb | 2993 | 2 | 1 | 1 |
+| 300 | filetypes/dmg | 105 | 2 | 1 | 1 |
+| 300 | filetypes/javascript | 1871085 | 7 | 6 | 6 |
+| 300 | filetypes/lua | 4646 | 4 | 1 | 1 |
+| 300 | filetypes/package.json | 119673 | 2 | 1 | 1 |
+| 300 | filetypes/powershell | 3817 | 3 | 1 | 1 |
+| 300 | filetypes/python | 321542 | 2 | 1 | 1 |
+| 500 | filetypes/apk_android | 165 | 2 | 1 | 1 |
+| 500 | filetypes/deb | 2993 | 2 | 1 | 1 |
+| 500 | filetypes/dmg | 105 | 3 | 1 | 1 |
+| 500 | filetypes/elf | 150417 | 2 | 1 | 1 |
+| 500 | filetypes/lua | 4646 | 5 | 1 | 1 |
+| 500 | filetypes/package.json | 119673 | 2 | 1 | 1 |
+| 500 | filetypes/pe | 44889 | 2 | 1 | 1 |
+| 500 | filetypes/powershell | 3817 | 4 | 1 | 1 |
+| 500 | filetypes/text | 163660 | 2 | 1 | 1 |
+| 500 | filetypes/vbs | 753 | 2 | 1 | 1 |
+| 750 | filetypes/apk_android | 165 | 2 | 1 | 1 |
+| 750 | filetypes/deb | 2993 | 2 | 1 | 1 |
+| 750 | filetypes/dex | 98 | 2 | 1 | 1 |
+| 750 | filetypes/dmg | 105 | 5 | 1 | 1 |
+| 750 | filetypes/lua | 4646 | 7 | 1 | 1 |
+| 750 | filetypes/ole_doc | 3424 | 2 | 1 | 1 |
+| 750 | filetypes/package.json | 119673 | 4 | 1 | 1 |
+| 750 | filetypes/pe | 44889 | 2 | 1 | 1 |
+| 750 | filetypes/plist | 13059 | 2 | 1 | 1 |
+| 750 | filetypes/powershell | 3817 | 4 | 1 | 1 |
+| 750 | filetypes/text | 163660 | 3 | 2 | 2 |
+| 750 | filetypes/vbs | 753 | 3 | 1 | 1 |
+| 1000 | filetypes/apk_android | 165 | 2 | 1 | 1 |
+| 1000 | filetypes/deb | 2993 | 2 | 1 | 1 |
+| 1000 | filetypes/dex | 98 | 3 | 1 | 1 |
+| 1000 | filetypes/dmg | 105 | 5 | 1 | 1 |
+| 1000 | filetypes/lua | 4646 | 9 | 1 | 1 |
+| 1000 | filetypes/mp3 | 976 | 2 | 1 | 1 |
+| 1000 | filetypes/ole_doc | 3424 | 2 | 1 | 1 |
+| 1000 | filetypes/package.json | 119673 | 5 | 2 | 2 |
+| 1000 | filetypes/pe | 44889 | 2 | 1 | 1 |
+| 1000 | filetypes/plist | 13059 | 2 | 1 | 1 |
+| 1000 | filetypes/powershell | 3817 | 5 | 1 | 1 |
+| 1000 | filetypes/text | 163660 | 3 | 2 | 2 |
+| 1000 | filetypes/vbs | 753 | 3 | 1 | 1 |
+| 1250 | filetypes/apk_android | 165 | 2 | 1 | 1 |
+| 1250 | filetypes/deb | 2993 | 2 | 1 | 1 |
+| 1250 | filetypes/dex | 98 | 4 | 1 | 1 |
+| 1250 | filetypes/dmg | 105 | 6 | 1 | 1 |
+| 1250 | filetypes/lua | 4646 | 9 | 1 | 1 |
+| 1250 | filetypes/mp3 | 976 | 2 | 1 | 1 |
+| 1250 | filetypes/ole_doc | 3424 | 2 | 1 | 1 |
+| 1250 | filetypes/package.json | 119673 | 5 | 2 | 2 |
+| 1250 | filetypes/pe | 44889 | 2 | 1 | 1 |
+| 1250 | filetypes/plist | 13059 | 2 | 1 | 1 |
+| 1250 | filetypes/powershell | 3817 | 5 | 1 | 1 |
+| 1250 | filetypes/vbs | 753 | 4 | 1 | 1 |
+| 1500 | filetypes/apk_android | 165 | 3 | 1 | 1 |
+| 1500 | filetypes/deb | 2993 | 2 | 1 | 1 |
+| 1500 | filetypes/dex | 98 | 4 | 1 | 1 |
+| 1500 | filetypes/dmg | 105 | 6 | 1 | 1 |
+| 1500 | filetypes/dos_com | 51 | 2 | 1 | 1 |
+| 1500 | filetypes/go_module | 17425 | 2 | 1 | 1 |
+| 1500 | filetypes/iso | 2 | 2 | 1 | 1 |
+| 1500 | filetypes/kotlin | 10765 | 2 | 1 | 1 |
+| 1500 | filetypes/lua | 4646 | 9 | 1 | 1 |
+| 1500 | filetypes/mp3 | 976 | 2 | 1 | 1 |
+| 1500 | filetypes/ole_doc | 3424 | 2 | 1 | 1 |
+| 1500 | filetypes/package.json | 119673 | 5 | 2 | 2 |
+| 1500 | filetypes/pe | 44889 | 2 | 1 | 1 |
+| 1500 | filetypes/plist | 13059 | 2 | 1 | 1 |
+| 1500 | filetypes/powershell | 3817 | 5 | 1 | 1 |
+| 1500 | filetypes/shell | 111689 | 3 | 2 | 2 |
+| 1500 | filetypes/tar | 27372 | 2 | 1 | 1 |
+| 1500 | filetypes/vbs | 753 | 5 | 1 | 1 |
+| 1750 | filetypes/apk_android | 165 | 3 | 1 | 1 |
+| 1750 | filetypes/deb | 2993 | 2 | 1 | 1 |
+| 1750 | filetypes/dex | 98 | 4 | 1 | 1 |
+| 1750 | filetypes/dmg | 105 | 6 | 1 | 1 |
+| 1750 | filetypes/dos_com | 51 | 2 | 1 | 1 |
+| 1750 | filetypes/go_module | 17425 | 2 | 1 | 1 |
+| 1750 | filetypes/iso | 2 | 2 | 1 | 1 |
+| 1750 | filetypes/jar | 5905 | 2 | 1 | 1 |
+| 1750 | filetypes/kotlin | 10765 | 3 | 1 | 1 |
+| 1750 | filetypes/lua | 4646 | 9 | 1 | 1 |
+| 1750 | filetypes/mp3 | 976 | 2 | 1 | 1 |
+| 1750 | filetypes/ole_doc | 3424 | 2 | 1 | 1 |
+| 1750 | filetypes/package.json | 119673 | 5 | 3 | 3 |
+| 1750 | filetypes/pe | 44889 | 2 | 1 | 1 |
+| 1750 | filetypes/plist | 13059 | 2 | 1 | 1 |
+| 1750 | filetypes/powershell | 3817 | 5 | 1 | 1 |
+| 1750 | filetypes/shell | 111689 | 3 | 2 | 2 |
+| 1750 | filetypes/tar | 27372 | 2 | 1 | 1 |
+| 1750 | filetypes/vbs | 753 | 5 | 1 | 1 |
+| 2000 | filetypes/apk_android | 165 | 4 | 1 | 1 |
+| 2000 | filetypes/deb | 2993 | 2 | 1 | 1 |
+| 2000 | filetypes/dex | 98 | 4 | 1 | 1 |
+| 2000 | filetypes/dmg | 105 | 6 | 1 | 1 |
+| 2000 | filetypes/dos_com | 51 | 2 | 1 | 1 |
+| 2000 | filetypes/go_module | 17425 | 2 | 1 | 1 |
+| 2000 | filetypes/iso | 2 | 2 | 1 | 1 |
+| 2000 | filetypes/jar | 5905 | 4 | 1 | 1 |
+| 2000 | filetypes/kotlin | 10765 | 5 | 1 | 1 |
+| 2000 | filetypes/lua | 4646 | 9 | 1 | 1 |
+| 2000 | filetypes/mp3 | 976 | 2 | 1 | 1 |
+| 2000 | filetypes/msi | 132 | 2 | 1 | 1 |
+| 2000 | filetypes/ole_doc | 3424 | 4 | 1 | 1 |
+| 2000 | filetypes/package.json | 119673 | 5 | 3 | 3 |
+| 2000 | filetypes/pe | 44889 | 2 | 1 | 1 |
+| 2000 | filetypes/plist | 13059 | 2 | 1 | 1 |
+| 2000 | filetypes/powershell | 3817 | 5 | 1 | 1 |
+| 2000 | filetypes/rust | 224850 | 6 | 5 | 5 |
+| 2000 | filetypes/shell | 111689 | 8 | 3 | 3 |
+| 2000 | filetypes/tar | 27372 | 2 | 1 | 1 |
+| 2000 | filetypes/vbs | 753 | 5 | 1 | 1 |
+| 2000 | filetypes/whl | 15268 | 2 | 1 | 1 |
+| 2250 | filetypes/apk_android | 165 | 5 | 1 | 1 |
+| 2250 | filetypes/deb | 2993 | 2 | 1 | 1 |
+| 2250 | filetypes/dex | 98 | 4 | 1 | 1 |
+| 2250 | filetypes/dmg | 105 | 6 | 1 | 1 |
+| 2250 | filetypes/dos_com | 51 | 2 | 1 | 1 |
+| 2250 | filetypes/go_module | 17425 | 4 | 1 | 1 |
+| 2250 | filetypes/iso | 2 | 2 | 1 | 1 |
+| 2250 | filetypes/jar | 5905 | 4 | 1 | 1 |
+| 2250 | filetypes/kotlin | 10765 | 8 | 1 | 1 |
+| 2250 | filetypes/lua | 4646 | 9 | 1 | 1 |
+| 2250 | filetypes/mp3 | 976 | 2 | 1 | 1 |
+| 2250 | filetypes/msi | 132 | 2 | 1 | 1 |
+| 2250 | filetypes/ole_doc | 3424 | 4 | 1 | 1 |
+| 2250 | filetypes/package.json | 119673 | 5 | 3 | 3 |
+| 2250 | filetypes/plist | 13059 | 2 | 1 | 1 |
+| 2250 | filetypes/powershell | 3817 | 5 | 1 | 1 |
+| 2250 | filetypes/rust | 224850 | 7 | 6 | 6 |
+| 2250 | filetypes/shell | 111689 | 9 | 3 | 3 |
+| 2250 | filetypes/tar | 27372 | 2 | 1 | 1 |
+| 2250 | filetypes/vbs | 753 | 5 | 1 | 1 |
+| 2250 | filetypes/whl | 15268 | 2 | 1 | 1 |
+| 2500 | filetypes/apk_android | 165 | 5 | 1 | 1 |
+| 2500 | filetypes/deb | 2993 | 2 | 1 | 1 |
+| 2500 | filetypes/dex | 98 | 4 | 1 | 1 |
+| 2500 | filetypes/dmg | 105 | 6 | 1 | 1 |
+| 2500 | filetypes/dos_com | 51 | 2 | 1 | 1 |
+| 2500 | filetypes/go_module | 17425 | 5 | 1 | 1 |
+| 2500 | filetypes/iso | 2 | 2 | 1 | 1 |
+| 2500 | filetypes/jar | 5905 | 4 | 1 | 1 |
+| 2500 | filetypes/kotlin | 10765 | 8 | 1 | 1 |
+| 2500 | filetypes/lua | 4646 | 9 | 1 | 1 |
+| 2500 | filetypes/mp3 | 976 | 2 | 1 | 1 |
+| 2500 | filetypes/msi | 132 | 2 | 1 | 1 |
+| 2500 | filetypes/ole_doc | 3424 | 4 | 1 | 1 |
+| 2500 | filetypes/ooxml | 1033 | 3 | 1 | 1 |
+| 2500 | filetypes/package.json | 119673 | 5 | 3 | 3 |
+| 2500 | filetypes/plist | 13059 | 2 | 1 | 1 |
+| 2500 | filetypes/powershell | 3817 | 5 | 1 | 1 |
+| 2500 | filetypes/rust | 224850 | 7 | 6 | 6 |
+| 2500 | filetypes/shell | 111689 | 10 | 3 | 3 |
+| 2500 | filetypes/tar | 27372 | 2 | 1 | 1 |
+| 2500 | filetypes/vbs | 753 | 5 | 1 | 1 |
+| 2500 | filetypes/whl | 15268 | 2 | 1 | 1 |
+| 2500 | filetypes/zip | 19845 | 2 | 1 | 1 |
+| 3000 | filetypes/apk_android | 165 | 5 | 1 | 1 |
+| 3000 | filetypes/bmp | 98 | 3 | 1 | 1 |
+| 3000 | filetypes/crx | 2365 | 3 | 1 | 1 |
+| 3000 | filetypes/deb | 2993 | 2 | 1 | 1 |
+| 3000 | filetypes/dex | 98 | 4 | 1 | 1 |
+| 3000 | filetypes/dmg | 105 | 6 | 1 | 1 |
+| 3000 | filetypes/dos_com | 51 | 2 | 1 | 1 |
+| 3000 | filetypes/go_module | 17425 | 5 | 1 | 1 |
+| 3000 | filetypes/iso | 2 | 2 | 1 | 1 |
+| 3000 | filetypes/jar | 5905 | 5 | 1 | 1 |
+| 3000 | filetypes/kotlin | 10765 | 10 | 1 | 1 |
+| 3000 | filetypes/lua | 4646 | 9 | 1 | 1 |
+| 3000 | filetypes/mp3 | 976 | 7 | 1 | 1 |
+| 3000 | filetypes/msi | 132 | 3 | 1 | 1 |
+| 3000 | filetypes/ole_doc | 3424 | 5 | 1 | 1 |
+| 3000 | filetypes/ooxml | 1033 | 3 | 1 | 1 |
+| 3000 | filetypes/package.json | 119673 | 6 | 4 | 4 |
+| 3000 | filetypes/pkg_info | 9540 | 2 | 1 | 1 |
+| 3000 | filetypes/plist | 13059 | 2 | 1 | 1 |
+| 3000 | filetypes/powershell | 3817 | 5 | 1 | 1 |
+| 3000 | filetypes/rust | 224850 | 12 | 7 | 7 |
+| 3000 | filetypes/shell | 111689 | 12 | 4 | 4 |
+| 3000 | filetypes/tar | 27372 | 4 | 1 | 1 |
+| 3000 | filetypes/vbs | 753 | 5 | 1 | 1 |
+| 3000 | filetypes/whl | 15268 | 2 | 1 | 1 |
+| 3000 | filetypes/zip | 19845 | 2 | 1 | 1 |
+| 4000 | filetypes/apk_android | 165 | 5 | 1 | 1 |
+| 4000 | filetypes/bmp | 98 | 3 | 1 | 1 |
+| 4000 | filetypes/crx | 2365 | 7 | 1 | 1 |
+| 4000 | filetypes/csharp | 15776 | 2 | 1 | 1 |
+| 4000 | filetypes/deb | 2993 | 3 | 1 | 1 |
+| 4000 | filetypes/dex | 98 | 5 | 1 | 1 |
+| 4000 | filetypes/dmg | 105 | 7 | 1 | 1 |
+| 4000 | filetypes/dos_com | 51 | 2 | 1 | 1 |
+| 4000 | filetypes/go_module | 17425 | 6 | 1 | 1 |
 | 4000 | filetypes/iso | 2 | 2 | 1 | 1 |
-| 4000 | filetypes/javascript | 234558 | 13 | 10 | 10 |
-| 4000 | filetypes/lua | 3208 | 3 | 1 | 1 |
-| 4000 | filetypes/ole_doc | 3273 | 2 | 1 | 1 |
-| 4000 | filetypes/plist | 12676 | 2 | 1 | 1 |
-| 4000 | filetypes/powershell | 906 | 3 | 1 | 1 |
-| 4000 | filetypes/vbs | 585 | 2 | 1 | 1 |
-| 4000 | filetypes/whl | 14336 | 2 | 1 | 1 |
-| 5000 | filetypes/7z | 62 | 2 | 1 | 1 |
-| 5000 | filetypes/apk_android | 69 | 3 | 1 | 1 |
-| 5000 | filetypes/dmg | 104 | 2 | 1 | 1 |
-| 5000 | filetypes/dos_com | 33 | 2 | 1 | 1 |
-| 5000 | filetypes/groovy | 797 | 2 | 1 | 1 |
+| 4000 | filetypes/jar | 5905 | 5 | 1 | 1 |
+| 4000 | filetypes/jpeg | 6448 | 2 | 1 | 1 |
+| 4000 | filetypes/kotlin | 10765 | 10 | 1 | 1 |
+| 4000 | filetypes/lnk | 158 | 3 | 1 | 1 |
+| 4000 | filetypes/lua | 4646 | 9 | 1 | 1 |
+| 4000 | filetypes/makefile | 13465 | 2 | 1 | 1 |
+| 4000 | filetypes/mp3 | 976 | 17 | 1 | 1 |
+| 4000 | filetypes/msi | 132 | 3 | 1 | 1 |
+| 4000 | filetypes/ole_doc | 3424 | 6 | 1 | 1 |
+| 4000 | filetypes/ooxml | 1033 | 4 | 1 | 1 |
+| 4000 | filetypes/package.json | 119673 | 8 | 5 | 5 |
+| 4000 | filetypes/pdf | 4092 | 2 | 1 | 1 |
+| 4000 | filetypes/pkg_info | 9540 | 2 | 1 | 1 |
+| 4000 | filetypes/plist | 13059 | 3 | 1 | 1 |
+| 4000 | filetypes/powershell | 3817 | 5 | 1 | 1 |
+| 4000 | filetypes/python_bytecode | 133825 | 7 | 6 | 6 |
+| 4000 | filetypes/rust | 224850 | 47 | 9 | 9 |
+| 4000 | filetypes/shell | 111689 | 12 | 5 | 5 |
+| 4000 | filetypes/static-lib | 2309 | 2 | 1 | 1 |
+| 4000 | filetypes/tar | 27372 | 4 | 2 | 2 |
+| 4000 | filetypes/vbs | 753 | 8 | 1 | 1 |
+| 4000 | filetypes/whl | 15268 | 2 | 1 | 1 |
+| 4000 | filetypes/xml | 48078 | 6 | 2 | 2 |
+| 4000 | filetypes/zip | 19845 | 4 | 1 | 1 |
+| 5000 | filetypes/apk_android | 165 | 6 | 1 | 1 |
+| 5000 | filetypes/bmp | 98 | 3 | 1 | 1 |
+| 5000 | filetypes/composer | 884 | 2 | 1 | 1 |
+| 5000 | filetypes/crx | 2365 | 12 | 1 | 1 |
+| 5000 | filetypes/csharp | 15776 | 2 | 1 | 1 |
+| 5000 | filetypes/deb | 2993 | 3 | 1 | 1 |
+| 5000 | filetypes/dex | 98 | 5 | 1 | 1 |
+| 5000 | filetypes/dmg | 105 | 8 | 1 | 1 |
+| 5000 | filetypes/dos_com | 51 | 2 | 1 | 1 |
+| 5000 | filetypes/go_module | 17425 | 9 | 1 | 1 |
+| 5000 | filetypes/groovy | 1342 | 2 | 1 | 1 |
+| 5000 | filetypes/ico | 273 | 2 | 1 | 1 |
 | 5000 | filetypes/iso | 2 | 2 | 1 | 1 |
-| 5000 | filetypes/jar | 4469 | 2 | 1 | 1 |
-| 5000 | filetypes/javascript | 234558 | 14 | 12 | 12 |
-| 5000 | filetypes/lua | 3208 | 3 | 1 | 1 |
-| 5000 | filetypes/macho | 4520 | 3 | 1 | 1 |
-| 5000 | filetypes/ole_doc | 3273 | 2 | 1 | 1 |
-| 5000 | filetypes/plist | 12676 | 2 | 1 | 1 |
-| 5000 | filetypes/powershell | 906 | 3 | 1 | 1 |
-| 5000 | filetypes/vbs | 585 | 2 | 1 | 1 |
-| 5000 | filetypes/whl | 14336 | 2 | 1 | 1 |
-| 6000 | filetypes/7z | 62 | 6 | 1 | 1 |
-| 6000 | filetypes/apk_android | 69 | 3 | 1 | 1 |
-| 6000 | filetypes/dmg | 104 | 2 | 1 | 1 |
-| 6000 | filetypes/dos_com | 33 | 2 | 1 | 1 |
-| 6000 | filetypes/groovy | 797 | 2 | 1 | 1 |
+| 5000 | filetypes/jar | 5905 | 5 | 1 | 1 |
+| 5000 | filetypes/jpeg | 6448 | 5 | 1 | 1 |
+| 5000 | filetypes/kotlin | 10765 | 11 | 1 | 1 |
+| 5000 | filetypes/lnk | 158 | 3 | 1 | 1 |
+| 5000 | filetypes/lua | 4646 | 10 | 1 | 1 |
+| 5000 | filetypes/makefile | 13465 | 2 | 1 | 1 |
+| 5000 | filetypes/mp3 | 976 | 29 | 1 | 1 |
+| 5000 | filetypes/msi | 132 | 3 | 1 | 1 |
+| 5000 | filetypes/ole_doc | 3424 | 6 | 1 | 1 |
+| 5000 | filetypes/ooxml | 1033 | 4 | 1 | 1 |
+| 5000 | filetypes/package.json | 119673 | 9 | 6 | 6 |
+| 5000 | filetypes/pdf | 4092 | 4 | 1 | 1 |
+| 5000 | filetypes/pe | 44889 | 4 | 3 | 3 |
+| 5000 | filetypes/pkg_info | 9540 | 4 | 1 | 1 |
+| 5000 | filetypes/plist | 13059 | 3 | 1 | 1 |
+| 5000 | filetypes/powershell | 3817 | 5 | 1 | 1 |
+| 5000 | filetypes/python_bytecode | 133825 | 8 | 7 | 7 |
+| 5000 | filetypes/rtf | 129 | 129 | 1 | 1 |
+| 5000 | filetypes/rust | 224850 | 54 | 12 | 12 |
+| 5000 | filetypes/shell | 111689 | 13 | 6 | 6 |
+| 5000 | filetypes/static-lib | 2309 | 8 | 1 | 1 |
+| 5000 | filetypes/tar | 27372 | 4 | 2 | 2 |
+| 5000 | filetypes/vbs | 753 | 11 | 1 | 1 |
+| 5000 | filetypes/whl | 15268 | 3 | 1 | 1 |
+| 5000 | filetypes/xml | 48078 | 8 | 3 | 3 |
+| 5000 | filetypes/yaml | 30167 | 5 | 2 | 2 |
+| 5000 | filetypes/zip | 19845 | 7 | 1 | 1 |
+| 6000 | filetypes/apk_android | 165 | 7 | 1 | 1 |
+| 6000 | filetypes/bmp | 98 | 3 | 1 | 1 |
+| 6000 | filetypes/composer | 884 | 2 | 1 | 1 |
+| 6000 | filetypes/crx | 2365 | 15 | 1 | 1 |
+| 6000 | filetypes/csharp | 15776 | 2 | 1 | 1 |
+| 6000 | filetypes/deb | 2993 | 3 | 1 | 1 |
+| 6000 | filetypes/dex | 98 | 5 | 1 | 1 |
+| 6000 | filetypes/dmg | 105 | 8 | 1 | 1 |
+| 6000 | filetypes/dos_com | 51 | 2 | 1 | 1 |
+| 6000 | filetypes/go_module | 17425 | 10 | 2 | 2 |
+| 6000 | filetypes/groovy | 1342 | 2 | 1 | 1 |
+| 6000 | filetypes/ico | 273 | 2 | 1 | 1 |
 | 6000 | filetypes/iso | 2 | 2 | 1 | 1 |
-| 6000 | filetypes/jar | 4469 | 4 | 1 | 1 |
-| 6000 | filetypes/jpeg | 5110 | 5 | 1 | 1 |
-| 6000 | filetypes/kotlin | 6868 | 2 | 1 | 1 |
-| 6000 | filetypes/lua | 3208 | 3 | 1 | 1 |
-| 6000 | filetypes/macho | 4520 | 4 | 1 | 1 |
-| 6000 | filetypes/msi | 132 | 2 | 1 | 1 |
-| 6000 | filetypes/ole_doc | 3273 | 2 | 1 | 1 |
-| 6000 | filetypes/plist | 12676 | 2 | 1 | 1 |
-| 6000 | filetypes/powershell | 906 | 3 | 1 | 1 |
-| 6000 | filetypes/vbs | 585 | 4 | 1 | 1 |
-| 6000 | filetypes/whl | 14336 | 2 | 1 | 1 |
-| 7500 | filetypes/7z | 62 | 6 | 1 | 1 |
-| 7500 | filetypes/apk_android | 69 | 3 | 1 | 1 |
-| 7500 | filetypes/crx | 2360 | 2 | 1 | 1 |
-| 7500 | filetypes/dmg | 104 | 2 | 1 | 1 |
-| 7500 | filetypes/dos_com | 33 | 2 | 1 | 1 |
-| 7500 | filetypes/groovy | 797 | 2 | 1 | 1 |
+| 6000 | filetypes/jar | 5905 | 5 | 1 | 1 |
+| 6000 | filetypes/jpeg | 6448 | 6 | 1 | 1 |
+| 6000 | filetypes/kotlin | 10765 | 11 | 1 | 1 |
+| 6000 | filetypes/lnk | 158 | 3 | 1 | 1 |
+| 6000 | filetypes/lua | 4646 | 11 | 1 | 1 |
+| 6000 | filetypes/makefile | 13465 | 2 | 1 | 1 |
+| 6000 | filetypes/mp3 | 976 | 37 | 1 | 1 |
+| 6000 | filetypes/msi | 132 | 3 | 1 | 1 |
+| 6000 | filetypes/ole_doc | 3424 | 9 | 1 | 1 |
+| 6000 | filetypes/ooxml | 1033 | 4 | 1 | 1 |
+| 6000 | filetypes/package.json | 119673 | 10 | 8 | 8 |
+| 6000 | filetypes/pdf | 4092 | 4 | 1 | 1 |
+| 6000 | filetypes/pe | 44889 | 4 | 3 | 3 |
+| 6000 | filetypes/pkg_info | 9540 | 4 | 1 | 1 |
+| 6000 | filetypes/plist | 13059 | 3 | 1 | 1 |
+| 6000 | filetypes/powershell | 3817 | 6 | 1 | 1 |
+| 6000 | filetypes/rtf | 129 | 129 | 1 | 1 |
+| 6000 | filetypes/ruby | 84248 | 7 | 6 | 6 |
+| 6000 | filetypes/rust | 224850 | 58 | 14 | 14 |
+| 6000 | filetypes/shell | 111689 | 16 | 7 | 7 |
+| 6000 | filetypes/static-lib | 2309 | 10 | 1 | 1 |
+| 6000 | filetypes/tar | 27372 | 6 | 2 | 2 |
+| 6000 | filetypes/text | 163660 | 11 | 10 | 10 |
+| 6000 | filetypes/vbs | 753 | 13 | 1 | 1 |
+| 6000 | filetypes/whl | 15268 | 3 | 1 | 1 |
+| 6000 | filetypes/xml | 48078 | 12 | 3 | 3 |
+| 6000 | filetypes/yaml | 30167 | 5 | 2 | 2 |
+| 6000 | filetypes/zip | 19845 | 7 | 2 | 2 |
+| 7500 | filetypes/apk_android | 165 | 7 | 1 | 1 |
+| 7500 | filetypes/applescript | 192 | 2 | 1 | 1 |
+| 7500 | filetypes/bmp | 98 | 3 | 1 | 1 |
+| 7500 | filetypes/composer | 884 | 2 | 1 | 1 |
+| 7500 | filetypes/crx | 2365 | 16 | 1 | 1 |
+| 7500 | filetypes/deb | 2993 | 3 | 1 | 1 |
+| 7500 | filetypes/dex | 98 | 5 | 1 | 1 |
+| 7500 | filetypes/dmg | 105 | 10 | 1 | 1 |
+| 7500 | filetypes/dos_com | 51 | 2 | 1 | 1 |
+| 7500 | filetypes/go_module | 17425 | 14 | 2 | 2 |
+| 7500 | filetypes/groovy | 1342 | 3 | 1 | 1 |
+| 7500 | filetypes/gz | 44272 | 6 | 4 | 4 |
+| 7500 | filetypes/ico | 273 | 3 | 1 | 1 |
 | 7500 | filetypes/iso | 2 | 2 | 1 | 1 |
-| 7500 | filetypes/jar | 4469 | 5 | 1 | 1 |
-| 7500 | filetypes/jpeg | 5110 | 7 | 1 | 1 |
-| 7500 | filetypes/kotlin | 6868 | 4 | 1 | 1 |
-| 7500 | filetypes/lua | 3208 | 3 | 1 | 1 |
-| 7500 | filetypes/macho | 4520 | 8 | 1 | 1 |
+| 7500 | filetypes/jar | 5905 | 5 | 1 | 1 |
+| 7500 | filetypes/java | 31529 | 4 | 3 | 3 |
+| 7500 | filetypes/jpeg | 6448 | 7 | 1 | 1 |
+| 7500 | filetypes/kotlin | 10765 | 13 | 1 | 1 |
+| 7500 | filetypes/lnk | 158 | 4 | 1 | 1 |
+| 7500 | filetypes/lua | 4646 | 12 | 1 | 1 |
+| 7500 | filetypes/mp3 | 976 | 511 | 1 | 1 |
 | 7500 | filetypes/msi | 132 | 3 | 1 | 1 |
-| 7500 | filetypes/ole_doc | 3273 | 2 | 1 | 1 |
-| 7500 | filetypes/plist | 12676 | 2 | 1 | 1 |
-| 7500 | filetypes/powershell | 906 | 3 | 1 | 1 |
-| 7500 | filetypes/rust | 46345 | 5 | 4 | 4 |
-| 7500 | filetypes/vbs | 585 | 4 | 1 | 1 |
-| 10000 | filetypes/7z | 62 | 7 | 1 | 1 |
-| 10000 | filetypes/aiff | 4 | 4 | 1 | 1 |
-| 10000 | filetypes/apk_android | 69 | 3 | 1 | 1 |
-| 10000 | filetypes/crx | 2360 | 5 | 1 | 1 |
-| 10000 | filetypes/dmg | 104 | 3 | 1 | 1 |
-| 10000 | filetypes/dos_com | 33 | 2 | 1 | 1 |
-| 10000 | filetypes/groovy | 797 | 2 | 1 | 1 |
+| 7500 | filetypes/ole_doc | 3424 | 9 | 1 | 1 |
+| 7500 | filetypes/ooxml | 1033 | 4 | 1 | 1 |
+| 7500 | filetypes/package.json | 119673 | 13 | 9 | 9 |
+| 7500 | filetypes/pdf | 4092 | 4 | 1 | 1 |
+| 7500 | filetypes/pkg_info | 9540 | 5 | 1 | 1 |
+| 7500 | filetypes/plist | 13059 | 3 | 1 | 1 |
+| 7500 | filetypes/powershell | 3817 | 9 | 1 | 1 |
+| 7500 | filetypes/rtf | 129 | 129 | 1 | 1 |
+| 7500 | filetypes/ruby | 84248 | 16 | 7 | 7 |
+| 7500 | filetypes/rust | 224850 | 60 | 17 | 17 |
+| 7500 | filetypes/shell | 111689 | 16 | 9 | 9 |
+| 7500 | filetypes/static-lib | 2309 | 21 | 1 | 1 |
+| 7500 | filetypes/tar | 27372 | 7 | 3 | 3 |
+| 7500 | filetypes/unknown | 54309 | 6 | 5 | 5 |
+| 7500 | filetypes/vbs | 753 | 15 | 1 | 1 |
+| 7500 | filetypes/whl | 15268 | 3 | 2 | 2 |
+| 7500 | filetypes/xml | 48078 | 17 | 4 | 4 |
+| 7500 | filetypes/yaml | 30167 | 6 | 3 | 3 |
+| 7500 | filetypes/zip | 19845 | 11 | 2 | 2 |
+| 10000 | filetypes/apk_android | 165 | 9 | 1 | 1 |
+| 10000 | filetypes/applescript | 192 | 2 | 1 | 1 |
+| 10000 | filetypes/bmp | 98 | 6 | 1 | 1 |
+| 10000 | filetypes/composer | 884 | 2 | 1 | 1 |
+| 10000 | filetypes/crx | 2365 | 25 | 1 | 1 |
+| 10000 | filetypes/csharp | 15776 | 4 | 2 | 2 |
+| 10000 | filetypes/deb | 2993 | 3 | 1 | 1 |
+| 10000 | filetypes/dex | 98 | 5 | 1 | 1 |
+| 10000 | filetypes/dmg | 105 | 10 | 1 | 1 |
+| 10000 | filetypes/dos_com | 51 | 2 | 1 | 1 |
+| 10000 | filetypes/go_module | 17425 | 17 | 2 | 2 |
+| 10000 | filetypes/groovy | 1342 | 3 | 1 | 1 |
+| 10000 | filetypes/gz | 44272 | 7 | 5 | 5 |
+| 10000 | filetypes/ico | 273 | 3 | 1 | 1 |
 | 10000 | filetypes/iso | 2 | 2 | 1 | 1 |
-| 10000 | filetypes/jar | 4469 | 5 | 1 | 1 |
-| 10000 | filetypes/jpeg | 5110 | 8 | 1 | 1 |
-| 10000 | filetypes/kotlin | 6868 | 7 | 1 | 1 |
-| 10000 | filetypes/lnk | 154 | 3 | 1 | 1 |
-| 10000 | filetypes/lua | 3208 | 3 | 1 | 1 |
-| 10000 | filetypes/macho | 4520 | 10 | 1 | 1 |
-| 10000 | filetypes/mp3 | 81 | 81 | 1 | 1 |
-| 10000 | filetypes/msi | 132 | 3 | 1 | 1 |
-| 10000 | filetypes/ole_doc | 3273 | 3 | 1 | 1 |
-| 10000 | filetypes/package.json | 9385 | 2 | 1 | 1 |
-| 10000 | filetypes/pdf | 3534 | 3 | 1 | 1 |
-| 10000 | filetypes/plist | 12676 | 4 | 2 | 2 |
-| 10000 | filetypes/powershell | 906 | 4 | 1 | 1 |
-| 10000 | filetypes/python_sdist | 2765 | 2 | 1 | 1 |
-| 10000 | filetypes/rtf | 108 | 108 | 1 | 1 |
-| 10000 | filetypes/rust | 46345 | 18 | 5 | 5 |
-| 10000 | filetypes/tar | 23662 | 4 | 3 | 3 |
-| 10000 | filetypes/vbs | 585 | 4 | 1 | 1 |
-| 10000 | filetypes/wav | 88 | 88 | 1 | 1 |
-| 10000 | filetypes/whl | 14336 | 3 | 2 | 2 |
-| 10000 | filetypes/xml | 43943 | 12 | 5 | 5 |
-| 10000 | filetypes/zip | 18502 | 4 | 2 | 2 |
-| 15000 | filetypes/7z | 62 | 8 | 1 | 1 |
-| 15000 | filetypes/aiff | 4 | 4 | 1 | 1 |
-| 15000 | filetypes/apk_android | 69 | 5 | 1 | 1 |
-| 15000 | filetypes/crx | 2360 | 12 | 1 | 1 |
-| 15000 | filetypes/csharp | 10877 | 6 | 2 | 2 |
-| 15000 | filetypes/dmg | 104 | 6 | 1 | 1 |
-| 15000 | filetypes/dos_com | 33 | 2 | 1 | 1 |
-| 15000 | filetypes/gif | 436 | 2 | 1 | 1 |
-| 15000 | filetypes/groovy | 797 | 3 | 1 | 1 |
-| 15000 | filetypes/gz | 36551 | 7 | 6 | 6 |
-| 15000 | filetypes/ico | 129 | 3 | 1 | 1 |
+| 10000 | filetypes/jar | 5905 | 8 | 1 | 1 |
+| 10000 | filetypes/java | 31529 | 5 | 4 | 4 |
+| 10000 | filetypes/jpeg | 6448 | 11 | 1 | 1 |
+| 10000 | filetypes/kotlin | 10765 | 14 | 2 | 2 |
+| 10000 | filetypes/lnk | 158 | 5 | 1 | 1 |
+| 10000 | filetypes/lua | 4646 | 14 | 1 | 1 |
+| 10000 | filetypes/mp3 | 976 | 976 | 1 | 1 |
+| 10000 | filetypes/msi | 132 | 4 | 1 | 1 |
+| 10000 | filetypes/ole_doc | 3424 | 13 | 1 | 1 |
+| 10000 | filetypes/ooxml | 1033 | 4 | 1 | 1 |
+| 10000 | filetypes/package.json | 119673 | 14 | 12 | 12 |
+| 10000 | filetypes/pdf | 4092 | 5 | 1 | 1 |
+| 10000 | filetypes/pe | 44889 | 7 | 5 | 5 |
+| 10000 | filetypes/pkg_info | 9540 | 5 | 1 | 1 |
+| 10000 | filetypes/plist | 13059 | 3 | 2 | 2 |
+| 10000 | filetypes/powershell | 3817 | 9 | 1 | 1 |
+| 10000 | filetypes/pyproject.toml | 1291 | 5 | 1 | 1 |
+| 10000 | filetypes/python_sdist | 2887 | 2 | 1 | 1 |
+| 10000 | filetypes/rtf | 129 | 129 | 1 | 1 |
+| 10000 | filetypes/ruby | 84248 | 40 | 9 | 9 |
+| 10000 | filetypes/rust | 224850 | 67 | 23 | 23 |
+| 10000 | filetypes/shell | 111689 | 20 | 12 | 12 |
+| 10000 | filetypes/static-lib | 2309 | 29 | 1 | 1 |
+| 10000 | filetypes/tar | 27372 | 7 | 3 | 3 |
+| 10000 | filetypes/unknown | 54309 | 7 | 6 | 6 |
+| 10000 | filetypes/vbs | 753 | 19 | 1 | 1 |
+| 10000 | filetypes/wav | 597 | 16 | 1 | 1 |
+| 10000 | filetypes/whl | 15268 | 3 | 2 | 2 |
+| 10000 | filetypes/xml | 48078 | 19 | 5 | 5 |
+| 10000 | filetypes/yaml | 30167 | 6 | 4 | 4 |
+| 10000 | filetypes/zip | 19845 | 16 | 2 | 2 |
+| 15000 | filetypes/aiff | 5 | 5 | 1 | 1 |
+| 15000 | filetypes/apk_android | 165 | 10 | 1 | 1 |
+| 15000 | filetypes/applescript | 192 | 2 | 1 | 1 |
+| 15000 | filetypes/bmp | 98 | 7 | 1 | 1 |
+| 15000 | filetypes/composer | 884 | 2 | 1 | 1 |
+| 15000 | filetypes/crx | 2365 | 26 | 1 | 1 |
+| 15000 | filetypes/csharp | 15776 | 5 | 3 | 3 |
+| 15000 | filetypes/deb | 2993 | 3 | 1 | 1 |
+| 15000 | filetypes/dex | 98 | 5 | 1 | 1 |
+| 15000 | filetypes/dmg | 105 | 12 | 1 | 1 |
+| 15000 | filetypes/dos_com | 51 | 2 | 1 | 1 |
+| 15000 | filetypes/go_module | 17425 | 19 | 3 | 3 |
+| 15000 | filetypes/groovy | 1342 | 3 | 1 | 1 |
+| 15000 | filetypes/ico | 273 | 3 | 1 | 1 |
 | 15000 | filetypes/iso | 2 | 2 | 1 | 1 |
-| 15000 | filetypes/jar | 4469 | 8 | 1 | 1 |
-| 15000 | filetypes/java | 23730 | 8 | 4 | 4 |
-| 15000 | filetypes/jpeg | 5110 | 12 | 1 | 1 |
-| 15000 | filetypes/json | 41384 | 12 | 7 | 7 |
-| 15000 | filetypes/kotlin | 6868 | 9 | 2 | 2 |
-| 15000 | filetypes/lnk | 154 | 9 | 1 | 1 |
-| 15000 | filetypes/lua | 3208 | 3 | 1 | 1 |
-| 15000 | filetypes/macho | 4520 | 13 | 1 | 1 |
-| 15000 | filetypes/mp3 | 81 | 81 | 1 | 1 |
+| 15000 | filetypes/jar | 5905 | 8 | 1 | 1 |
+| 15000 | filetypes/java | 31529 | 6 | 5 | 5 |
+| 15000 | filetypes/jpeg | 6448 | 13 | 1 | 1 |
+| 15000 | filetypes/kotlin | 10765 | 16 | 2 | 2 |
+| 15000 | filetypes/lnk | 158 | 7 | 1 | 1 |
+| 15000 | filetypes/lua | 4646 | 15 | 1 | 1 |
+| 15000 | filetypes/mp3 | 976 | 976 | 1 | 1 |
 | 15000 | filetypes/msi | 132 | 4 | 1 | 1 |
-| 15000 | filetypes/ole_doc | 3273 | 5 | 1 | 1 |
-| 15000 | filetypes/pdf | 3534 | 6 | 1 | 1 |
-| 15000 | filetypes/pe | 33017 | 9 | 5 | 5 |
-| 15000 | filetypes/pkg_info | 2179 | 2 | 1 | 1 |
-| 15000 | filetypes/plist | 12676 | 5 | 2 | 2 |
-| 15000 | filetypes/powershell | 906 | 6 | 1 | 1 |
-| 15000 | filetypes/python_sdist | 2765 | 2 | 1 | 1 |
-| 15000 | filetypes/rar | 3 | 2 | 1 | 1 |
-| 15000 | filetypes/rtf | 108 | 108 | 1 | 1 |
-| 15000 | filetypes/ruby | 25883 | 6 | 4 | 4 |
-| 15000 | filetypes/rust | 46345 | 38 | 7 | 7 |
-| 15000 | filetypes/static-lib | 1900 | 2 | 1 | 1 |
-| 15000 | filetypes/tar | 23662 | 6 | 4 | 4 |
-| 15000 | filetypes/text | 75265 | 15 | 12 | 12 |
-| 15000 | filetypes/vbs | 585 | 5 | 1 | 1 |
-| 15000 | filetypes/wav | 88 | 88 | 1 | 1 |
-| 15000 | filetypes/xml | 43943 | 27 | 7 | 7 |
-| 15000 | filetypes/zip | 18502 | 6 | 3 | 3 |
-| 20000 | filetypes/7z | 62 | 12 | 1 | 1 |
-| 20000 | filetypes/aiff | 4 | 4 | 1 | 1 |
-| 20000 | filetypes/apk_android | 69 | 9 | 1 | 1 |
-| 20000 | filetypes/crx | 2360 | 18 | 1 | 1 |
-| 20000 | filetypes/csharp | 10877 | 14 | 3 | 3 |
-| 20000 | filetypes/dmg | 104 | 10 | 1 | 1 |
-| 20000 | filetypes/dos_com | 33 | 2 | 1 | 1 |
-| 20000 | filetypes/gif | 436 | 4 | 1 | 1 |
-| 20000 | filetypes/go_module | 16966 | 12 | 4 | 4 |
-| 20000 | filetypes/groovy | 797 | 3 | 1 | 1 |
-| 20000 | filetypes/ico | 129 | 3 | 1 | 1 |
+| 15000 | filetypes/ole_doc | 3424 | 13 | 1 | 1 |
+| 15000 | filetypes/ooxml | 1033 | 4 | 1 | 1 |
+| 15000 | filetypes/pdf | 4092 | 5 | 1 | 1 |
+| 15000 | filetypes/pe | 44889 | 8 | 7 | 7 |
+| 15000 | filetypes/pkg_info | 9540 | 6 | 2 | 2 |
+| 15000 | filetypes/plist | 13059 | 3 | 2 | 2 |
+| 15000 | filetypes/powershell | 3817 | 9 | 1 | 1 |
+| 15000 | filetypes/pyproject.toml | 1291 | 7 | 1 | 1 |
+| 15000 | filetypes/python_sdist | 2887 | 2 | 1 | 1 |
+| 15000 | filetypes/rtf | 129 | 129 | 1 | 1 |
+| 15000 | filetypes/ruby | 84248 | 75 | 13 | 13 |
+| 15000 | filetypes/rust | 224850 | 69 | 34 | 34 |
+| 15000 | filetypes/shell | 111689 | 20 | 17 | 17 |
+| 15000 | filetypes/static-lib | 2309 | 130 | 1 | 1 |
+| 15000 | filetypes/tar | 27372 | 7 | 5 | 5 |
+| 15000 | filetypes/vbs | 753 | 22 | 1 | 1 |
+| 15000 | filetypes/wav | 597 | 597 | 1 | 1 |
+| 15000 | filetypes/whl | 15268 | 4 | 3 | 3 |
+| 15000 | filetypes/xml | 48078 | 22 | 8 | 8 |
+| 15000 | filetypes/yaml | 30167 | 6 | 5 | 5 |
+| 15000 | filetypes/zip | 19845 | 16 | 3 | 3 |
+| 20000 | filetypes/aiff | 5 | 5 | 1 | 1 |
+| 20000 | filetypes/apk_android | 165 | 11 | 1 | 1 |
+| 20000 | filetypes/applescript | 192 | 2 | 1 | 1 |
+| 20000 | filetypes/bmp | 98 | 9 | 1 | 1 |
+| 20000 | filetypes/composer | 884 | 2 | 1 | 1 |
+| 20000 | filetypes/crx | 2365 | 26 | 1 | 1 |
+| 20000 | filetypes/csharp | 15776 | 5 | 4 | 4 |
+| 20000 | filetypes/deb | 2993 | 3 | 1 | 1 |
+| 20000 | filetypes/dex | 98 | 5 | 1 | 1 |
+| 20000 | filetypes/dmg | 105 | 12 | 1 | 1 |
+| 20000 | filetypes/dos_com | 51 | 2 | 1 | 1 |
+| 20000 | filetypes/go_module | 17425 | 20 | 4 | 4 |
+| 20000 | filetypes/groovy | 1342 | 3 | 1 | 1 |
+| 20000 | filetypes/ico | 273 | 3 | 1 | 1 |
 | 20000 | filetypes/iso | 2 | 2 | 1 | 1 |
-| 20000 | filetypes/jar | 4469 | 9 | 1 | 1 |
-| 20000 | filetypes/java | 23730 | 10 | 5 | 5 |
-| 20000 | filetypes/jpeg | 5110 | 18 | 2 | 2 |
-| 20000 | filetypes/json | 41384 | 15 | 9 | 9 |
-| 20000 | filetypes/kotlin | 6868 | 12 | 2 | 2 |
-| 20000 | filetypes/lnk | 154 | 47 | 1 | 1 |
-| 20000 | filetypes/lua | 3208 | 4 | 1 | 1 |
-| 20000 | filetypes/macho | 4520 | 13 | 1 | 1 |
-| 20000 | filetypes/mp3 | 81 | 81 | 1 | 1 |
+| 20000 | filetypes/jar | 5905 | 9 | 2 | 2 |
+| 20000 | filetypes/jpeg | 6448 | 13 | 2 | 2 |
+| 20000 | filetypes/kotlin | 10765 | 16 | 3 | 3 |
+| 20000 | filetypes/lnk | 158 | 8 | 1 | 1 |
+| 20000 | filetypes/lua | 4646 | 16 | 1 | 1 |
+| 20000 | filetypes/mp3 | 976 | 976 | 1 | 1 |
 | 20000 | filetypes/msi | 132 | 4 | 1 | 1 |
-| 20000 | filetypes/ole_doc | 3273 | 6 | 1 | 1 |
-| 20000 | filetypes/ooxml | 712 | 2 | 1 | 1 |
-| 20000 | filetypes/pdf | 3534 | 8 | 1 | 1 |
-| 20000 | filetypes/pe | 33017 | 14 | 7 | 7 |
-| 20000 | filetypes/pkg_info | 2179 | 6 | 1 | 1 |
-| 20000 | filetypes/plist | 12676 | 5 | 3 | 3 |
-| 20000 | filetypes/powershell | 906 | 8 | 1 | 1 |
-| 20000 | filetypes/pyproject.toml | 119 | 3 | 1 | 1 |
-| 20000 | filetypes/python_sdist | 2765 | 4 | 1 | 1 |
-| 20000 | filetypes/rar | 3 | 2 | 1 | 1 |
-| 20000 | filetypes/rtf | 108 | 108 | 1 | 1 |
-| 20000 | filetypes/ruby | 25883 | 13 | 6 | 6 |
-| 20000 | filetypes/rust | 46345 | 46 | 10 | 10 |
-| 20000 | filetypes/static-lib | 1900 | 7 | 1 | 1 |
-| 20000 | filetypes/tar | 23662 | 8 | 5 | 5 |
-| 20000 | filetypes/text | 75265 | 25 | 16 | 16 |
-| 20000 | filetypes/vbs | 585 | 8 | 1 | 1 |
-| 20000 | filetypes/wav | 88 | 88 | 1 | 1 |
-| 20000 | filetypes/whl | 14336 | 4 | 3 | 3 |
-| 20000 | filetypes/xml | 43943 | 34 | 9 | 9 |
-| 20000 | filetypes/zip | 18502 | 7 | 4 | 4 |
-| 25000 | filetypes/7z | 62 | 12 | 1 | 1 |
-| 25000 | filetypes/aiff | 4 | 4 | 1 | 1 |
-| 25000 | filetypes/apk_android | 69 | 12 | 1 | 1 |
-| 25000 | filetypes/crx | 2360 | 23 | 1 | 1 |
-| 25000 | filetypes/csharp | 10877 | 16 | 3 | 3 |
-| 25000 | filetypes/deb | 2972 | 2 | 1 | 1 |
-| 25000 | filetypes/dmg | 104 | 11 | 1 | 1 |
-| 25000 | filetypes/dos_com | 33 | 2 | 1 | 1 |
-| 25000 | filetypes/gif | 436 | 4 | 1 | 1 |
-| 25000 | filetypes/go_module | 16966 | 12 | 5 | 5 |
-| 25000 | filetypes/groovy | 797 | 3 | 1 | 1 |
-| 25000 | filetypes/ico | 129 | 3 | 1 | 1 |
+| 20000 | filetypes/ole_doc | 3424 | 15 | 1 | 1 |
+| 20000 | filetypes/ooxml | 1033 | 4 | 1 | 1 |
+| 20000 | filetypes/pdf | 4092 | 6 | 1 | 1 |
+| 20000 | filetypes/pkg_info | 9540 | 6 | 2 | 2 |
+| 20000 | filetypes/powershell | 3817 | 9 | 1 | 1 |
+| 20000 | filetypes/pyproject.toml | 1291 | 9 | 1 | 1 |
+| 20000 | filetypes/python_sdist | 2887 | 3 | 1 | 1 |
+| 20000 | filetypes/rtf | 129 | 129 | 1 | 1 |
+| 20000 | filetypes/ruby | 84248 | 117 | 17 | 17 |
+| 20000 | filetypes/rust | 224850 | 70 | 45 | 45 |
+| 20000 | filetypes/static-lib | 2309 | 497 | 1 | 1 |
+| 20000 | filetypes/tar | 27372 | 7 | 6 | 6 |
+| 20000 | filetypes/vbs | 753 | 24 | 1 | 1 |
+| 20000 | filetypes/wav | 597 | 597 | 1 | 1 |
+| 20000 | filetypes/whl | 15268 | 5 | 4 | 4 |
+| 20000 | filetypes/xml | 48078 | 24 | 10 | 10 |
+| 20000 | filetypes/zip | 19845 | 16 | 4 | 4 |
+| 25000 | filetypes/aiff | 5 | 5 | 1 | 1 |
+| 25000 | filetypes/apk_android | 165 | 11 | 1 | 1 |
+| 25000 | filetypes/applescript | 192 | 2 | 1 | 1 |
+| 25000 | filetypes/bmp | 98 | 9 | 1 | 1 |
+| 25000 | filetypes/composer | 884 | 2 | 1 | 1 |
+| 25000 | filetypes/crx | 2365 | 26 | 1 | 1 |
+| 25000 | filetypes/csharp | 15776 | 5 | 4 | 4 |
+| 25000 | filetypes/deb | 2993 | 3 | 1 | 1 |
+| 25000 | filetypes/dex | 98 | 5 | 1 | 1 |
+| 25000 | filetypes/dmg | 105 | 12 | 1 | 1 |
+| 25000 | filetypes/dos_com | 51 | 2 | 1 | 1 |
+| 25000 | filetypes/go_module | 17425 | 20 | 5 | 5 |
+| 25000 | filetypes/groovy | 1342 | 3 | 1 | 1 |
+| 25000 | filetypes/ico | 273 | 3 | 1 | 1 |
 | 25000 | filetypes/iso | 2 | 2 | 1 | 1 |
-| 25000 | filetypes/jar | 4469 | 9 | 2 | 2 |
-| 25000 | filetypes/java | 23730 | 14 | 6 | 6 |
-| 25000 | filetypes/jpeg | 5110 | 21 | 2 | 2 |
-| 25000 | filetypes/json | 41384 | 24 | 11 | 11 |
-| 25000 | filetypes/kotlin | 6868 | 14 | 2 | 2 |
-| 25000 | filetypes/lnk | 154 | 154 | 1 | 1 |
-| 25000 | filetypes/lua | 3208 | 4 | 1 | 1 |
-| 25000 | filetypes/macho | 4520 | 14 | 2 | 2 |
-| 25000 | filetypes/mp3 | 81 | 81 | 1 | 1 |
-| 25000 | filetypes/msi | 132 | 6 | 1 | 1 |
-| 25000 | filetypes/ole_doc | 3273 | 10 | 1 | 1 |
-| 25000 | filetypes/ooxml | 712 | 4 | 1 | 1 |
-| 25000 | filetypes/pdf | 3534 | 10 | 1 | 1 |
-| 25000 | filetypes/pe | 33017 | 18 | 9 | 9 |
-| 25000 | filetypes/pkg_info | 2179 | 10 | 1 | 1 |
-| 25000 | filetypes/plist | 12676 | 5 | 4 | 4 |
-| 25000 | filetypes/powershell | 906 | 9 | 1 | 1 |
-| 25000 | filetypes/pyproject.toml | 119 | 8 | 1 | 1 |
-| 25000 | filetypes/python_sdist | 2765 | 4 | 1 | 1 |
-| 25000 | filetypes/rar | 3 | 2 | 1 | 1 |
-| 25000 | filetypes/rtf | 108 | 108 | 1 | 1 |
-| 25000 | filetypes/ruby | 25883 | 18 | 7 | 7 |
-| 25000 | filetypes/rust | 46345 | 51 | 12 | 12 |
-| 25000 | filetypes/static-lib | 1900 | 9 | 1 | 1 |
-| 25000 | filetypes/tar | 23662 | 8 | 6 | 6 |
-| 25000 | filetypes/text | 75265 | 27 | 19 | 19 |
-| 25000 | filetypes/vbs | 585 | 13 | 1 | 1 |
-| 25000 | filetypes/wav | 88 | 88 | 1 | 1 |
-| 25000 | filetypes/xml | 43943 | 40 | 11 | 11 |
-| 25000 | filetypes/zip | 18502 | 7 | 5 | 5 |
+| 25000 | filetypes/jar | 5905 | 9 | 2 | 2 |
+| 25000 | filetypes/jpeg | 6448 | 13 | 2 | 2 |
+| 25000 | filetypes/kotlin | 10765 | 16 | 3 | 3 |
+| 25000 | filetypes/lnk | 158 | 8 | 1 | 1 |
+| 25000 | filetypes/lua | 4646 | 16 | 2 | 2 |
+| 25000 | filetypes/mp3 | 976 | 976 | 1 | 1 |
+| 25000 | filetypes/msi | 132 | 4 | 1 | 1 |
+| 25000 | filetypes/ole_doc | 3424 | 15 | 1 | 1 |
+| 25000 | filetypes/ooxml | 1033 | 4 | 1 | 1 |
+| 25000 | filetypes/pdf | 4092 | 6 | 2 | 2 |
+| 25000 | filetypes/pkg_info | 9540 | 6 | 3 | 3 |
+| 25000 | filetypes/powershell | 3817 | 9 | 1 | 1 |
+| 25000 | filetypes/pyproject.toml | 1291 | 10 | 1 | 1 |
+| 25000 | filetypes/python_sdist | 2887 | 3 | 1 | 1 |
+| 25000 | filetypes/rtf | 129 | 129 | 1 | 1 |
+| 25000 | filetypes/ruby | 84248 | 118 | 22 | 22 |
+| 25000 | filetypes/rust | 224850 | 70 | 57 | 57 |
+| 25000 | filetypes/static-lib | 2309 | 1658 | 1 | 1 |
+| 25000 | filetypes/vbs | 753 | 24 | 1 | 1 |
+| 25000 | filetypes/wav | 597 | 597 | 1 | 1 |
+| 25000 | filetypes/whl | 15268 | 5 | 4 | 4 |
+| 25000 | filetypes/xml | 48078 | 24 | 13 | 13 |
+| 25000 | filetypes/zip | 19845 | 16 | 5 | 5 |

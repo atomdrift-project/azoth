@@ -2,70 +2,89 @@
 
 Azoth exposes two ways to pick an operating point:
 
-- **Level (`L0`–`L9`):** relative gzip-style presets (`scan -0`..`-9`, API `level=0..9`) scaled around this bundle's recommended default, **L5** (`FPR 6,000`, targeting 6,000 false positives per 100,000,000 benign files). Each step halves or doubles the budget (`default_fpr * 2^(level - 5)`, floored at 1 when positive, capped at `32,767`); use `--fpr 0` for the fitted 0.5 per 100M cut.
+- **Level (`L0`–`L9`):** relative gzip-style presets (`scan -0`..`-9`, API `level=0..9`) scaled around this bundle's recommended default, **L5** (`FPR 500`, targeting 500 false positives per 100,000,000 benign files). Each step halves or doubles the budget (`default_fpr * 2^(level - 5)`, floored at 1 when positive, capped at `32,767`); use `--fpr 0` for the fitted 0.5 per 100M cut.
 - **FPR (`--fpr N` / `fpr=N`):** an exact false-positive budget (`0`–`32,767`, calibrated continuously up to `FPR 32,767` on this bundle), expressed as false positives per **100M benign files**.
 
 ## Preset levels (L0–L9)
 
-Locked test partition: 2,555,289 rows (385,865 malware, 2,169,424 benign). Lower levels are stricter; higher levels are looser.
+Locked test partition: 6,469,101 rows (391,762 malware, 6,077,339 benign). Lower levels are stricter; higher levels are looser.
 
 | Level | CLI / API | Effective FPR (per 100M) | Test recall | Test FP / 100M (covered pop) | Test FP / 100M (corpus mix, 95% CI) | Test FP |
 |---|---|---|---|---|---|---|
-| L0 | `-0` / `level=0` | `188` | 12.55% | 7.82 | 92 (11-333) | 2 |
-| L1 | `-1` / `level=1` | `375` | 20.29% | 78.65 | 277 (101-602) | 6 |
-| L2 | `-2` / `level=2` | `750` | 35.22% | 120.73 | 369 (159-727) | 8 |
-| L3 | `-3` / `level=3` | `1,500` | 54.99% | 154.42 | 645 (353-1,083) | 14 |
-| L4 | `-4` / `level=4` | `3,000` | 70.41% | 2,263.44 | 2,213 (1,631-2,934) | 48 |
-| **L5 (default)** | `-5` / `level=5` (or omit) | `6,000` | 79.89% | 4,451.15 | 4,610 (3,750-5,606) | 100 |
-| L6 | `-6` / `level=6` | `12,000` | 86.26% | 10,359.96 | 24,477 (22,439-26,650) | 531 |
-| L7 | `-7` / `level=7` | `24,000` | 90.46% | 23,441.60 | 46,648 (43,818-49,613) | 1,012 |
-| L8 | `-8` / `level=8` | `32,767` | 91.88% | 33,205.05 | 57,942 (54,782-61,236) | 1,257 |
-| L9 | `-9` / `level=9` | `32,767` | 91.88% | 33,205.05 | 57,942 (54,782-61,236) | 1,257 |
+| L0 | `-0` / `level=0` | `16` | 4.16% | 0.00 | 0 (0-61) | 0 |
+| L1 | `-1` / `level=1` | `31` | 16.38% | 0.00 | 0 (0-61) | 0 |
+| L2 | `-2` / `level=2` | `63` | 35.77% | 56.56 | 66 (18-169) | 4 |
+| L3 | `-3` / `level=3` | `125` | 54.26% | 131.03 | 181 (90-324) | 11 |
+| L4 | `-4` / `level=4` | `250` | 69.26% | 427.60 | 477 (320-685) | 29 |
+| **L5 (default)** | `-5` / `level=5` (or omit) | `500` | 78.60% | 738.54 | 856 (639-1,122) | 52 |
+| L6 | `-6` / `level=6` | `1,000` | 82.94% | 1,148.23 | 1,382 (1,102-1,711) | 84 |
+| L7 | `-7` / `level=7` | `2,000` | 84.78% | 1,852.07 | 2,337 (1,968-2,754) | 142 |
+| L8 | `-8` / `level=8` | `4,000` | 87.21% | 4,255.95 | 5,068 (4,518-5,667) | 308 |
+| L9 | `-9` / `level=9` | `8,000` | 89.55% | 9,450.34 | 27,858 (26,546-29,217) | 1,693 |
 
-## Exact FPR reference (`--fpr N`)
+## Recall by FPR (`--fpr N`)
 
-The underlying calibration curve is continuous: any integer `--fpr` between `0` and `32,767` is accepted (above `FPR 32,767` no additional model firings occur). Use the table below to choose an approximate per-100M budget directly.
+The underlying calibration curve is continuous: any integer `--fpr` between `0` and `32,767` is accepted (above `FPR 32,767` no additional model firings occur). Each row is measured on the locked test partition at exactly that FPR: a fixed set of round budgets, the same in every release, plus wherever this bundle's presets land (named in the Level column). Rows with fewer than 10 test false positives are marked *few events*: their rate is mostly interval.
 
-| FPR | CLI / API | Target / 100M | Test recall | Test FP / 100M (covered pop) | Test FP / 100M (corpus mix, 95% CI) | Test FP |
-|---|---|---|---|---|---|---|
-| 0 | `--fpr 0` / `fpr=0` | 0.5 | 0.00% | 0.00 | 0 (0-170) | 0 |
-| 1 | `--fpr 1` / `fpr=1` | 1 | 0.00% | 0.00 | 0 (0-170) | 0 |
-| 10 | `--fpr 10` / `fpr=10` | 10 | 0.00% | 7.82 | 46 (1-257) | 1 |
-| 25 | `--fpr 25` / `fpr=25` | 25 | 0.02% | 7.82 | 46 (1-257) | 1 |
-| 50 | `--fpr 50` / `fpr=50` | 50 | 0.30% | 7.82 | 46 (1-257) | 1 |
-| 100 | `--fpr 100` / `fpr=100` | 100 | 5.26% | 7.82 | 92 (11-333) | 2 |
-| 250 | `--fpr 250` / `fpr=250` | 250 | 16.38% | 7.82 | 138 (29-404) | 3 |
-| 500 | `--fpr 500` / `fpr=500` | 500 | 24.63% | 78.65 | 277 (101-602) | 6 |
-| 1,000 | `--fpr 1000` / `fpr=1000` | 1,000 | 42.42% | 120.73 | 461 (221-848) | 10 |
-| 2,500 | `--fpr 2500` / `fpr=2500` | 2,500 | 68.22% | 1,988.35 | 1,936 (1,395-2,617) | 42 |
-| **6,000 (L5 default)** | `--fpr 6000` / `fpr=6000` | 6,000 | 79.89% | 4,451.15 | 4,610 (3,750-5,606) | 100 |
-| 10,000 | `--fpr 10000` / `fpr=10000` | 10,000 | 84.48% | 8,470.98 | 22,218 (20,278-24,293) | 482 |
+| FPR | Level | CLI / API | Target / 100M | Test recall | Test FP / 100M (covered pop) | Test FP / 100M (corpus mix, 95% CI) | Test FP |
+|---|---|---|---|---|---|---|---|
+| 0 |  | `--fpr 0` / `fpr=0` | 0.5 | 0.00% | 0.00 | 0 (0-61) | 0 (few events) |
+| 1 |  | `--fpr 1` / `fpr=1` | 1 | 0.00% | 0.00 | 0 (0-61) | 0 (few events) |
+| 10 |  | `--fpr 10` / `fpr=10` | 10 | 0.06% | 0.00 | 0 (0-61) | 0 (few events) |
+| 16 | L0 | `--fpr 16` / `fpr=16` | 16 | 4.16% | 0.00 | 0 (0-61) | 0 (few events) |
+| 25 |  | `--fpr 25` / `fpr=25` | 25 | 13.62% | 0.00 | 0 (0-61) | 0 (few events) |
+| 31 | L1 | `--fpr 31` / `fpr=31` | 31 | 16.38% | 0.00 | 0 (0-61) | 0 (few events) |
+| 50 |  | `--fpr 50` / `fpr=50` | 50 | 28.70% | 32.01 | 33 (4-119) | 2 (few events) |
+| 63 | L2 | `--fpr 63` / `fpr=63` | 63 | 35.77% | 56.56 | 66 (18-169) | 4 (few events) |
+| 100 |  | `--fpr 100` / `fpr=100` | 100 | 48.47% | 59.78 | 99 (36-215) | 6 (few events) |
+| 125 | L3 | `--fpr 125` / `fpr=125` | 125 | 54.26% | 131.03 | 181 (90-324) | 11 |
+| 150 |  | `--fpr 150` / `fpr=150` | 150 | 58.94% | 184.12 | 230 (126-387) | 14 |
+| 200 |  | `--fpr 200` / `fpr=200` | 200 | 65.14% | 252.73 | 346 (214-528) | 21 |
+| 250 | L4 | `--fpr 250` / `fpr=250` | 250 | 69.26% | 427.60 | 477 (320-685) | 29 |
+| 300 |  | `--fpr 300` / `fpr=300` | 300 | 72.52% | 519.34 | 609 (429-839) | 37 |
+| 400 |  | `--fpr 400` / `fpr=400` | 400 | 76.35% | 602.90 | 724 (526-972) | 44 |
+| **500** | **L5** | `--fpr 500` / `fpr=500` | 500 | 78.60% | 738.54 | 856 (639-1,122) | 52 |
+| 750 |  | `--fpr 750` / `fpr=750` | 750 | 81.34% | 941.02 | 1,152 (898-1,455) | 70 |
+| 1,000 | L6 | `--fpr 1000` / `fpr=1000` | 1,000 | 82.94% | 1,148.23 | 1,382 (1,102-1,711) | 84 |
+| 1,500 |  | `--fpr 1500` / `fpr=1500` | 1,500 | 84.17% | 1,506.24 | 1,876 (1,547-2,253) | 114 |
+| 2,000 | L7 | `--fpr 2000` / `fpr=2000` | 2,000 | 84.78% | 1,852.07 | 2,337 (1,968-2,754) | 142 |
+| 2,500 |  | `--fpr 2500` / `fpr=2500` | 2,500 | 85.58% | 2,278.97 | 2,715 (2,317-3,162) | 165 |
+| 3,000 |  | `--fpr 3000` / `fpr=3000` | 3,000 | 86.20% | 2,846.60 | 3,406 (2,958-3,903) | 207 |
+| 4,000 | L8 | `--fpr 4000` / `fpr=4000` | 4,000 | 87.21% | 4,255.95 | 5,068 (4,518-5,667) | 308 |
+| 5,000 |  | `--fpr 5000` / `fpr=5000` | 5,000 | 88.10% | 5,947.61 | 8,918 (8,183-9,702) | 542 |
+| 6,000 |  | `--fpr 6000` / `fpr=6000` | 6,000 | 88.60% | 6,733.22 | 9,873 (9,098-10,695) | 600 |
+| 7,500 |  | `--fpr 7500` / `fpr=7500` | 7,500 | 89.37% | 8,801.48 | 19,597 (18,500-20,743) | 1,191 |
+| 8,000 | L9 | `--fpr 8000` / `fpr=8000` | 8,000 | 89.55% | 9,450.34 | 27,858 (26,546-29,217) | 1,693 |
+| 10,000 |  | `--fpr 10000` / `fpr=10000` | 10,000 | 90.23% | 11,285.57 | 29,898 (28,539-31,305) | 1,817 |
+| 15,000 |  | `--fpr 15000` / `fpr=15000` | 15,000 | 90.65% | 14,021.07 | 42,914 (41,282-44,593) | 2,608 |
+| 20,000 |  | `--fpr 20000` / `fpr=20000` | 20,000 | 90.84% | 18,879.84 | 50,367 (48,599-52,184) | 3,061 |
+| 25,000 |  | `--fpr 25000` / `fpr=25000` | 25,000 | 90.86% | 30,025.15 | 69,553 (67,472-71,682) | 4,227 |
+| 32,767 |  | `--fpr 32767` / `fpr=32767` | 32,767 | 91.04% | 36,903.32 | 80,989 (78,742-83,284) | 4,922 |
 
 ## Notes
 
 - **Model decision only:** rates measure the Azoth model's decision per file and do not include rule-based trait escalation in Scan. An archive is flagged when any member is flagged, so multi-file packages flag more often than single files.
-- **Covered population vs. corpus mix:** the population-weighted test rate covers 97.4% of the benign population (dev coverage: 97.4%); the corpus-mix rate is the plain count on the locked test partition, whose file-type mix differs from the population.
-- **Calibration target, not a guarantee:** an FPR budget is fit on held-out dev data. Below about FPR 10 the locked test partition sees too few false positives to confirm a rate directly.
+- **Covered population vs. corpus mix:** the population-weighted test rate covers 98.0% of the benign population (dev coverage: 98.0%); the corpus-mix rate is the plain count on the locked test partition, whose file-type mix differs from the population.
+- **Calibration target, not a guarantee:** an FPR budget is fit on held-out dev data. Rows marked *few events* rest on too few test false positives to confirm a rate directly.
 - See [README.md](README.md) for per-filetype performance and bundle layout.
 
 ## Calibration diagnostics
 
-The recommended operating point is **FPR 6000 (targeting 6,000 false positives per 100,000,000 benign files)**. The FPR cuts are continuous: each file gets one real level from a smooth curve fitted on dev held out from the policy fit, so any level between the rows below is meaningful and neighbouring levels differ. The curve is weighted by each file type's share of the population (97.4% of it is measurable on dev; the rest is not covered by the estimate). The table gives the target, the fitted dev rate at the level's cut beside the raw held-out count it smooths, and what the locked test partition measures for the frozen decision. Rates are per file, from the model's decision alone (rule-based escalation in Scan is not included); an archive is flagged when any member is, so packages with many files are flagged more often than one file.
+The recommended operating point is **FPR 500 (targeting 500 false positives per 100,000,000 benign files)**. The FPR cuts are continuous: each file gets one real level from a smooth curve fitted on dev held out from the policy fit, so any level between the rows below is meaningful and neighbouring levels differ. The curve is weighted by each file type's share of the population (98.0% of it is measurable on dev; the rest is not covered by the estimate). The table gives the target, the fitted dev rate at the level's cut beside the raw held-out count it smooths, and what the locked test partition measures for the frozen decision. Rates are per file, from the model's decision alone (rule-based escalation in Scan is not included); an archive is flagged when any member is, so packages with many files are flagged more often than one file.
 
 | Level | Target per 100M | Dev fit | Dev raw (events) | Basis | Test per 100M, covered types | Test coverage | Uncovered rate to reach target | Test FP | Test per 100M, corpus mix (95% interval) | Test recall |
 |---|---|---|---|---|---|---|---|---|---|---|
-| L0 | 0.5 | 0.5 | 0.0 (0) | tail | 0.00 | 97.4% | 18.99 | 0 | 0 (0-170) | 0.00% |
-| L1 | 1 | 1.0 | 0.0 (0) | tail | 0.00 | 97.4% | 37.98 | 0 | 0 (0-170) | 0.00% |
-| L10 | 10 | 10.0 | 0.0 (0) | tail | 7.82 | 97.4% | 90.45 | 1 | 46 (1-257) | 0.00% |
-| L25 | 25 | 25.0 | 0.0 (0) | tail | 7.82 | 97.4% | 660.18 | 1 | 46 (1-257) | 0.02% |
-| L50 | 50 | 50.0 | 30.3 (1) | tail | 7.82 | 97.4% | 1,609.72 | 1 | 46 (1-257) | 0.30% |
-| L100 | 100 | 100.0 | 30.3 (1) | tail | 7.82 | 97.4% | 3,508.81 | 2 | 92 (11-333) | 5.26% |
-| L250 | 250 | 250.0 | 186.2 (2) | tail | 7.82 | 97.4% | 9,206.09 | 3 | 138 (29-404) | 16.38% |
-| L500 | 500 | 500.0 | 552.1 (7) | tail | 78.65 | 97.4% | 16,082.46 | 6 | 277 (101-602) | 24.63% |
-| L1000 | 1,000 | 1,000.0 | 1,188.6 (15) | tail | 120.73 | 97.4% | 33,516.84 | 10 | 461 (221-848) | 42.42% |
-| L2500 | 2,500 | 2,540.3 | 2,581.7 (47) | measured | 1,988.35 | 97.4% | 21,421.77 | 42 | 1,936 (1,395-2,617) | 68.22% |
-| L6000 | 6,000 | 6,045.3 | 6,073.0 (121) | measured | 4,451.15 | 97.4% | 63,279.42 | 100 | 4,610 (3,750-5,606) | 79.89% |
-| L10000 | 10,000 | 9,998.6 | 10,056.8 (211) | measured | 8,470.98 | 97.4% | 66,546.06 | 482 | 22,218 (20,278-24,293) | 84.48% |
+| L0 | 0.5 | 0.5 | 0.0 (0) | tail | 0.00 | 98.0% | 24.67 | 0 | 0 (0-61) | 0.00% |
+| L1 | 1 | 1.0 | 0.0 (0) | tail | 0.00 | 98.0% | 49.34 | 0 | 0 (0-61) | 0.00% |
+| L10 | 10 | 10.0 | 18.5 (1) | tail | 0.00 | 98.0% | 493.40 | 0 | 0 (0-61) | 0.06% |
+| L25 | 25 | 25.0 | 18.5 (1) | tail | 0.00 | 98.0% | 1,233.49 | 0 | 0 (0-61) | 13.62% |
+| L50 | 50 | 50.0 | 44.2 (2) | tail | 32.01 | 98.0% | 919.56 | 2 | 33 (4-119) | 28.70% |
+| L100 | 100 | 100.0 | 170.6 (7) | tail | 59.78 | 98.0% | 2,044.42 | 6 | 99 (36-215) | 48.47% |
+| L250 | 250 | 250.0 | 251.4 (14) | tail | 427.60 | 98.0% | already over | 29 | 477 (320-685) | 69.26% |
+| L500 | 500 | 500.0 | 528.6 (29) | tail | 738.54 | 98.0% | already over | 52 | 856 (639-1,122) | 78.60% |
+| L1000 | 1,000 | 996.9 | 980.8 (55) | measured | 1,148.23 | 98.0% | already over | 84 | 1,382 (1,102-1,711) | 82.94% |
+| L2500 | 2,500 | 2,527.3 | 2,526.9 (146) | measured | 2,278.97 | 98.0% | 13,184.63 | 165 | 2,715 (2,317-3,162) | 85.58% |
+| L10000 | 10,000 | 9,946.1 | 9,939.0 (610) | measured | 11,285.57 | 98.0% | already over | 1,817 | 29,898 (28,539-31,305) | 90.23% |
 
 The weighted test rate is conditional on the population share measurable on dev and represented by benign rows at that FPR on test. The uncovered rate column shows how high that remaining share's rate (per 100,000,000 benign files) could be before the whole-population target is used up. It is a sensitivity calculation, not a claim about the missing types. The corpus-mix rate is the plain count over the test partition, whose file-type mix differs from the population's.
 

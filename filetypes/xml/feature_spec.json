@@ -1,7 +1,7 @@
 {
   "version": 28,
   "abi_version": 20,
-  "feature_layout_hash": "0af3e8cb137f95bba187797968614319ff6248ddb9c7189733167a73e2b5efa0",
+  "feature_layout_hash": "42ae86f91d1a9e50d315dee46f9866bff204d316ec9b073777358c9cf78e8c5c",
   "presence_vocab": [
     "metadata",
     "metadata/binary",
@@ -48,6 +48,7 @@
     "micro-behaviors/data",
     "micro-behaviors/data/archive",
     "micro-behaviors/data/control-flow",
+    "micro-behaviors/data/db",
     "micro-behaviors/data/decode",
     "micro-behaviors/data/encode",
     "micro-behaviors/data/format",
@@ -258,6 +259,7 @@
     "O(I)H(Os)",
     "O(I)H(Os)Md(PaPm)",
     "O(I)H(OsU)Md",
+    "O(La)",
     "O(P)",
     "O(P)H(DbFOs)",
     "O(P)H(FOs)",
@@ -266,6 +268,7 @@
     "O(S)H(Db)",
     "O(Xe)",
     "O(Xe)H(Cm)",
+    "O(Xe)H(Db)",
     "O(Xe)H(F)",
     "O(Xe)Md(Bk)",
     "O(Xe)Md(Pa)",
@@ -1209,6 +1212,7 @@
     "present:micro-behaviors/data",
     "present:micro-behaviors/data/archive",
     "present:micro-behaviors/data/control-flow",
+    "present:micro-behaviors/data/db",
     "present:micro-behaviors/data/decode",
     "present:micro-behaviors/data/encode",
     "present:micro-behaviors/data/format",
@@ -1355,6 +1359,7 @@
     "maxcrit:micro-behaviors/data",
     "maxcrit:micro-behaviors/data/archive",
     "maxcrit:micro-behaviors/data/control-flow",
+    "maxcrit:micro-behaviors/data/db",
     "maxcrit:micro-behaviors/data/decode",
     "maxcrit:micro-behaviors/data/encode",
     "maxcrit:micro-behaviors/data/format",
@@ -1810,7 +1815,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 645,
+  "total_features": 647,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

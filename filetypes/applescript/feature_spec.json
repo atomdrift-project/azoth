@@ -1,7 +1,7 @@
 {
   "version": 28,
   "abi_version": 20,
-  "feature_layout_hash": "5d8783b13858e26b30c94b6a9c52e4aa23450182da14893b7df9327df3f6d0d9",
+  "feature_layout_hash": "37bcc73577894cb51a4426bb7fc956a6dd1c45b396653b91528a69ad5697229d",
   "presence_vocab": [
     "metadata",
     "metadata/build",
@@ -119,6 +119,8 @@
     "objectives/lateral-movement/trojanize",
     "objectives/persistence",
     "objectives/persistence/system",
+    "objectives/privilege-escalation",
+    "objectives/privilege-escalation/elevation-control",
     "objectives/supply-chain",
     "objectives/supply-chain/trojanized",
     "well-known",
@@ -8939,6 +8941,8 @@
     "present:objectives/lateral-movement/trojanize",
     "present:objectives/persistence",
     "present:objectives/persistence/system",
+    "present:objectives/privilege-escalation",
+    "present:objectives/privilege-escalation/elevation-control",
     "present:objectives/supply-chain",
     "present:objectives/supply-chain/trojanized",
     "present:well-known",
@@ -9063,6 +9067,8 @@
     "maxcrit:objectives/lateral-movement/trojanize",
     "maxcrit:objectives/persistence",
     "maxcrit:objectives/persistence/system",
+    "maxcrit:objectives/privilege-escalation",
+    "maxcrit:objectives/privilege-escalation/elevation-control",
     "maxcrit:objectives/supply-chain",
     "maxcrit:objectives/supply-chain/trojanized",
     "maxcrit:well-known",
@@ -21276,7 +21282,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 12452,
+  "total_features": 12456,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

@@ -1,7 +1,7 @@
 {
   "schema": "azoth.model_config.v1",
   "route": "filetypes/dex",
-  "updated_at": "2026-12-08T19:07:52.138356+00:00",
+  "updated_at": "2026-12-10T19:37:43.238897+00:00",
   "train_config": {
     "learner": "azoth",
     "seed": 42,
@@ -41,6 +41,7 @@
     "COLLIMATOR_ATTACK_CODE_NGRAMS": "1",
     "COLLIMATOR_ATTACK_FEATURES": "1",
     "COLLIMATOR_ATTACK_NGRAMS": "0",
+    "COLLIMATOR_AZOTH_INCUMBENT_DIR": "/home/t/.local/share/atomdrift/scan/models/azoth",
     "COLLIMATOR_BIGRAM_MAX": "5000",
     "COLLIMATOR_BIGRAM_MIN_FREQ": "5",
     "COLLIMATOR_BLINDFOLD": "1",
@@ -90,8 +91,8 @@
     "COLLIMATOR_KV_VOCAB_MAX": "5000",
     "COLLIMATOR_LINE_LENGTH_BUCKETS": "0",
     "COLLIMATOR_MBC_ID_VOCAB": "0",
-    "COLLIMATOR_MEM_CEILING_GB": "152",
-    "COLLIMATOR_MEM_MIN_AVAILABLE_GB": "12",
+    "COLLIMATOR_MEM_CEILING_GB": "140",
+    "COLLIMATOR_MEM_MIN_AVAILABLE_GB": "16",
     "COLLIMATOR_MEM_RESERVE_GB": "2",
     "COLLIMATOR_MEM_SHARES": "2",
     "COLLIMATOR_METRIC_CORRELATION_PAIRS": "",

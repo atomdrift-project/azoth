@@ -1,7 +1,7 @@
 {
   "version": 28,
   "abi_version": 20,
-  "feature_layout_hash": "e3eb2789ca841fde1c897da32f1da0ca5b55b92393168cc92b42d1441c7b0d66",
+  "feature_layout_hash": "3ce1388cae494e1e5584832142cd08094ceb103babf5343b77e95814d3a38088",
   "presence_vocab": [
     "metadata",
     "metadata/encoded-payload",
@@ -26,8 +26,6 @@
     "metadata/file/format/media + objectives/evasion/masquerade/extension-mismatch"
   ],
   "ghost_vocab": [
-    "metadata/encoded-payload",
-    "metadata/encoded-payload/base64",
     "metadata/encoded-payload/hex",
     "metadata/package",
     "metadata/package/testing"
@@ -244,8 +242,6 @@
     "tierbi:n:metadata + n:metadata/file",
     "tierbi:n:metadata + n:metadata/file/format",
     "tierbi:n:metadata/file + n:metadata/file/format",
-    "ghost:metadata/encoded-payload",
-    "ghost:metadata/encoded-payload/base64",
     "ghost:metadata/encoded-payload/hex",
     "ghost:metadata/package",
     "ghost:metadata/package/testing",
@@ -283,7 +279,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 187,
+  "total_features": 185,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",
