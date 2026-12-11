@@ -12,87 +12,87 @@ Columns: best single route's recall at FP budget, vs deployed OR-rule's recall a
 
 | Filetype | Mal | Ben | Routes | Best route@0FP | OR FP | OR recall | Δ vs best@OR-FP | Best route@1FP | Spec PR-AUC | Max-rule PR-AUC |
 | --- | ---: | ---: | --- | --- | ---: | ---: | ---: | --- | ---: | ---: |
-| pe | 209181 | 44889 | `general,filegroups/native,filetypes/pe` | filetypes/pe: 76.99% | 2 | 79.39% | — | filetypes/pe: 78.46% | 1.000 | 1.000 |
-| elf | 25280 | 150417 | `general,filegroups/native,filetypes/elf` | filetypes/elf: 98.81% | 2 | 99.06% | — | filetypes/elf: 98.96% | 1.000 | 1.000 |
-| pdf | 22484 | 4092 | `general,filegroups/documents,filetypes/pdf` | filetypes/pdf: 99.00% | 0 | 97.45% | -1.55% | filetypes/pdf: 99.10% | 1.000 | 1.000 |
-| batch | 22463 | 2171 | `general,filegroups/scripts,filetypes/batch` | filetypes/batch: 98.87% | 0 | 97.88% | -1.00% | filetypes/batch: 98.90% | 1.000 | 1.000 |
-| javascript | 17589 | 1871085 | `general,filegroups/scripts,filetypes/javascript` | filetypes/javascript: 51.67% | 7 | 68.97% | — | filetypes/javascript: 52.13% | 0.995 | 0.995 |
-| zip | 14689 | 19845 | `general,filegroups/archives,filetypes/zip` | filetypes/zip: 26.01% | 1 | 51.47% | -15.34% | filetypes/zip: 66.81% | 0.999 | 0.997 |
-| html | 12080 | 99603 | `general,filegroups/documents,filetypes/html` | filegroups/documents: 78.39% | 1 | 84.14% | -1.66% | filetypes/html: 85.80% | 0.985 | 0.999 |
-| ole_doc | 10654 | 3424 | `general,filegroups/documents,filetypes/ole_doc` | filegroups/documents: 97.48% | 0 | 96.92% | -0.55% | filegroups/documents: 97.62% | 1.000 | 1.000 |
-| ooxml | 8517 | 1033 | `general,filegroups/documents,filetypes/ooxml` | filetypes/ooxml: 98.34% | 0 | 93.95% | -4.39% | filetypes/ooxml: 98.57% | 1.000 | 1.000 |
-| unknown | 4818 | 54309 | `general` | general: 3.65% | 0 | 0.00% | -3.65% | general: 6.56% | — | 0.285 |
-| npm | 4457 | 130573 | `general,filegroups/archives,filetypes/npm` | filegroups/archives: 53.00% | 0 | 33.18% | -19.81% | filegroups/archives: 55.40% | 0.963 | 0.960 |
-| kotlin | 3254 | 10765 | `general,filegroups/source,filetypes/kotlin` | filegroups/source: 97.57% | 0 | 90.63% | -6.95% | filetypes/kotlin: 99.54% | 1.000 | 1.000 |
-| tar | 3115 | 27372 | `general,filegroups/archives,filetypes/tar` | filetypes/tar: 50.56% | 0 | 49.53% | -1.03% | filetypes/tar: 59.10% | 0.990 | 0.985 |
-| rar | 2928 | 10 | `general,filegroups/archives` | general: 98.91% | 0 | 78.45% | -20.46% | general: 98.91% | — | 1.000 |
-| shell | 2347 | 111689 | `general,filegroups/scripts,filetypes/shell` | filegroups/scripts: 89.35% | 0 | 82.45% | -6.90% | filegroups/scripts: 91.35% | 0.992 | 0.996 |
-| vbs | 1900 | 753 | `general,filegroups/scripts,filetypes/vbs` | filetypes/vbs: 89.05% | 2 | 92.00% | — | filetypes/vbs: 90.89% | 0.999 | 0.999 |
-| c | 1883 | 273156 | `general,filegroups/source,filetypes/c` | filegroups/source: 37.55% | 0 | 30.32% | -7.22% | filegroups/source: 42.43% | 0.905 | 0.918 |
-| java_class | 1686 | 203940 | `general,filegroups/bytecode,filetypes/java_class` | filegroups/bytecode: 97.03% | 0 | 21.29% | -75.74% | filegroups/bytecode: 97.63% | 0.865 | 0.988 |
-| python | 1534 | 321542 | `general,filegroups/scripts,filetypes/python` | filegroups/scripts: 35.98% | 2 | 56.00% | — | filegroups/scripts: 39.96% | 0.940 | 0.951 |
-| package.json | 1374 | 119673 | `general,filegroups/config,filetypes/package.json` | filegroups/config: 76.78% | 2 | 82.68% | — | general: 79.77% | 0.997 | 0.998 |
-| text | 1299 | 163660 | `general,filegroups/text,filetypes/text` | filetypes/text: 31.87% | 2 | 17.71% | — | filetypes/text: 32.33% | 0.938 | 0.930 |
-| dos_com | 1258 | 51 | `general,filegroups/machine_code,filetypes/dos_com` | general: 73.29% | 1 | 72.66% | -8.27% | filetypes/dos_com: 80.92% | 0.998 | 0.998 |
-| 7z | 1144 | 94 | `general,filegroups/archives,filetypes/7z` | general: 94.49% | 0 | 62.67% | -31.82% | general: 96.77% | 0.999 | 0.999 |
-| ruby | 1075 | 84248 | `general,filegroups/scripts,filetypes/ruby` | filetypes/ruby: 94.51% | 0 | 0.00% | -94.51% | filetypes/ruby: 95.91% | 0.998 | 0.940 |
-| png | 1040 | 64020 | `general,filegroups/images,filetypes/png` | filegroups/images: 74.42% | 0 | 73.65% | -0.77% | filetypes/png: 88.85% | 0.994 | 0.991 |
-| iso | 1005 | 2 | `general,filegroups/archives` | general: 86.67% | 0 | 27.36% | -59.30% | general: 86.77% | — | 1.000 |
-| rtf | 880 | 129 | `general,filegroups/documents,filetypes/rtf` | filegroups/documents: 98.41% | 0 | 86.70% | -11.70% | filegroups/documents: 99.89% | 0.993 | 0.993 |
-| powershell | 862 | 3817 | `general,filegroups/scripts,filetypes/powershell` | filegroups/scripts: 83.06% | 4 | 91.30% | — | filetypes/powershell: 87.47% | 0.994 | 0.997 |
-| apk_android | 808 | 165 | `general,filegroups/archives,filetypes/apk_android` | filetypes/apk_android: 32.05% | 2 | 68.56% | — | filetypes/apk_android: 47.03% | 0.996 | 0.986 |
-| data | 759 | 444390 | `general,filegroups/data,filegroups/data_recovery` | filegroups/data_recovery: 81.29% | 0 | 77.08% | -4.22% | filegroups/data_recovery: 86.82% | — | 0.990 |
-| macho | 725 | 11762 | `general,filegroups/native,filetypes/macho` | general: 89.24% | 0 | 79.86% | -9.38% | general: 91.31% | 0.993 | 0.995 |
-| gz | 724 | 44272 | `general` | general: 49.86% | 0 | 0.69% | -49.17% | general: 54.01% | — | 0.589 |
-| php | 715 | 124092 | `general,filegroups/scripts,filetypes/php` | filetypes/php: 51.19% | 0 | 9.23% | -41.96% | filetypes/php: 84.06% | 0.987 | 0.993 |
-| msi | 669 | 132 | `general,filegroups/archives,filetypes/msi` | filetypes/msi: 86.70% | 0 | 69.66% | -17.04% | filetypes/msi: 89.69% | 0.995 | 0.993 |
-| whl | 611 | 15268 | `general,filegroups/archives,filetypes/whl` | filetypes/whl: 37.32% | 1 | 42.06% | -5.89% | filetypes/whl: 47.95% | 0.949 | 0.941 |
-| jar | 585 | 5905 | `general,filegroups/archives,filetypes/jar` | filetypes/jar: 74.53% | 1 | 80.00% | -7.35% | filetypes/jar: 87.35% | 0.995 | 0.990 |
-| go | 577 | 419231 | `general,filegroups/source,filetypes/go` | filegroups/source: 21.84% | 1 | 28.60% | -28.08% | filetypes/go: 56.67% | 0.894 | 0.918 |
-| lnk | 572 | 158 | `general,filegroups/config,filetypes/lnk` | filegroups/config: 96.33% | 0 | 63.99% | -32.34% | filegroups/config: 96.33% | 0.999 | 1.000 |
-| python_sdist | 462 | 2887 | `general,filegroups/archives,filetypes/python_sdist` | filetypes/python_sdist: 85.93% | 0 | 72.94% | -12.99% | filetypes/python_sdist: 86.36% | 0.972 | 0.942 |
-| java | 375 | 31529 | `general,filegroups/source,filetypes/java` | filetypes/java: 94.40% | 0 | 93.60% | -0.80% | filetypes/java: 95.73% | 0.998 | 0.994 |
-| csharp | 363 | 15776 | `general,filegroups/source,filetypes/csharp` | filegroups/source: 54.55% | 0 | 27.82% | -26.72% | filegroups/source: 77.41% | 0.982 | 0.988 |
-| gem | 313 | 16637 | `general,filegroups/archives,filetypes/gem` | filetypes/gem: 97.44% | 0 | 92.01% | -5.43% | filetypes/gem: 99.04% | 0.997 | 0.995 |
-| xml | 313 | 48078 | `general,filegroups/config,filetypes/xml` | filetypes/xml: 51.44% | 0 | 24.28% | -27.16% | filetypes/xml: 52.72% | 0.878 | 0.873 |
-| go_module | 274 | 17425 | `general,filegroups/archives,filetypes/go_module` | filegroups/archives: 33.94% | 0 | 15.33% | -18.61% | filetypes/go_module: 39.42% | 0.962 | 0.957 |
-| crx | 243 | 2365 | `general,filegroups/archives,filetypes/crx` | filegroups/archives: 36.21% | 0 | 0.41% | -35.80% | filetypes/crx: 53.09% | 0.931 | 0.921 |
-| pkg_info | 209 | 9540 | `general,filegroups/config,filetypes/pkg_info` | filetypes/pkg_info: 89.00% | 0 | 5.26% | -83.73% | filetypes/pkg_info: 97.13% | 0.999 | 0.969 |
-| python_bytecode | 187 | 133825 | `general,filegroups/bytecode,filetypes/python_bytecode` | general: 73.80% | 1 | 34.22% | -45.45% | general: 79.68% | 0.837 | 0.950 |
-| json | 145 | 89176 | `general,filegroups/config,filetypes/json` | filegroups/config: 95.86% | 0 | 88.28% | -7.59% | filegroups/config: 99.31% | 0.989 | 0.999 |
-| cab | 135 | 33 | `general,filegroups/archives,filetypes/cab` | general: 100.00% | 0 | 21.48% | -78.52% | general: 100.00% | 1.000 | 1.000 |
-| jpeg | 119 | 6448 | `general,filegroups/images,filetypes/jpeg` | filetypes/jpeg: 42.02% | 1 | 42.86% | -3.36% | filetypes/jpeg: 46.22% | 0.834 | 0.798 |
+| pe | 209181 | 44889 | `general,filegroups/native,filetypes/pe` | filetypes/pe: 76.99% | 2 | 84.38% | — | filetypes/pe: 78.46% | 1.000 | 1.000 |
+| elf | 25280 | 150417 | `general,filegroups/native,filetypes/elf` | filetypes/elf: 98.81% | 3 | 99.32% | -0.43% | filetypes/elf: 98.96% | 1.000 | 1.000 |
+| pdf | 22484 | 4092 | `general,filegroups/documents,filetypes/pdf` | filetypes/pdf: 99.00% | 0 | 98.71% | -0.28% | filetypes/pdf: 99.10% | 1.000 | 1.000 |
+| batch | 22463 | 2171 | `general,filegroups/scripts,filetypes/batch` | filetypes/batch: 98.87% | 0 | 98.17% | -0.71% | filetypes/batch: 98.90% | 1.000 | 1.000 |
+| javascript | 17589 | 1871085 | `general,filegroups/scripts,filetypes/javascript` | filetypes/javascript: 51.67% | 10 | 74.32% | — | filetypes/javascript: 52.13% | 0.995 | 0.995 |
+| zip | 14689 | 19845 | `general,filegroups/archives,filetypes/zip` | filetypes/zip: 26.01% | 1 | 58.62% | -8.19% | filetypes/zip: 66.81% | 0.999 | 0.997 |
+| html | 12080 | 99603 | `general,filegroups/documents,filetypes/html` | filegroups/documents: 78.39% | 1 | 87.25% | 1.45% | filetypes/html: 85.80% | 0.985 | 0.999 |
+| ole_doc | 10654 | 3424 | `general,filegroups/documents,filetypes/ole_doc` | filegroups/documents: 97.48% | 2 | 97.63% | — | filegroups/documents: 97.62% | 1.000 | 1.000 |
+| ooxml | 8517 | 1033 | `general,filegroups/documents,filetypes/ooxml` | filetypes/ooxml: 98.34% | 1 | 95.46% | -3.11% | filetypes/ooxml: 98.57% | 1.000 | 1.000 |
+| unknown | 4818 | 54309 | `general` | general: 3.65% | 0 | 0.06% | -3.59% | general: 6.56% | — | 0.285 |
+| npm | 4457 | 130573 | `general,filegroups/archives,filetypes/npm` | filegroups/archives: 53.00% | 0 | 48.60% | -4.40% | filegroups/archives: 55.40% | 0.963 | 0.960 |
+| kotlin | 3254 | 10765 | `general,filegroups/source,filetypes/kotlin` | filegroups/source: 97.57% | 2 | 99.69% | — | filetypes/kotlin: 99.54% | 1.000 | 1.000 |
+| tar | 3115 | 27372 | `general,filegroups/archives,filetypes/tar` | filetypes/tar: 50.56% | 2 | 62.89% | — | filetypes/tar: 59.10% | 0.990 | 0.985 |
+| rar | 2928 | 10 | `general,filegroups/archives` | general: 98.91% | 0 | 98.63% | -0.27% | general: 98.91% | — | 1.000 |
+| shell | 2347 | 111689 | `general,filegroups/scripts,filetypes/shell` | filegroups/scripts: 89.35% | 3 | 92.29% | -0.43% | filegroups/scripts: 91.35% | 0.992 | 0.996 |
+| vbs | 1900 | 753 | `general,filegroups/scripts,filetypes/vbs` | filetypes/vbs: 89.05% | 5 | 95.21% | — | filetypes/vbs: 90.89% | 0.999 | 0.999 |
+| c | 1883 | 273156 | `general,filegroups/source,filetypes/c` | filegroups/source: 37.55% | 1 | 39.99% | -2.44% | filegroups/source: 42.43% | 0.905 | 0.918 |
+| java_class | 1686 | 203940 | `general,filegroups/bytecode,filetypes/java_class` | filegroups/bytecode: 97.03% | 3 | 97.45% | -0.65% | filegroups/bytecode: 97.63% | 0.865 | 0.988 |
+| python | 1534 | 321542 | `general,filegroups/scripts,filetypes/python` | filegroups/scripts: 35.98% | 3 | 61.80% | -3.85% | filegroups/scripts: 39.96% | 0.940 | 0.951 |
+| package.json | 1374 | 119673 | `general,filegroups/config,filetypes/package.json` | filegroups/config: 76.78% | 5 | 89.45% | — | general: 79.77% | 0.997 | 0.998 |
+| text | 1299 | 163660 | `general,filegroups/text,filetypes/text` | filetypes/text: 31.87% | 3 | 29.87% | -11.86% | filetypes/text: 32.33% | 0.938 | 0.930 |
+| dos_com | 1258 | 51 | `general,filegroups/machine_code,filetypes/dos_com` | general: 73.29% | 2 | 75.60% | — | filetypes/dos_com: 80.92% | 0.998 | 0.998 |
+| 7z | 1144 | 94 | `general,filegroups/archives,filetypes/7z` | general: 94.49% | 0 | 84.97% | -9.53% | general: 96.77% | 0.999 | 0.999 |
+| ruby | 1075 | 84248 | `general,filegroups/scripts,filetypes/ruby` | filetypes/ruby: 94.51% | 0 | 86.70% | -7.81% | filetypes/ruby: 95.91% | 0.998 | 0.940 |
+| png | 1040 | 64020 | `general,filegroups/images,filetypes/png` | filegroups/images: 74.42% | 1 | 78.17% | -10.67% | filetypes/png: 88.85% | 0.994 | 0.991 |
+| iso | 1005 | 2 | `general,filegroups/archives` | general: 86.67% | 2 | 86.87% | — | general: 86.77% | — | 1.000 |
+| rtf | 880 | 129 | `general,filegroups/documents,filetypes/rtf` | filegroups/documents: 98.41% | 0 | 94.55% | -3.86% | filegroups/documents: 99.89% | 0.993 | 0.993 |
+| powershell | 862 | 3817 | `general,filegroups/scripts,filetypes/powershell` | filegroups/scripts: 83.06% | 5 | 92.81% | — | filetypes/powershell: 87.47% | 0.994 | 0.997 |
+| apk_android | 808 | 165 | `general,filegroups/archives,filetypes/apk_android` | filetypes/apk_android: 32.05% | 3 | 76.49% | -3.71% | filetypes/apk_android: 47.03% | 0.996 | 0.986 |
+| data | 759 | 444390 | `general,filegroups/data,filegroups/data_recovery` | filegroups/data_recovery: 81.29% | 3 | 89.59% | -2.11% | filegroups/data_recovery: 86.82% | — | 0.990 |
+| macho | 725 | 11762 | `general,filegroups/native,filetypes/macho` | general: 89.24% | 0 | 87.03% | -2.21% | general: 91.31% | 0.993 | 0.995 |
+| gz | 724 | 44272 | `general` | general: 49.86% | 1 | 51.93% | -2.07% | general: 54.01% | — | 0.589 |
+| php | 715 | 124092 | `general,filegroups/scripts,filetypes/php` | filetypes/php: 51.19% | 2 | 83.64% | — | filetypes/php: 84.06% | 0.987 | 0.993 |
+| msi | 669 | 132 | `general,filegroups/archives,filetypes/msi` | filetypes/msi: 86.70% | 0 | 80.87% | -5.83% | filetypes/msi: 89.69% | 0.995 | 0.993 |
+| whl | 611 | 15268 | `general,filegroups/archives,filetypes/whl` | filetypes/whl: 37.32% | 1 | 46.48% | -1.47% | filetypes/whl: 47.95% | 0.949 | 0.941 |
+| jar | 585 | 5905 | `general,filegroups/archives,filetypes/jar` | filetypes/jar: 74.53% | 1 | 86.32% | -1.03% | filetypes/jar: 87.35% | 0.995 | 0.990 |
+| go | 577 | 419231 | `general,filegroups/source,filetypes/go` | filegroups/source: 21.84% | 1 | 39.69% | -16.98% | filetypes/go: 56.67% | 0.894 | 0.918 |
+| lnk | 572 | 158 | `general,filegroups/config,filetypes/lnk` | filegroups/config: 96.33% | 0 | 95.28% | -1.05% | filegroups/config: 96.33% | 0.999 | 1.000 |
+| python_sdist | 462 | 2887 | `general,filegroups/archives,filetypes/python_sdist` | filetypes/python_sdist: 85.93% | 0 | 82.03% | -3.90% | filetypes/python_sdist: 86.36% | 0.972 | 0.942 |
+| java | 375 | 31529 | `general,filegroups/source,filetypes/java` | filetypes/java: 94.40% | 0 | 94.93% | 0.53% | filetypes/java: 95.73% | 0.998 | 0.994 |
+| csharp | 363 | 15776 | `general,filegroups/source,filetypes/csharp` | filegroups/source: 54.55% | 1 | 58.13% | -19.28% | filegroups/source: 77.41% | 0.982 | 0.988 |
+| gem | 313 | 16637 | `general,filegroups/archives,filetypes/gem` | filetypes/gem: 97.44% | 0 | 98.08% | 0.64% | filetypes/gem: 99.04% | 0.997 | 0.995 |
+| xml | 313 | 48078 | `general,filegroups/config,filetypes/xml` | filetypes/xml: 51.44% | 0 | 49.20% | -2.24% | filetypes/xml: 52.72% | 0.878 | 0.873 |
+| go_module | 274 | 17425 | `general,filegroups/archives,filetypes/go_module` | filegroups/archives: 33.94% | 2 | 47.08% | — | filetypes/go_module: 39.42% | 0.962 | 0.957 |
+| crx | 243 | 2365 | `general,filegroups/archives,filetypes/crx` | filegroups/archives: 36.21% | 1 | 39.92% | -13.17% | filetypes/crx: 53.09% | 0.931 | 0.921 |
+| pkg_info | 209 | 9540 | `general,filegroups/config,filetypes/pkg_info` | filetypes/pkg_info: 89.00% | 0 | 75.60% | -13.40% | filetypes/pkg_info: 97.13% | 0.999 | 0.969 |
+| python_bytecode | 187 | 133825 | `general,filegroups/bytecode,filetypes/python_bytecode` | general: 73.80% | 1 | 69.52% | -10.16% | general: 79.68% | 0.837 | 0.950 |
+| json | 145 | 89176 | `general,filegroups/config,filetypes/json` | filegroups/config: 95.86% | 2 | 96.55% | — | filegroups/config: 99.31% | 0.989 | 0.999 |
+| cab | 135 | 33 | `general,filegroups/archives,filetypes/cab` | general: 100.00% | 0 | 94.07% | -5.93% | general: 100.00% | 1.000 | 1.000 |
+| jpeg | 119 | 6448 | `general,filegroups/images,filetypes/jpeg` | filetypes/jpeg: 42.02% | 1 | 44.54% | -1.68% | filetypes/jpeg: 46.22% | 0.834 | 0.798 |
 | deflate | 95 | 2 | `general` | general: 100.00% | 0 | 0.00% | -100.00% | general: 100.00% | — | 1.000 |
-| rust | 75 | 224850 | `general,filegroups/source,filetypes/rust` | filegroups/source: 24.00% | 0 | 1.33% | -22.67% | filegroups/source: 24.00% | 0.553 | 0.665 |
-| dex | 74 | 98 | `general,filegroups/bytecode,filetypes/dex` | general: 91.89% | 1 | 90.54% | -9.46% | general: 100.00% | 0.994 | 0.998 |
-| static-lib | 67 | 2309 | `general,filegroups/native,filetypes/static-lib` | filetypes/static-lib: 97.01% | 0 | 5.97% | -91.04% | filetypes/static-lib: 98.51% | 0.992 | 0.971 |
-| ne | 59 | 2 | `general,filegroups/native` | filegroups/native: 96.61% | 0 | 0.00% | -96.61% | general: 100.00% | — | 0.999 |
-| perl | 49 | 11272 | `general,filegroups/scripts,filetypes/perl` | filetypes/perl: 89.80% | 0 | 69.39% | -20.41% | filetypes/perl: 89.80% | 0.987 | 0.980 |
+| rust | 75 | 224850 | `general,filegroups/source,filetypes/rust` | filegroups/source: 24.00% | 3 | 32.00% | 2.67% | filegroups/source: 24.00% | 0.553 | 0.665 |
+| dex | 74 | 98 | `general,filegroups/bytecode,filetypes/dex` | general: 91.89% | 4 | 100.00% | — | general: 100.00% | 0.994 | 0.998 |
+| static-lib | 67 | 2309 | `general,filegroups/native,filetypes/static-lib` | filetypes/static-lib: 97.01% | 1 | 82.09% | -16.42% | filetypes/static-lib: 98.51% | 0.992 | 0.971 |
+| ne | 59 | 2 | `general,filegroups/native` | filegroups/native: 96.61% | 0 | 1.69% | -94.92% | general: 100.00% | — | 0.999 |
+| perl | 49 | 11272 | `general,filegroups/scripts,filetypes/perl` | filetypes/perl: 89.80% | 0 | 77.55% | -12.24% | filetypes/perl: 89.80% | 0.987 | 0.980 |
 | asp | 47 | 23 | `general,filegroups/scripts,filetypes/asp` | general: 100.00% | 0 | 0.00% | -100.00% | general: 100.00% | 1.000 | 1.000 |
 | jsp | 46 | 43 | `general,filegroups/scripts,filetypes/jsp` | general: 100.00% | 0 | 0.00% | -100.00% | general: 100.00% | 1.000 | 1.000 |
-| dmg | 39 | 105 | `general,filegroups/archives,filetypes/dmg` | filegroups/archives: 92.31% | 3 | 97.44% | 0.00% | filegroups/archives: 92.31% | 0.991 | 0.977 |
-| chm | 36 | 15 | `general,filegroups/archives,filetypes/chm` | filegroups/archives: 97.22% | 0 | 5.56% | -91.67% | filetypes/chm: 100.00% | 0.999 | 0.999 |
+| dmg | 39 | 105 | `general,filegroups/archives,filetypes/dmg` | filegroups/archives: 92.31% | 6 | 97.44% | — | filegroups/archives: 92.31% | 0.991 | 0.977 |
+| chm | 36 | 15 | `general,filegroups/archives,filetypes/chm` | filegroups/archives: 97.22% | 0 | 19.44% | -77.78% | filetypes/chm: 100.00% | 0.999 | 0.999 |
 | shellcode | 34 | 0 | `general,filegroups/machine_code` | general: 100.00% | 0 | 38.24% | -61.76% | general: 100.00% | — | — |
-| makefile | 33 | 13465 | `general,filegroups/build,filetypes/makefile` | filetypes/makefile: 69.70% | 1 | 63.64% | -12.12% | filetypes/makefile: 75.76% | 0.895 | 0.892 |
+| makefile | 33 | 13465 | `general,filegroups/build,filetypes/makefile` | filetypes/makefile: 69.70% | 1 | 69.70% | -6.06% | filetypes/makefile: 75.76% | 0.895 | 0.892 |
 | markdown | 33 | 171049 | `general,filegroups/documents,filetypes/markdown` | filetypes/markdown: 18.18% | 0 | 18.18% | 0.00% | filegroups/documents: 27.27% | 0.295 | 0.336 |
 | mirc | 33 | 2 | `general,filegroups/scripts` | filegroups/scripts: 100.00% | 0 | 0.00% | -100.00% | general: 100.00% | — | 1.000 |
 | vsix | 33 | 1086 | `general,filegroups/archives,filetypes/vsix` | filetypes/vsix: 90.91% | 0 | 81.82% | -9.09% | filetypes/vsix: 90.91% | 0.951 | 0.940 |
-| lua | 31 | 4646 | `general,filegroups/scripts,filetypes/lua` | general: 90.32% | 5 | 93.55% | — | general: 90.32% | 0.937 | 0.962 |
+| lua | 31 | 4646 | `general,filegroups/scripts,filetypes/lua` | general: 90.32% | 9 | 93.55% | — | general: 90.32% | 0.937 | 0.962 |
 | applescript | 22 | 192 | `general,filegroups/scripts,filetypes/applescript` | general: 100.00% | 1 | 100.00% | 0.00% | general: 100.00% | 1.000 | 1.000 |
-| mp3 | 19 | 976 | `general,filegroups/audio,filetypes/mp3` | general: 100.00% | 0 | 100.00% | 0.00% | general: 100.00% | 1.000 | 1.000 |
+| mp3 | 19 | 976 | `general,filegroups/audio,filetypes/mp3` | general: 100.00% | 2 | 100.00% | — | general: 100.00% | 1.000 | 1.000 |
 | github_actions | 18 | 41830 | `general,filegroups/config,filetypes/github_actions` | filegroups/config: 66.67% | 0 | 61.11% | -5.56% | filetypes/github_actions: 72.22% | 0.931 | 0.909 |
-| crate | 17 | 34117 | `general,filegroups/archives,filetypes/crate` | filegroups/archives: 82.35% | 1 | 47.06% | -41.18% | filegroups/archives: 88.24% | 0.814 | 0.904 |
+| crate | 17 | 34117 | `general,filegroups/archives,filetypes/crate` | filegroups/archives: 82.35% | 1 | 52.94% | -35.29% | filegroups/archives: 88.24% | 0.814 | 0.904 |
 | vhd | 17 | 0 | `general,filegroups/archives` | general: 100.00% | 0 | 0.00% | -100.00% | general: 100.00% | — | — |
 | nupkg | 16 | 2028 | `general,filegroups/archives,filetypes/nupkg` | filetypes/nupkg: 81.25% | 0 | 68.75% | -12.50% | filetypes/nupkg: 87.50% | 0.923 | 0.871 |
 | asar | 14 | 127 | `general,filegroups/archives,filetypes/asar` | filetypes/asar: 85.71% | 0 | 57.14% | -28.57% | general: 100.00% | 0.925 | 0.966 |
 | gif | 14 | 777 | `general,filegroups/images,filetypes/gif` | filetypes/gif: 71.43% | 0 | 64.29% | -7.14% | filetypes/gif: 78.57% | 0.882 | 0.881 |
-| ico | 13 | 273 | `general,filegroups/images,filetypes/ico` | general: 92.31% | 0 | 92.31% | 0.00% | general: 92.31% | 0.973 | 0.973 |
+| ico | 13 | 273 | `general,filegroups/images,filetypes/ico` | general: 92.31% | 1 | 92.31% | 0.00% | general: 92.31% | 0.973 | 0.973 |
 | xpi | 13 | 795 | `general,filegroups/archives,filetypes/xpi` | filetypes/xpi: 100.00% | 0 | 92.31% | -7.69% | filetypes/xpi: 100.00% | 1.000 | 0.986 |
 | xz | 12 | 16497 | `general` | general: 91.67% | 0 | 0.00% | -91.67% | general: 91.67% | — | 0.988 |
 | yaml | 12 | 30167 | `general,filegroups/config,filetypes/yaml` | filegroups/config: 33.33% | 0 | 33.33% | 0.00% | filegroups/config: 33.33% | 0.436 | 0.452 |
 | bmp | 11 | 98 | `general,filegroups/images,filetypes/bmp` | general: 100.00% | 1 | 100.00% | 0.00% | general: 100.00% | 1.000 | 1.000 |
 | composer | 11 | 884 | `general,filegroups/archives,filetypes/composer` | general: 100.00% | 1 | 100.00% | 0.00% | general: 100.00% | 1.000 | 1.000 |
-| deb | 10 | 2993 | `general,filegroups/archives,filetypes/deb` | general: 40.00% | 2 | 20.00% | — | general: 40.00% | 0.304 | 0.341 |
+| deb | 10 | 2993 | `general,filegroups/archives,filetypes/deb` | general: 40.00% | 2 | 30.00% | — | general: 40.00% | 0.304 | 0.341 |
 | pyproject.toml | 10 | 1291 | `general,filegroups/config,filetypes/pyproject.toml` | general: 90.00% | 1 | 90.00% | 0.00% | general: 90.00% | 0.901 | 0.919 |
 | fat_boot_sector | 9 | 3 | `general,filegroups/machine_code` | general: 100.00% | 0 | 77.78% | -22.22% | general: 100.00% | — | 0.977 |
 | groovy | 9 | 1342 | `general,filegroups/source,filetypes/groovy` | general: 77.78% | 1 | 44.44% | -33.33% | general: 77.78% | 0.597 | 0.608 |
@@ -105,7 +105,7 @@ Columns: best single route's recall at FP budget, vs deployed OR-rule's recall a
 | cpan | 2 | 35 | `general,filegroups/archives` | general: 100.00% | 0 | 0.00% | -100.00% | general: 100.00% | — | 1.000 |
 | cpio | 2 | 22 | `general,filegroups/archives` | general: 100.00% | 0 | 0.00% | -100.00% | general: 100.00% | — | 1.000 |
 | objective_c | 2 | 3693 | `general,filegroups/source` | general: 100.00% | 0 | 0.00% | -100.00% | general: 100.00% | — | 1.000 |
-| plist | 2 | 13059 | `general,filegroups/config,filetypes/plist` | filegroups/config: 100.00% | 1 | 50.00% | -50.00% | filegroups/config: 100.00% | 0.833 | 0.833 |
+| plist | 2 | 13059 | `general,filegroups/config,filetypes/plist` | filegroups/config: 100.00% | 2 | 100.00% | — | filegroups/config: 100.00% | 0.833 | 0.833 |
 | svg | 2 | 130420 | `general,filegroups/images` | general: 50.00% | 0 | 0.00% | -50.00% | general: 50.00% | — | 0.540 |
 | wasm | 2 | 2019 | `general,filegroups/bytecode` | general: 100.00% | 0 | 0.00% | -100.00% | general: 100.00% | — | 1.000 |
 | webp | 2 | 835 | `general,filegroups/images` | filegroups/images: 50.00% | 0 | 0.00% | -50.00% | filegroups/images: 50.00% | — | 0.537 |
@@ -1554,178 +1554,6 @@ Per filetype, the OR-rule operating point and the gap to the best single route's
 | zlib | `general` | 0 | — | — | — |
 | zst | `general` | 0 | — | — | — |
 
-## Deployed OR-rule at L16 hostile
-
-Per filetype, the OR-rule operating point and the gap to the best single route's recall at the SAME FP count.
-
-| Filetype | OR routes | OR FP | OR recall | Best single@OR-FP | Δ |
-| --- | --- | ---: | ---: | --- | ---: |
-| applescript | `general,filegroups/scripts,filetypes/applescript` | 0 | 0.00% | 100.00% | -100.00% |
-| asp | `general,filegroups/scripts,filetypes/asp` | 0 | 0.00% | 100.00% | -100.00% |
-| bmp | `general,filegroups/images,filetypes/bmp` | 0 | 0.00% | 100.00% | -100.00% |
-| bz2 | `general` | 0 | 0.00% | 100.00% | -100.00% |
-| cab | `general,filegroups/archives,filetypes/cab` | 0 | 0.00% | 100.00% | -100.00% |
-| cfml | `general,filegroups/scripts` | 0 | 0.00% | 100.00% | -100.00% |
-| cpan | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
-| cpio | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
-| deflate | `general` | 0 | 0.00% | 100.00% | -100.00% |
-| desktop_entry | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
-| fat_boot_sector | `general,filegroups/machine_code` | 0 | 0.00% | 100.00% | -100.00% |
-| gyp | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
-| jsp | `general,filegroups/scripts,filetypes/jsp` | 0 | 0.00% | 100.00% | -100.00% |
-| mirc | `general,filegroups/scripts` | 0 | 0.00% | 100.00% | -100.00% |
-| objective_c | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
-| package-lock.json | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
-| plist | `general,filegroups/config,filetypes/plist` | 0 | 0.00% | 100.00% | -100.00% |
-| postscript | `general,filegroups/documents` | 0 | 0.00% | 100.00% | -100.00% |
-| reg | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
-| rpa | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
-| shellcode | `general,filegroups/machine_code` | 0 | 0.00% | 100.00% | -100.00% |
-| swift | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
-| systemd_service | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
-| vhd | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
-| wasm | `general,filegroups/bytecode` | 0 | 0.00% | 100.00% | -100.00% |
-| zig | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
-| pdf | `general,filegroups/documents,filetypes/pdf` | 0 | 0.00% | 99.00% | -99.00% |
-| rar | `general,filegroups/archives` | 0 | 0.00% | 98.91% | -98.91% |
-| rtf | `general,filegroups/documents,filetypes/rtf` | 0 | 0.00% | 98.41% | -98.41% |
-| ooxml | `general,filegroups/documents,filetypes/ooxml` | 0 | 0.00% | 98.34% | -98.34% |
-| kotlin | `general,filegroups/source,filetypes/kotlin` | 0 | 0.00% | 97.57% | -97.57% |
-| ole_doc | `general,filegroups/documents,filetypes/ole_doc` | 0 | 0.00% | 97.48% | -97.48% |
-| gem | `general,filegroups/archives,filetypes/gem` | 0 | 0.00% | 97.44% | -97.44% |
-| chm | `general,filegroups/archives,filetypes/chm` | 0 | 0.00% | 97.22% | -97.22% |
-| java_class | `general,filegroups/bytecode,filetypes/java_class` | 0 | 0.00% | 97.03% | -97.03% |
-| static-lib | `general,filegroups/native,filetypes/static-lib` | 0 | 0.00% | 97.01% | -97.01% |
-| ne | `general,filegroups/native` | 0 | 0.00% | 96.61% | -96.61% |
-| lnk | `general,filegroups/config,filetypes/lnk` | 0 | 0.00% | 96.33% | -96.33% |
-| json | `general,filegroups/config,filetypes/json` | 0 | 0.00% | 95.86% | -95.86% |
-| ruby | `general,filegroups/scripts,filetypes/ruby` | 0 | 0.00% | 94.51% | -94.51% |
-| 7z | `general,filegroups/archives,filetypes/7z` | 0 | 0.00% | 94.49% | -94.49% |
-| java | `general,filegroups/source,filetypes/java` | 0 | 0.00% | 94.40% | -94.40% |
-| batch | `general,filegroups/scripts,filetypes/batch` | 0 | 5.44% | 98.87% | -93.43% |
-| dmg | `general,filegroups/archives,filetypes/dmg` | 0 | 0.00% | 92.31% | -92.31% |
-| ico | `general,filegroups/images,filetypes/ico` | 0 | 0.00% | 92.31% | -92.31% |
-| xpi | `general,filegroups/archives,filetypes/xpi` | 0 | 7.69% | 100.00% | -92.31% |
-| dex | `general,filegroups/bytecode,filetypes/dex` | 0 | 0.00% | 91.89% | -91.89% |
-| xz | `general` | 0 | 0.00% | 91.67% | -91.67% |
-| perl | `general,filegroups/scripts,filetypes/perl` | 0 | 0.00% | 89.80% | -89.80% |
-| shell | `general,filegroups/scripts,filetypes/shell` | 0 | 0.00% | 89.35% | -89.35% |
-| macho | `general,filegroups/native,filetypes/macho` | 0 | 0.00% | 89.24% | -89.24% |
-| vbs | `general,filegroups/scripts,filetypes/vbs` | 0 | 0.00% | 89.05% | -89.05% |
-| pkg_info | `general,filegroups/config,filetypes/pkg_info` | 0 | 0.00% | 89.00% | -89.00% |
-| vsix | `general,filegroups/archives,filetypes/vsix` | 0 | 3.03% | 90.91% | -87.88% |
-| msi | `general,filegroups/archives,filetypes/msi` | 0 | 0.00% | 86.70% | -86.70% |
-| iso | `general,filegroups/archives` | 0 | 0.00% | 86.67% | -86.67% |
-| python_sdist | `general,filegroups/archives,filetypes/python_sdist` | 0 | 0.00% | 85.93% | -85.93% |
-| asar | `general,filegroups/archives,filetypes/asar` | 0 | 0.00% | 85.71% | -85.71% |
-| powershell | `general,filegroups/scripts,filetypes/powershell` | 0 | 0.00% | 83.06% | -83.06% |
-| data | `general,filegroups/data,filegroups/data_recovery` | 0 | 0.00% | 81.29% | -81.29% |
-| nupkg | `general,filegroups/archives,filetypes/nupkg` | 0 | 0.00% | 81.25% | -81.25% |
-| html | `general,filegroups/documents,filetypes/html` | 0 | 0.00% | 78.39% | -78.39% |
-| pe | `general,filegroups/native,filetypes/pe` | 0 | 0.00% | 76.99% | -76.99% |
-| package.json | `general,filegroups/config,filetypes/package.json` | 0 | 0.00% | 76.78% | -76.78% |
-| apk_alpine | `general,filegroups/archives` | 0 | 0.00% | 75.00% | -75.00% |
-| chrome_manifest | `general,filegroups/config` | 0 | 0.00% | 75.00% | -75.00% |
-| pkg_macos | `general,filegroups/archives` | 0 | 0.00% | 75.00% | -75.00% |
-| jar | `general,filegroups/archives,filetypes/jar` | 0 | 0.00% | 74.53% | -74.53% |
-| png | `general,filegroups/images,filetypes/png` | 0 | 0.00% | 74.42% | -74.42% |
-| dos_com | `general,filegroups/machine_code,filetypes/dos_com` | 0 | 0.00% | 73.29% | -73.29% |
-| gif | `general,filegroups/images,filetypes/gif` | 0 | 0.00% | 71.43% | -71.43% |
-| makefile | `general,filegroups/build,filetypes/makefile` | 0 | 3.03% | 69.70% | -66.67% |
-| github_actions | `general,filegroups/config,filetypes/github_actions` | 0 | 0.00% | 66.67% | -66.67% |
-| python_bytecode | `general,filegroups/bytecode,filetypes/python_bytecode` | 0 | 16.58% | 73.80% | -57.22% |
-| csharp | `general,filegroups/source,filetypes/csharp` | 0 | 0.00% | 54.55% | -54.55% |
-| npm | `general,filegroups/archives,filetypes/npm` | 0 | 0.00% | 53.00% | -53.00% |
-| javascript | `general,filegroups/scripts,filetypes/javascript` | 0 | 0.00% | 51.67% | -51.67% |
-| xml | `general,filegroups/config,filetypes/xml` | 0 | 0.00% | 51.44% | -51.44% |
-| php | `general,filegroups/scripts,filetypes/php` | 0 | 0.00% | 51.19% | -51.19% |
-| tar | `general,filegroups/archives,filetypes/tar` | 0 | 0.00% | 50.56% | -50.56% |
-| svg | `general,filegroups/images` | 0 | 0.00% | 50.00% | -50.00% |
-| webp | `general,filegroups/images` | 0 | 0.00% | 50.00% | -50.00% |
-| gz | `general` | 0 | 0.00% | 49.86% | -49.86% |
-| crate | `general,filegroups/archives,filetypes/crate` | 0 | 35.29% | 82.35% | -47.06% |
-| jpeg | `general,filegroups/images,filetypes/jpeg` | 0 | 0.00% | 42.02% | -42.02% |
-| deb | `general,filegroups/archives,filetypes/deb` | 0 | 0.00% | 40.00% | -40.00% |
-| elf | `general,filegroups/native,filetypes/elf` | 0 | 59.10% | 98.81% | -39.71% |
-| c | `general,filegroups/source,filetypes/c` | 0 | 0.00% | 37.55% | -37.55% |
-| whl | `general,filegroups/archives,filetypes/whl` | 0 | 0.00% | 37.32% | -37.32% |
-| crx | `general,filegroups/archives,filetypes/crx` | 0 | 0.00% | 36.21% | -36.21% |
-| python | `general,filegroups/scripts,filetypes/python` | 0 | 0.00% | 35.98% | -35.98% |
-| go_module | `general,filegroups/archives,filetypes/go_module` | 0 | 0.00% | 33.94% | -33.94% |
-| groovy | `general,filegroups/source,filetypes/groovy` | 0 | 44.44% | 77.78% | -33.33% |
-| yaml | `general,filegroups/config,filetypes/yaml` | 0 | 0.00% | 33.33% | -33.33% |
-| apk_android | `general,filegroups/archives,filetypes/apk_android` | 0 | 0.00% | 32.05% | -32.05% |
-| text | `general,filegroups/text,filetypes/text` | 0 | 0.31% | 31.87% | -31.56% |
-| zip | `general,filegroups/archives,filetypes/zip` | 0 | 0.00% | 26.01% | -26.01% |
-| rust | `general,filegroups/source,filetypes/rust` | 0 | 0.00% | 24.00% | -24.00% |
-| go | `general,filegroups/source,filetypes/go` | 0 | 0.00% | 21.84% | -21.84% |
-| markdown | `general,filegroups/documents,filetypes/markdown` | 0 | 0.00% | 18.18% | -18.18% |
-| unknown | `general` | 0 | 0.00% | 3.65% | -3.65% |
-| aiff | `general,filegroups/audio` | 0 | — | — | — |
-| avif | `general,filegroups/images` | 0 | — | — | — |
-| beam | `general,filegroups/bytecode` | 0 | — | — | — |
-| cargo.lock | `general,filegroups/config` | 0 | — | — | — |
-| cargo.toml | `general,filegroups/config` | 0 | — | — | — |
-| certificate_signature | `general` | 0 | — | — | — |
-| clojure | `general,filegroups/source` | 0 | — | — | — |
-| cmake | `general,filegroups/build` | 0 | — | — | — |
-| composer | `general,filegroups/archives,filetypes/composer` | 0 | 100.00% | 100.00% | 0.00% |
-| composer.json | `general,filegroups/config` | 0 | — | — | — |
-| composer.lock | `general,filegroups/config` | 0 | — | — | — |
-| conda | `general,filegroups/archives` | 0 | — | — | — |
-| cran | `general,filegroups/archives` | 0 | — | — | — |
-| dockerfile | `general,filegroups/build` | 0 | — | — | — |
-| egg | `general,filegroups/archives` | 0 | — | — | — |
-| elixir | `general,filegroups/source` | 0 | — | — | — |
-| flatpak | `general,filegroups/archives` | 0 | — | — | — |
-| font | `general` | 0 | 0.00% | 0.00% | 0.00% |
-| gemfile.lock | `general,filegroups/config` | 0 | — | — | — |
-| gentoo_binpkg | `general,filegroups/archives` | 0 | — | — | — |
-| go.mod | `general,filegroups/config` | 0 | 0.00% | 0.00% | 0.00% |
-| go.sum | `general,filegroups/config` | 0 | — | — | — |
-| hackage | `general,filegroups/archives` | 0 | — | — | — |
-| hex | `general,filegroups/archives` | 0 | — | — | — |
-| ics | `general` | 0 | — | — | — |
-| image4_trustcache | `general` | 0 | — | — | — |
-| ipa | `general,filegroups/archives` | 0 | — | — | — |
-| ircii | `general,filegroups/scripts` | 0 | — | — | — |
-| lua | `general,filegroups/scripts,filetypes/lua` | 0 | 90.32% | 90.32% | 0.00% |
-| lzma | `general` | 0 | — | — | — |
-| mp3 | `general,filegroups/audio,filetypes/mp3` | 0 | 100.00% | 100.00% | 0.00% |
-| mp4 | `general` | 0 | — | — | — |
-| nib | `general,filegroups/config` | 0 | — | — | — |
-| nrbf | `general` | 0 | 0.00% | 0.00% | 0.00% |
-| oci_image | `general,filegroups/archives` | 0 | — | — | — |
-| odf | `general,filegroups/documents` | 0 | — | — | — |
-| pbxproj | `general,filegroups/build` | 0 | — | — | — |
-| pgp_signature | `general` | 0 | — | — | — |
-| phar | `general,filegroups/archives` | 0 | — | — | — |
-| pickle | `general` | 0 | — | — | — |
-| pipfile.lock | `general,filegroups/config` | 0 | — | — | — |
-| pkg_arch | `general,filegroups/archives` | 0 | — | — | — |
-| pkg_freebsd | `general,filegroups/archives` | 0 | — | — | — |
-| pnpm-lock.yaml | `general,filegroups/config` | 0 | — | — | — |
-| poetry.lock | `general,filegroups/config` | 0 | — | — | — |
-| pub | `general,filegroups/archives` | 0 | — | — | — |
-| pyproject.toml | `general,filegroups/config,filetypes/pyproject.toml` | 0 | 90.00% | 90.00% | 0.00% |
-| registry | `general,filegroups/config` | 0 | — | — | — |
-| requirements.txt | `general,filegroups/config` | 0 | — | — | — |
-| rpm | `general,filegroups/archives` | 0 | — | — | — |
-| scala | `general,filegroups/source` | 0 | — | — | — |
-| snap | `general,filegroups/archives` | 0 | — | — | — |
-| squashfs | `general,filegroups/archives` | 0 | — | — | — |
-| src_info | `general,filegroups/config` | 0 | — | — | — |
-| static_lib | `general` | 0 | — | — | — |
-| tex | `general,filegroups/documents` | 0 | — | — | — |
-| tiff | `general,filegroups/images` | 0 | — | — | — |
-| vcf | `general` | 0 | — | — | — |
-| vsix_manifest | `general,filegroups/config` | 0 | — | — | — |
-| wav | `general,filegroups/audio` | 0 | — | — | — |
-| yara | `general,filegroups/config` | 0 | — | — | — |
-| yarn.lock | `general,filegroups/config` | 0 | — | — | — |
-| zlib | `general` | 0 | — | — | — |
-| zst | `general` | 0 | — | — | — |
-
 ## Deployed OR-rule at L20 hostile
 
 Per filetype, the OR-rule operating point and the gap to the best single route's recall at the SAME FP count.
@@ -2242,178 +2070,6 @@ Per filetype, the OR-rule operating point and the gap to the best single route's
 | zlib | `general` | 0 | — | — | — |
 | zst | `general` | 0 | — | — | — |
 
-## Deployed OR-rule at L31 hostile
-
-Per filetype, the OR-rule operating point and the gap to the best single route's recall at the SAME FP count.
-
-| Filetype | OR routes | OR FP | OR recall | Best single@OR-FP | Δ |
-| --- | --- | ---: | ---: | --- | ---: |
-| asp | `general,filegroups/scripts,filetypes/asp` | 0 | 0.00% | 100.00% | -100.00% |
-| bz2 | `general` | 0 | 0.00% | 100.00% | -100.00% |
-| cab | `general,filegroups/archives,filetypes/cab` | 0 | 0.00% | 100.00% | -100.00% |
-| cfml | `general,filegroups/scripts` | 0 | 0.00% | 100.00% | -100.00% |
-| cpan | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
-| cpio | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
-| deflate | `general` | 0 | 0.00% | 100.00% | -100.00% |
-| desktop_entry | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
-| fat_boot_sector | `general,filegroups/machine_code` | 0 | 0.00% | 100.00% | -100.00% |
-| gyp | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
-| jsp | `general,filegroups/scripts,filetypes/jsp` | 0 | 0.00% | 100.00% | -100.00% |
-| mirc | `general,filegroups/scripts` | 0 | 0.00% | 100.00% | -100.00% |
-| objective_c | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
-| package-lock.json | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
-| plist | `general,filegroups/config,filetypes/plist` | 0 | 0.00% | 100.00% | -100.00% |
-| postscript | `general,filegroups/documents` | 0 | 0.00% | 100.00% | -100.00% |
-| reg | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
-| rpa | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
-| shellcode | `general,filegroups/machine_code` | 0 | 0.00% | 100.00% | -100.00% |
-| swift | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
-| systemd_service | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
-| vhd | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
-| wasm | `general,filegroups/bytecode` | 0 | 0.00% | 100.00% | -100.00% |
-| zig | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
-| rar | `general,filegroups/archives` | 0 | 0.00% | 98.91% | -98.91% |
-| rtf | `general,filegroups/documents,filetypes/rtf` | 0 | 0.00% | 98.41% | -98.41% |
-| ooxml | `general,filegroups/documents,filetypes/ooxml` | 0 | 0.00% | 98.34% | -98.34% |
-| kotlin | `general,filegroups/source,filetypes/kotlin` | 0 | 0.00% | 97.57% | -97.57% |
-| gem | `general,filegroups/archives,filetypes/gem` | 0 | 0.00% | 97.44% | -97.44% |
-| chm | `general,filegroups/archives,filetypes/chm` | 0 | 0.00% | 97.22% | -97.22% |
-| java_class | `general,filegroups/bytecode,filetypes/java_class` | 0 | 0.00% | 97.03% | -97.03% |
-| static-lib | `general,filegroups/native,filetypes/static-lib` | 0 | 0.00% | 97.01% | -97.01% |
-| ne | `general,filegroups/native` | 0 | 0.00% | 96.61% | -96.61% |
-| lnk | `general,filegroups/config,filetypes/lnk` | 0 | 0.00% | 96.33% | -96.33% |
-| json | `general,filegroups/config,filetypes/json` | 0 | 0.00% | 95.86% | -95.86% |
-| ruby | `general,filegroups/scripts,filetypes/ruby` | 0 | 0.00% | 94.51% | -94.51% |
-| 7z | `general,filegroups/archives,filetypes/7z` | 0 | 0.00% | 94.49% | -94.49% |
-| java | `general,filegroups/source,filetypes/java` | 0 | 0.00% | 94.40% | -94.40% |
-| ico | `general,filegroups/images,filetypes/ico` | 0 | 0.00% | 92.31% | -92.31% |
-| dex | `general,filegroups/bytecode,filetypes/dex` | 0 | 0.00% | 91.89% | -91.89% |
-| xz | `general` | 0 | 0.00% | 91.67% | -91.67% |
-| perl | `general,filegroups/scripts,filetypes/perl` | 0 | 0.00% | 89.80% | -89.80% |
-| shell | `general,filegroups/scripts,filetypes/shell` | 0 | 0.00% | 89.35% | -89.35% |
-| macho | `general,filegroups/native,filetypes/macho` | 0 | 0.00% | 89.24% | -89.24% |
-| pkg_info | `general,filegroups/config,filetypes/pkg_info` | 0 | 0.00% | 89.00% | -89.00% |
-| msi | `general,filegroups/archives,filetypes/msi` | 0 | 0.00% | 86.70% | -86.70% |
-| iso | `general,filegroups/archives` | 0 | 0.00% | 86.67% | -86.67% |
-| python_sdist | `general,filegroups/archives,filetypes/python_sdist` | 0 | 0.00% | 85.93% | -85.93% |
-| asar | `general,filegroups/archives,filetypes/asar` | 0 | 0.00% | 85.71% | -85.71% |
-| vbs | `general,filegroups/scripts,filetypes/vbs` | 0 | 6.63% | 89.05% | -82.42% |
-| data | `general,filegroups/data,filegroups/data_recovery` | 0 | 0.00% | 81.29% | -81.29% |
-| html | `general,filegroups/documents,filetypes/html` | 0 | 0.00% | 78.39% | -78.39% |
-| package.json | `general,filegroups/config,filetypes/package.json` | 0 | 0.00% | 76.78% | -76.78% |
-| pe | `general,filegroups/native,filetypes/pe` | 0 | 0.85% | 76.99% | -76.13% |
-| apk_alpine | `general,filegroups/archives` | 0 | 0.00% | 75.00% | -75.00% |
-| chrome_manifest | `general,filegroups/config` | 0 | 0.00% | 75.00% | -75.00% |
-| nupkg | `general,filegroups/archives,filetypes/nupkg` | 0 | 6.25% | 81.25% | -75.00% |
-| pkg_macos | `general,filegroups/archives` | 0 | 0.00% | 75.00% | -75.00% |
-| jar | `general,filegroups/archives,filetypes/jar` | 0 | 0.00% | 74.53% | -74.53% |
-| dos_com | `general,filegroups/machine_code,filetypes/dos_com` | 0 | 0.00% | 73.29% | -73.29% |
-| gif | `general,filegroups/images,filetypes/gif` | 0 | 0.00% | 71.43% | -71.43% |
-| png | `general,filegroups/images,filetypes/png` | 0 | 4.62% | 74.42% | -69.81% |
-| github_actions | `general,filegroups/config,filetypes/github_actions` | 0 | 0.00% | 66.67% | -66.67% |
-| ole_doc | `general,filegroups/documents,filetypes/ole_doc` | 0 | 31.29% | 97.48% | -66.18% |
-| powershell | `general,filegroups/scripts,filetypes/powershell` | 0 | 20.88% | 83.06% | -62.18% |
-| csharp | `general,filegroups/source,filetypes/csharp` | 0 | 0.00% | 54.55% | -54.55% |
-| npm | `general,filegroups/archives,filetypes/npm` | 0 | 0.00% | 53.00% | -53.00% |
-| python_bytecode | `general,filegroups/bytecode,filetypes/python_bytecode` | 0 | 20.86% | 73.80% | -52.94% |
-| javascript | `general,filegroups/scripts,filetypes/javascript` | 0 | 0.06% | 51.67% | -51.61% |
-| xml | `general,filegroups/config,filetypes/xml` | 0 | 0.00% | 51.44% | -51.44% |
-| php | `general,filegroups/scripts,filetypes/php` | 0 | 0.00% | 51.19% | -51.19% |
-| tar | `general,filegroups/archives,filetypes/tar` | 0 | 0.00% | 50.56% | -50.56% |
-| svg | `general,filegroups/images` | 0 | 0.00% | 50.00% | -50.00% |
-| webp | `general,filegroups/images` | 0 | 0.00% | 50.00% | -50.00% |
-| gz | `general` | 0 | 0.00% | 49.86% | -49.86% |
-| vsix | `general,filegroups/archives,filetypes/vsix` | 0 | 42.42% | 90.91% | -48.48% |
-| jpeg | `general,filegroups/images,filetypes/jpeg` | 0 | 0.00% | 42.02% | -42.02% |
-| crate | `general,filegroups/archives,filetypes/crate` | 0 | 41.18% | 82.35% | -41.18% |
-| deb | `general,filegroups/archives,filetypes/deb` | 0 | 0.00% | 40.00% | -40.00% |
-| makefile | `general,filegroups/build,filetypes/makefile` | 0 | 30.30% | 69.70% | -39.39% |
-| c | `general,filegroups/source,filetypes/c` | 0 | 0.16% | 37.55% | -37.39% |
-| whl | `general,filegroups/archives,filetypes/whl` | 0 | 0.00% | 37.32% | -37.32% |
-| crx | `general,filegroups/archives,filetypes/crx` | 0 | 0.00% | 36.21% | -36.21% |
-| go_module | `general,filegroups/archives,filetypes/go_module` | 0 | 0.00% | 33.94% | -33.94% |
-| groovy | `general,filegroups/source,filetypes/groovy` | 0 | 44.44% | 77.78% | -33.33% |
-| yaml | `general,filegroups/config,filetypes/yaml` | 0 | 0.00% | 33.33% | -33.33% |
-| apk_android | `general,filegroups/archives,filetypes/apk_android` | 0 | 0.00% | 32.05% | -32.05% |
-| text | `general,filegroups/text,filetypes/text` | 0 | 0.62% | 31.87% | -31.25% |
-| python | `general,filegroups/scripts,filetypes/python` | 0 | 5.15% | 35.98% | -30.83% |
-| xpi | `general,filegroups/archives,filetypes/xpi` | 0 | 69.23% | 100.00% | -30.77% |
-| pdf | `general,filegroups/documents,filetypes/pdf` | 0 | 68.52% | 99.00% | -30.48% |
-| zip | `general,filegroups/archives,filetypes/zip` | 0 | 0.00% | 26.01% | -26.01% |
-| rust | `general,filegroups/source,filetypes/rust` | 0 | 0.00% | 24.00% | -24.00% |
-| go | `general,filegroups/source,filetypes/go` | 0 | 0.00% | 21.84% | -21.84% |
-| markdown | `general,filegroups/documents,filetypes/markdown` | 0 | 0.00% | 18.18% | -18.18% |
-| bmp | `general,filegroups/images,filetypes/bmp` | 0 | 81.82% | 100.00% | -18.18% |
-| dmg | `general,filegroups/archives,filetypes/dmg` | 0 | 74.36% | 92.31% | -17.95% |
-| elf | `general,filegroups/native,filetypes/elf` | 0 | 89.77% | 98.81% | -9.04% |
-| batch | `general,filegroups/scripts,filetypes/batch` | 0 | 90.32% | 98.87% | -8.55% |
-| applescript | `general,filegroups/scripts,filetypes/applescript` | 0 | 95.45% | 100.00% | -4.55% |
-| unknown | `general` | 0 | 0.00% | 3.65% | -3.65% |
-| aiff | `general,filegroups/audio` | 0 | — | — | — |
-| avif | `general,filegroups/images` | 0 | — | — | — |
-| beam | `general,filegroups/bytecode` | 0 | — | — | — |
-| cargo.lock | `general,filegroups/config` | 0 | — | — | — |
-| cargo.toml | `general,filegroups/config` | 0 | — | — | — |
-| certificate_signature | `general` | 0 | — | — | — |
-| clojure | `general,filegroups/source` | 0 | — | — | — |
-| cmake | `general,filegroups/build` | 0 | — | — | — |
-| composer | `general,filegroups/archives,filetypes/composer` | 0 | 100.00% | 100.00% | 0.00% |
-| composer.json | `general,filegroups/config` | 0 | — | — | — |
-| composer.lock | `general,filegroups/config` | 0 | — | — | — |
-| conda | `general,filegroups/archives` | 0 | — | — | — |
-| cran | `general,filegroups/archives` | 0 | — | — | — |
-| dockerfile | `general,filegroups/build` | 0 | — | — | — |
-| egg | `general,filegroups/archives` | 0 | — | — | — |
-| elixir | `general,filegroups/source` | 0 | — | — | — |
-| flatpak | `general,filegroups/archives` | 0 | — | — | — |
-| font | `general` | 0 | 0.00% | 0.00% | 0.00% |
-| gemfile.lock | `general,filegroups/config` | 0 | — | — | — |
-| gentoo_binpkg | `general,filegroups/archives` | 0 | — | — | — |
-| go.mod | `general,filegroups/config` | 0 | 0.00% | 0.00% | 0.00% |
-| go.sum | `general,filegroups/config` | 0 | — | — | — |
-| hackage | `general,filegroups/archives` | 0 | — | — | — |
-| hex | `general,filegroups/archives` | 0 | — | — | — |
-| ics | `general` | 0 | — | — | — |
-| image4_trustcache | `general` | 0 | — | — | — |
-| ipa | `general,filegroups/archives` | 0 | — | — | — |
-| ircii | `general,filegroups/scripts` | 0 | — | — | — |
-| lua | `general,filegroups/scripts,filetypes/lua` | 0 | 90.32% | 90.32% | 0.00% |
-| lzma | `general` | 0 | — | — | — |
-| mp3 | `general,filegroups/audio,filetypes/mp3` | 0 | 100.00% | 100.00% | 0.00% |
-| mp4 | `general` | 0 | — | — | — |
-| nib | `general,filegroups/config` | 0 | — | — | — |
-| nrbf | `general` | 0 | 0.00% | 0.00% | 0.00% |
-| oci_image | `general,filegroups/archives` | 0 | — | — | — |
-| odf | `general,filegroups/documents` | 0 | — | — | — |
-| pbxproj | `general,filegroups/build` | 0 | — | — | — |
-| pgp_signature | `general` | 0 | — | — | — |
-| phar | `general,filegroups/archives` | 0 | — | — | — |
-| pickle | `general` | 0 | — | — | — |
-| pipfile.lock | `general,filegroups/config` | 0 | — | — | — |
-| pkg_arch | `general,filegroups/archives` | 0 | — | — | — |
-| pkg_freebsd | `general,filegroups/archives` | 0 | — | — | — |
-| pnpm-lock.yaml | `general,filegroups/config` | 0 | — | — | — |
-| poetry.lock | `general,filegroups/config` | 0 | — | — | — |
-| pub | `general,filegroups/archives` | 0 | — | — | — |
-| pyproject.toml | `general,filegroups/config,filetypes/pyproject.toml` | 0 | 90.00% | 90.00% | 0.00% |
-| registry | `general,filegroups/config` | 0 | — | — | — |
-| requirements.txt | `general,filegroups/config` | 0 | — | — | — |
-| rpm | `general,filegroups/archives` | 0 | — | — | — |
-| scala | `general,filegroups/source` | 0 | — | — | — |
-| snap | `general,filegroups/archives` | 0 | — | — | — |
-| squashfs | `general,filegroups/archives` | 0 | — | — | — |
-| src_info | `general,filegroups/config` | 0 | — | — | — |
-| static_lib | `general` | 0 | — | — | — |
-| tex | `general,filegroups/documents` | 0 | — | — | — |
-| tiff | `general,filegroups/images` | 0 | — | — | — |
-| vcf | `general` | 0 | — | — | — |
-| vsix_manifest | `general,filegroups/config` | 0 | — | — | — |
-| wav | `general,filegroups/audio` | 0 | — | — | — |
-| yara | `general,filegroups/config` | 0 | — | — | — |
-| yarn.lock | `general,filegroups/config` | 0 | — | — | — |
-| zlib | `general` | 0 | — | — | — |
-| zst | `general` | 0 | — | — | — |
-
 ## Deployed OR-rule at L40 hostile
 
 Per filetype, the OR-rule operating point and the gap to the best single route's recall at the SAME FP count.
@@ -2519,6 +2175,178 @@ Per filetype, the OR-rule operating point and the gap to the best single route's
 | batch | `general,filegroups/scripts,filetypes/batch` | 0 | 90.73% | 98.87% | -8.15% |
 | dmg | `general,filegroups/archives,filetypes/dmg` | 0 | 84.62% | 92.31% | -7.69% |
 | elf | `general,filegroups/native,filetypes/elf` | 0 | 93.49% | 98.81% | -5.32% |
+| unknown | `general` | 0 | 0.00% | 3.65% | -3.65% |
+| aiff | `general,filegroups/audio` | 0 | — | — | — |
+| applescript | `general,filegroups/scripts,filetypes/applescript` | 0 | 100.00% | 100.00% | 0.00% |
+| avif | `general,filegroups/images` | 0 | — | — | — |
+| beam | `general,filegroups/bytecode` | 0 | — | — | — |
+| cargo.lock | `general,filegroups/config` | 0 | — | — | — |
+| cargo.toml | `general,filegroups/config` | 0 | — | — | — |
+| certificate_signature | `general` | 0 | — | — | — |
+| clojure | `general,filegroups/source` | 0 | — | — | — |
+| cmake | `general,filegroups/build` | 0 | — | — | — |
+| composer | `general,filegroups/archives,filetypes/composer` | 0 | 100.00% | 100.00% | 0.00% |
+| composer.json | `general,filegroups/config` | 0 | — | — | — |
+| composer.lock | `general,filegroups/config` | 0 | — | — | — |
+| conda | `general,filegroups/archives` | 0 | — | — | — |
+| cran | `general,filegroups/archives` | 0 | — | — | — |
+| dockerfile | `general,filegroups/build` | 0 | — | — | — |
+| egg | `general,filegroups/archives` | 0 | — | — | — |
+| elixir | `general,filegroups/source` | 0 | — | — | — |
+| flatpak | `general,filegroups/archives` | 0 | — | — | — |
+| font | `general` | 0 | 0.00% | 0.00% | 0.00% |
+| gemfile.lock | `general,filegroups/config` | 0 | — | — | — |
+| gentoo_binpkg | `general,filegroups/archives` | 0 | — | — | — |
+| go.mod | `general,filegroups/config` | 0 | 0.00% | 0.00% | 0.00% |
+| go.sum | `general,filegroups/config` | 0 | — | — | — |
+| hackage | `general,filegroups/archives` | 0 | — | — | — |
+| hex | `general,filegroups/archives` | 0 | — | — | — |
+| ics | `general` | 0 | — | — | — |
+| image4_trustcache | `general` | 0 | — | — | — |
+| ipa | `general,filegroups/archives` | 0 | — | — | — |
+| ircii | `general,filegroups/scripts` | 0 | — | — | — |
+| lua | `general,filegroups/scripts,filetypes/lua` | 0 | 90.32% | 90.32% | 0.00% |
+| lzma | `general` | 0 | — | — | — |
+| mp3 | `general,filegroups/audio,filetypes/mp3` | 0 | 100.00% | 100.00% | 0.00% |
+| mp4 | `general` | 0 | — | — | — |
+| nib | `general,filegroups/config` | 0 | — | — | — |
+| nrbf | `general` | 0 | 0.00% | 0.00% | 0.00% |
+| oci_image | `general,filegroups/archives` | 0 | — | — | — |
+| odf | `general,filegroups/documents` | 0 | — | — | — |
+| pbxproj | `general,filegroups/build` | 0 | — | — | — |
+| pgp_signature | `general` | 0 | — | — | — |
+| phar | `general,filegroups/archives` | 0 | — | — | — |
+| pickle | `general` | 0 | — | — | — |
+| pipfile.lock | `general,filegroups/config` | 0 | — | — | — |
+| pkg_arch | `general,filegroups/archives` | 0 | — | — | — |
+| pkg_freebsd | `general,filegroups/archives` | 0 | — | — | — |
+| pnpm-lock.yaml | `general,filegroups/config` | 0 | — | — | — |
+| poetry.lock | `general,filegroups/config` | 0 | — | — | — |
+| pub | `general,filegroups/archives` | 0 | — | — | — |
+| pyproject.toml | `general,filegroups/config,filetypes/pyproject.toml` | 0 | 90.00% | 90.00% | 0.00% |
+| registry | `general,filegroups/config` | 0 | — | — | — |
+| requirements.txt | `general,filegroups/config` | 0 | — | — | — |
+| rpm | `general,filegroups/archives` | 0 | — | — | — |
+| scala | `general,filegroups/source` | 0 | — | — | — |
+| snap | `general,filegroups/archives` | 0 | — | — | — |
+| squashfs | `general,filegroups/archives` | 0 | — | — | — |
+| src_info | `general,filegroups/config` | 0 | — | — | — |
+| static_lib | `general` | 0 | — | — | — |
+| tex | `general,filegroups/documents` | 0 | — | — | — |
+| tiff | `general,filegroups/images` | 0 | — | — | — |
+| vcf | `general` | 0 | — | — | — |
+| vsix_manifest | `general,filegroups/config` | 0 | — | — | — |
+| wav | `general,filegroups/audio` | 0 | — | — | — |
+| yara | `general,filegroups/config` | 0 | — | — | — |
+| yarn.lock | `general,filegroups/config` | 0 | — | — | — |
+| zlib | `general` | 0 | — | — | — |
+| zst | `general` | 0 | — | — | — |
+
+## Deployed OR-rule at L47 hostile
+
+Per filetype, the OR-rule operating point and the gap to the best single route's recall at the SAME FP count.
+
+| Filetype | OR routes | OR FP | OR recall | Best single@OR-FP | Δ |
+| --- | --- | ---: | ---: | --- | ---: |
+| asp | `general,filegroups/scripts,filetypes/asp` | 0 | 0.00% | 100.00% | -100.00% |
+| bz2 | `general` | 0 | 0.00% | 100.00% | -100.00% |
+| cab | `general,filegroups/archives,filetypes/cab` | 0 | 0.00% | 100.00% | -100.00% |
+| cfml | `general,filegroups/scripts` | 0 | 0.00% | 100.00% | -100.00% |
+| cpan | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| cpio | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| deflate | `general` | 0 | 0.00% | 100.00% | -100.00% |
+| desktop_entry | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| gyp | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| jsp | `general,filegroups/scripts,filetypes/jsp` | 0 | 0.00% | 100.00% | -100.00% |
+| mirc | `general,filegroups/scripts` | 0 | 0.00% | 100.00% | -100.00% |
+| objective_c | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
+| package-lock.json | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| plist | `general,filegroups/config,filetypes/plist` | 0 | 0.00% | 100.00% | -100.00% |
+| postscript | `general,filegroups/documents` | 0 | 0.00% | 100.00% | -100.00% |
+| reg | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| rpa | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| shellcode | `general,filegroups/machine_code` | 0 | 0.00% | 100.00% | -100.00% |
+| swift | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
+| systemd_service | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| vhd | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| wasm | `general,filegroups/bytecode` | 0 | 0.00% | 100.00% | -100.00% |
+| zig | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
+| rar | `general,filegroups/archives` | 0 | 0.00% | 98.91% | -98.91% |
+| rtf | `general,filegroups/documents,filetypes/rtf` | 0 | 0.45% | 98.41% | -97.95% |
+| kotlin | `general,filegroups/source,filetypes/kotlin` | 0 | 0.00% | 97.57% | -97.57% |
+| gem | `general,filegroups/archives,filetypes/gem` | 0 | 0.00% | 97.44% | -97.44% |
+| chm | `general,filegroups/archives,filetypes/chm` | 0 | 0.00% | 97.22% | -97.22% |
+| java_class | `general,filegroups/bytecode,filetypes/java_class` | 0 | 0.00% | 97.03% | -97.03% |
+| static-lib | `general,filegroups/native,filetypes/static-lib` | 0 | 0.00% | 97.01% | -97.01% |
+| ne | `general,filegroups/native` | 0 | 0.00% | 96.61% | -96.61% |
+| lnk | `general,filegroups/config,filetypes/lnk` | 0 | 0.00% | 96.33% | -96.33% |
+| json | `general,filegroups/config,filetypes/json` | 0 | 0.00% | 95.86% | -95.86% |
+| ruby | `general,filegroups/scripts,filetypes/ruby` | 0 | 0.00% | 94.51% | -94.51% |
+| 7z | `general,filegroups/archives,filetypes/7z` | 0 | 0.09% | 94.49% | -94.41% |
+| java | `general,filegroups/source,filetypes/java` | 0 | 0.00% | 94.40% | -94.40% |
+| ico | `general,filegroups/images,filetypes/ico` | 0 | 0.00% | 92.31% | -92.31% |
+| dex | `general,filegroups/bytecode,filetypes/dex` | 0 | 0.00% | 91.89% | -91.89% |
+| xz | `general` | 0 | 0.00% | 91.67% | -91.67% |
+| perl | `general,filegroups/scripts,filetypes/perl` | 0 | 0.00% | 89.80% | -89.80% |
+| shell | `general,filegroups/scripts,filetypes/shell` | 0 | 0.00% | 89.35% | -89.35% |
+| macho | `general,filegroups/native,filetypes/macho` | 0 | 0.00% | 89.24% | -89.24% |
+| pkg_info | `general,filegroups/config,filetypes/pkg_info` | 0 | 0.00% | 89.00% | -89.00% |
+| iso | `general,filegroups/archives` | 0 | 0.00% | 86.67% | -86.67% |
+| python_sdist | `general,filegroups/archives,filetypes/python_sdist` | 0 | 0.00% | 85.93% | -85.93% |
+| asar | `general,filegroups/archives,filetypes/asar` | 0 | 0.00% | 85.71% | -85.71% |
+| msi | `general,filegroups/archives,filetypes/msi` | 0 | 1.20% | 86.70% | -85.50% |
+| data | `general,filegroups/data,filegroups/data_recovery` | 0 | 0.00% | 81.29% | -81.29% |
+| package.json | `general,filegroups/config,filetypes/package.json` | 0 | 0.07% | 76.78% | -76.71% |
+| html | `general,filegroups/documents,filetypes/html` | 0 | 3.32% | 78.39% | -75.07% |
+| apk_alpine | `general,filegroups/archives` | 0 | 0.00% | 75.00% | -75.00% |
+| chrome_manifest | `general,filegroups/config` | 0 | 0.00% | 75.00% | -75.00% |
+| pkg_macos | `general,filegroups/archives` | 0 | 0.00% | 75.00% | -75.00% |
+| ooxml | `general,filegroups/documents,filetypes/ooxml` | 0 | 27.29% | 98.34% | -71.06% |
+| github_actions | `general,filegroups/config,filetypes/github_actions` | 0 | 0.00% | 66.67% | -66.67% |
+| pe | `general,filegroups/native,filetypes/pe` | 0 | 12.29% | 76.99% | -64.69% |
+| png | `general,filegroups/images,filetypes/png` | 0 | 9.90% | 74.42% | -64.52% |
+| jar | `general,filegroups/archives,filetypes/jar` | 0 | 11.79% | 74.53% | -62.74% |
+| nupkg | `general,filegroups/archives,filetypes/nupkg` | 0 | 18.75% | 81.25% | -62.50% |
+| python_bytecode | `general,filegroups/bytecode,filetypes/python_bytecode` | 1 | 22.99% | 79.68% | -56.68% |
+| csharp | `general,filegroups/source,filetypes/csharp` | 0 | 0.00% | 54.55% | -54.55% |
+| npm | `general,filegroups/archives,filetypes/npm` | 0 | 0.00% | 53.00% | -53.00% |
+| xml | `general,filegroups/config,filetypes/xml` | 0 | 0.00% | 51.44% | -51.44% |
+| php | `general,filegroups/scripts,filetypes/php` | 0 | 0.00% | 51.19% | -51.19% |
+| gif | `general,filegroups/images,filetypes/gif` | 0 | 21.43% | 71.43% | -50.00% |
+| svg | `general,filegroups/images` | 0 | 0.00% | 50.00% | -50.00% |
+| webp | `general,filegroups/images` | 0 | 0.00% | 50.00% | -50.00% |
+| gz | `general` | 0 | 0.00% | 49.86% | -49.86% |
+| javascript | `general,filegroups/scripts,filetypes/javascript` | 0 | 8.32% | 51.67% | -43.35% |
+| vbs | `general,filegroups/scripts,filetypes/vbs` | 0 | 46.11% | 89.05% | -42.95% |
+| jpeg | `general,filegroups/images,filetypes/jpeg` | 0 | 0.00% | 42.02% | -42.02% |
+| crate | `general,filegroups/archives,filetypes/crate` | 0 | 41.18% | 82.35% | -41.18% |
+| deb | `general,filegroups/archives,filetypes/deb` | 0 | 0.00% | 40.00% | -40.00% |
+| tar | `general,filegroups/archives,filetypes/tar` | 0 | 12.01% | 50.56% | -38.56% |
+| vsix | `general,filegroups/archives,filetypes/vsix` | 0 | 54.55% | 90.91% | -36.36% |
+| crx | `general,filegroups/archives,filetypes/crx` | 0 | 0.00% | 36.21% | -36.21% |
+| c | `general,filegroups/source,filetypes/c` | 0 | 1.91% | 37.55% | -35.63% |
+| go_module | `general,filegroups/archives,filetypes/go_module` | 0 | 0.00% | 33.94% | -33.94% |
+| whl | `general,filegroups/archives,filetypes/whl` | 0 | 3.44% | 37.32% | -33.88% |
+| groovy | `general,filegroups/source,filetypes/groovy` | 1 | 44.44% | 77.78% | -33.33% |
+| makefile | `general,filegroups/build,filetypes/makefile` | 0 | 36.36% | 69.70% | -33.33% |
+| yaml | `general,filegroups/config,filetypes/yaml` | 0 | 0.00% | 33.33% | -33.33% |
+| text | `general,filegroups/text,filetypes/text` | 0 | 0.92% | 31.87% | -30.95% |
+| apk_android | `general,filegroups/archives,filetypes/apk_android` | 0 | 1.11% | 32.05% | -30.94% |
+| zip | `general,filegroups/archives,filetypes/zip` | 0 | 0.00% | 26.01% | -26.01% |
+| rust | `general,filegroups/source,filetypes/rust` | 0 | 0.00% | 24.00% | -24.00% |
+| ole_doc | `general,filegroups/documents,filetypes/ole_doc` | 0 | 74.37% | 97.48% | -23.11% |
+| fat_boot_sector | `general,filegroups/machine_code` | 0 | 77.78% | 100.00% | -22.22% |
+| go | `general,filegroups/source,filetypes/go` | 0 | 0.00% | 21.84% | -21.84% |
+| powershell | `general,filegroups/scripts,filetypes/powershell` | 0 | 61.48% | 83.06% | -21.58% |
+| python | `general,filegroups/scripts,filetypes/python` | 0 | 17.14% | 35.98% | -18.84% |
+| markdown | `general,filegroups/documents,filetypes/markdown` | 0 | 0.00% | 18.18% | -18.18% |
+| xpi | `general,filegroups/archives,filetypes/xpi` | 0 | 84.62% | 100.00% | -15.38% |
+| dos_com | `general,filegroups/machine_code,filetypes/dos_com` | 0 | 58.90% | 73.29% | -14.39% |
+| pdf | `general,filegroups/documents,filetypes/pdf` | 0 | 88.20% | 99.00% | -10.80% |
+| bmp | `general,filegroups/images,filetypes/bmp` | 0 | 90.91% | 100.00% | -9.09% |
+| dmg | `general,filegroups/archives,filetypes/dmg` | 0 | 84.62% | 92.31% | -7.69% |
+| batch | `general,filegroups/scripts,filetypes/batch` | 0 | 91.27% | 98.87% | -7.60% |
+| elf | `general,filegroups/native,filetypes/elf` | 0 | 94.87% | 98.81% | -3.94% |
 | unknown | `general` | 0 | 0.00% | 3.65% | -3.65% |
 | aiff | `general,filegroups/audio` | 0 | — | — | — |
 | applescript | `general,filegroups/scripts,filetypes/applescript` | 0 | 100.00% | 100.00% | 0.00% |
@@ -2878,178 +2706,6 @@ Per filetype, the OR-rule operating point and the gap to the best single route's
 | composer.lock | `general,filegroups/config` | 0 | — | — | — |
 | conda | `general,filegroups/archives` | 0 | — | — | — |
 | cran | `general,filegroups/archives` | 0 | — | — | — |
-| dockerfile | `general,filegroups/build` | 0 | — | — | — |
-| egg | `general,filegroups/archives` | 0 | — | — | — |
-| elixir | `general,filegroups/source` | 0 | — | — | — |
-| flatpak | `general,filegroups/archives` | 0 | — | — | — |
-| font | `general` | 0 | 0.00% | 0.00% | 0.00% |
-| gemfile.lock | `general,filegroups/config` | 0 | — | — | — |
-| gentoo_binpkg | `general,filegroups/archives` | 0 | — | — | — |
-| go.mod | `general,filegroups/config` | 0 | 0.00% | 0.00% | 0.00% |
-| go.sum | `general,filegroups/config` | 0 | — | — | — |
-| hackage | `general,filegroups/archives` | 0 | — | — | — |
-| hex | `general,filegroups/archives` | 0 | — | — | — |
-| ics | `general` | 0 | — | — | — |
-| image4_trustcache | `general` | 0 | — | — | — |
-| ipa | `general,filegroups/archives` | 0 | — | — | — |
-| ircii | `general,filegroups/scripts` | 0 | — | — | — |
-| lua | `general,filegroups/scripts,filetypes/lua` | 1 | 90.32% | 90.32% | 0.00% |
-| lzma | `general` | 0 | — | — | — |
-| mp3 | `general,filegroups/audio,filetypes/mp3` | 0 | 100.00% | 100.00% | 0.00% |
-| mp4 | `general` | 0 | — | — | — |
-| nib | `general,filegroups/config` | 0 | — | — | — |
-| nrbf | `general` | 0 | 0.00% | 0.00% | 0.00% |
-| oci_image | `general,filegroups/archives` | 0 | — | — | — |
-| odf | `general,filegroups/documents` | 0 | — | — | — |
-| pbxproj | `general,filegroups/build` | 0 | — | — | — |
-| pgp_signature | `general` | 0 | — | — | — |
-| phar | `general,filegroups/archives` | 0 | — | — | — |
-| pickle | `general` | 0 | — | — | — |
-| pipfile.lock | `general,filegroups/config` | 0 | — | — | — |
-| pkg_arch | `general,filegroups/archives` | 0 | — | — | — |
-| pkg_freebsd | `general,filegroups/archives` | 0 | — | — | — |
-| pnpm-lock.yaml | `general,filegroups/config` | 0 | — | — | — |
-| poetry.lock | `general,filegroups/config` | 0 | — | — | — |
-| pub | `general,filegroups/archives` | 0 | — | — | — |
-| pyproject.toml | `general,filegroups/config,filetypes/pyproject.toml` | 0 | 90.00% | 90.00% | 0.00% |
-| registry | `general,filegroups/config` | 0 | — | — | — |
-| requirements.txt | `general,filegroups/config` | 0 | — | — | — |
-| rpm | `general,filegroups/archives` | 0 | — | — | — |
-| scala | `general,filegroups/source` | 0 | — | — | — |
-| snap | `general,filegroups/archives` | 0 | — | — | — |
-| squashfs | `general,filegroups/archives` | 0 | — | — | — |
-| src_info | `general,filegroups/config` | 0 | — | — | — |
-| static_lib | `general` | 0 | — | — | — |
-| tex | `general,filegroups/documents` | 0 | — | — | — |
-| tiff | `general,filegroups/images` | 0 | — | — | — |
-| vcf | `general` | 0 | — | — | — |
-| vsix_manifest | `general,filegroups/config` | 0 | — | — | — |
-| wav | `general,filegroups/audio` | 0 | — | — | — |
-| yara | `general,filegroups/config` | 0 | — | — | — |
-| yarn.lock | `general,filegroups/config` | 0 | — | — | — |
-| zlib | `general` | 0 | — | — | — |
-| zst | `general` | 0 | — | — | — |
-
-## Deployed OR-rule at L63 hostile
-
-Per filetype, the OR-rule operating point and the gap to the best single route's recall at the SAME FP count.
-
-| Filetype | OR routes | OR FP | OR recall | Best single@OR-FP | Δ |
-| --- | --- | ---: | ---: | --- | ---: |
-| asp | `general,filegroups/scripts,filetypes/asp` | 0 | 0.00% | 100.00% | -100.00% |
-| bz2 | `general` | 0 | 0.00% | 100.00% | -100.00% |
-| cab | `general,filegroups/archives,filetypes/cab` | 0 | 0.00% | 100.00% | -100.00% |
-| cfml | `general,filegroups/scripts` | 0 | 0.00% | 100.00% | -100.00% |
-| cpan | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
-| cpio | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
-| deflate | `general` | 0 | 0.00% | 100.00% | -100.00% |
-| desktop_entry | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
-| gyp | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
-| jsp | `general,filegroups/scripts,filetypes/jsp` | 0 | 0.00% | 100.00% | -100.00% |
-| mirc | `general,filegroups/scripts` | 0 | 0.00% | 100.00% | -100.00% |
-| objective_c | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
-| package-lock.json | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
-| plist | `general,filegroups/config,filetypes/plist` | 0 | 0.00% | 100.00% | -100.00% |
-| postscript | `general,filegroups/documents` | 0 | 0.00% | 100.00% | -100.00% |
-| reg | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
-| rpa | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
-| shellcode | `general,filegroups/machine_code` | 0 | 0.00% | 100.00% | -100.00% |
-| swift | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
-| systemd_service | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
-| vhd | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
-| wasm | `general,filegroups/bytecode` | 0 | 0.00% | 100.00% | -100.00% |
-| zig | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
-| rar | `general,filegroups/archives` | 0 | 1.30% | 98.91% | -97.61% |
-| kotlin | `general,filegroups/source,filetypes/kotlin` | 0 | 0.00% | 97.57% | -97.57% |
-| chm | `general,filegroups/archives,filetypes/chm` | 0 | 0.00% | 97.22% | -97.22% |
-| static-lib | `general,filegroups/native,filetypes/static-lib` | 0 | 0.00% | 97.01% | -97.01% |
-| java_class | `general,filegroups/bytecode,filetypes/java_class` | 0 | 0.06% | 97.03% | -96.98% |
-| rtf | `general,filegroups/documents,filetypes/rtf` | 0 | 1.59% | 98.41% | -96.82% |
-| gem | `general,filegroups/archives,filetypes/gem` | 0 | 0.64% | 97.44% | -96.81% |
-| ne | `general,filegroups/native` | 0 | 0.00% | 96.61% | -96.61% |
-| lnk | `general,filegroups/config,filetypes/lnk` | 0 | 0.00% | 96.33% | -96.33% |
-| json | `general,filegroups/config,filetypes/json` | 0 | 0.00% | 95.86% | -95.86% |
-| ruby | `general,filegroups/scripts,filetypes/ruby` | 0 | 0.00% | 94.51% | -94.51% |
-| java | `general,filegroups/source,filetypes/java` | 0 | 0.00% | 94.40% | -94.40% |
-| ico | `general,filegroups/images,filetypes/ico` | 0 | 0.00% | 92.31% | -92.31% |
-| xz | `general` | 0 | 0.00% | 91.67% | -91.67% |
-| 7z | `general,filegroups/archives,filetypes/7z` | 0 | 3.85% | 94.49% | -90.65% |
-| dex | `general,filegroups/bytecode,filetypes/dex` | 0 | 1.35% | 91.89% | -90.54% |
-| perl | `general,filegroups/scripts,filetypes/perl` | 0 | 0.00% | 89.80% | -89.80% |
-| shell | `general,filegroups/scripts,filetypes/shell` | 0 | 0.00% | 89.35% | -89.35% |
-| pkg_info | `general,filegroups/config,filetypes/pkg_info` | 0 | 0.00% | 89.00% | -89.00% |
-| iso | `general,filegroups/archives` | 0 | 0.00% | 86.67% | -86.67% |
-| python_sdist | `general,filegroups/archives,filetypes/python_sdist` | 0 | 0.00% | 85.93% | -85.93% |
-| asar | `general,filegroups/archives,filetypes/asar` | 0 | 0.00% | 85.71% | -85.71% |
-| data | `general,filegroups/data,filegroups/data_recovery` | 0 | 0.00% | 81.29% | -81.29% |
-| msi | `general,filegroups/archives,filetypes/msi` | 0 | 5.53% | 86.70% | -81.17% |
-| apk_alpine | `general,filegroups/archives` | 0 | 0.00% | 75.00% | -75.00% |
-| chrome_manifest | `general,filegroups/config` | 0 | 0.00% | 75.00% | -75.00% |
-| pkg_macos | `general,filegroups/archives` | 0 | 0.00% | 75.00% | -75.00% |
-| macho | `general,filegroups/native,filetypes/macho` | 0 | 19.86% | 89.24% | -69.38% |
-| package.json | `general,filegroups/config,filetypes/package.json` | 0 | 9.39% | 76.78% | -67.39% |
-| github_actions | `general,filegroups/config,filetypes/github_actions` | 0 | 5.56% | 66.67% | -61.11% |
-| png | `general,filegroups/images,filetypes/png` | 0 | 17.79% | 74.42% | -56.63% |
-| pe | `general,filegroups/native,filetypes/pe` | 0 | 22.34% | 76.99% | -54.64% |
-| csharp | `general,filegroups/source,filetypes/csharp` | 0 | 0.00% | 54.55% | -54.55% |
-| npm | `general,filegroups/archives,filetypes/npm` | 0 | 0.00% | 53.00% | -53.00% |
-| python_bytecode | `general,filegroups/bytecode,filetypes/python_bytecode` | 1 | 27.27% | 79.68% | -52.41% |
-| xml | `general,filegroups/config,filetypes/xml` | 0 | 0.00% | 51.44% | -51.44% |
-| php | `general,filegroups/scripts,filetypes/php` | 0 | 0.00% | 51.19% | -51.19% |
-| nupkg | `general,filegroups/archives,filetypes/nupkg` | 0 | 31.25% | 81.25% | -50.00% |
-| svg | `general,filegroups/images` | 0 | 0.00% | 50.00% | -50.00% |
-| webp | `general,filegroups/images` | 0 | 0.00% | 50.00% | -50.00% |
-| gz | `general` | 0 | 0.00% | 49.86% | -49.86% |
-| html | `general,filegroups/documents,filetypes/html` | 0 | 28.60% | 78.39% | -49.78% |
-| jar | `general,filegroups/archives,filetypes/jar` | 0 | 29.06% | 74.53% | -45.47% |
-| gif | `general,filegroups/images,filetypes/gif` | 0 | 28.57% | 71.43% | -42.86% |
-| crate | `general,filegroups/archives,filetypes/crate` | 1 | 47.06% | 88.24% | -41.18% |
-| deb | `general,filegroups/archives,filetypes/deb` | 0 | 0.00% | 40.00% | -40.00% |
-| crx | `general,filegroups/archives,filetypes/crx` | 0 | 0.00% | 36.21% | -36.21% |
-| tar | `general,filegroups/archives,filetypes/tar` | 0 | 16.08% | 50.56% | -34.48% |
-| go_module | `general,filegroups/archives,filetypes/go_module` | 0 | 0.00% | 33.94% | -33.94% |
-| groovy | `general,filegroups/source,filetypes/groovy` | 1 | 44.44% | 77.78% | -33.33% |
-| yaml | `general,filegroups/config,filetypes/yaml` | 0 | 0.00% | 33.33% | -33.33% |
-| c | `general,filegroups/source,filetypes/c` | 0 | 4.67% | 37.55% | -32.87% |
-| javascript | `general,filegroups/scripts,filetypes/javascript` | 0 | 19.38% | 51.67% | -32.30% |
-| ooxml | `general,filegroups/documents,filetypes/ooxml` | 0 | 68.51% | 98.34% | -29.83% |
-| text | `general,filegroups/text,filetypes/text` | 0 | 2.16% | 31.87% | -29.72% |
-| whl | `general,filegroups/archives,filetypes/whl` | 0 | 9.17% | 37.32% | -28.15% |
-| vbs | `general,filegroups/scripts,filetypes/vbs` | 0 | 61.47% | 89.05% | -27.58% |
-| makefile | `general,filegroups/build,filetypes/makefile` | 0 | 42.42% | 69.70% | -27.27% |
-| vsix | `general,filegroups/archives,filetypes/vsix` | 0 | 63.64% | 90.91% | -27.27% |
-| zip | `general,filegroups/archives,filetypes/zip` | 0 | 0.38% | 26.01% | -25.63% |
-| rust | `general,filegroups/source,filetypes/rust` | 0 | 0.00% | 24.00% | -24.00% |
-| fat_boot_sector | `general,filegroups/machine_code` | 0 | 77.78% | 100.00% | -22.22% |
-| jpeg | `general,filegroups/images,filetypes/jpeg` | 0 | 20.17% | 42.02% | -21.85% |
-| go | `general,filegroups/source,filetypes/go` | 0 | 0.52% | 21.84% | -21.32% |
-| markdown | `general,filegroups/documents,filetypes/markdown` | 0 | 0.00% | 18.18% | -18.18% |
-| xpi | `general,filegroups/archives,filetypes/xpi` | 0 | 84.62% | 100.00% | -15.38% |
-| python | `general,filegroups/scripts,filetypes/python` | 0 | 22.16% | 35.98% | -13.82% |
-| powershell | `general,filegroups/scripts,filetypes/powershell` | 0 | 69.26% | 83.06% | -13.81% |
-| ole_doc | `general,filegroups/documents,filetypes/ole_doc` | 0 | 84.53% | 97.48% | -12.94% |
-| dos_com | `general,filegroups/machine_code,filetypes/dos_com` | 0 | 65.42% | 73.29% | -7.87% |
-| apk_android | `general,filegroups/archives,filetypes/apk_android` | 0 | 24.26% | 32.05% | -7.80% |
-| pdf | `general,filegroups/documents,filetypes/pdf` | 0 | 93.65% | 99.00% | -5.35% |
-| batch | `general,filegroups/scripts,filetypes/batch` | 0 | 95.03% | 98.87% | -3.84% |
-| unknown | `general` | 0 | 0.00% | 3.65% | -3.65% |
-| elf | `general,filegroups/native,filetypes/elf` | 0 | 96.53% | 98.81% | -2.28% |
-| aiff | `general,filegroups/audio` | 0 | — | — | — |
-| applescript | `general,filegroups/scripts,filetypes/applescript` | 0 | 100.00% | 100.00% | 0.00% |
-| avif | `general,filegroups/images` | 0 | — | — | — |
-| beam | `general,filegroups/bytecode` | 0 | — | — | — |
-| bmp | `general,filegroups/images,filetypes/bmp` | 0 | 100.00% | 100.00% | 0.00% |
-| cargo.lock | `general,filegroups/config` | 0 | — | — | — |
-| cargo.toml | `general,filegroups/config` | 0 | — | — | — |
-| certificate_signature | `general` | 0 | — | — | — |
-| clojure | `general,filegroups/source` | 0 | — | — | — |
-| cmake | `general,filegroups/build` | 0 | — | — | — |
-| composer | `general,filegroups/archives,filetypes/composer` | 0 | 100.00% | 100.00% | 0.00% |
-| composer.json | `general,filegroups/config` | 0 | — | — | — |
-| composer.lock | `general,filegroups/config` | 0 | — | — | — |
-| conda | `general,filegroups/archives` | 0 | — | — | — |
-| cran | `general,filegroups/archives` | 0 | — | — | — |
-| dmg | `general,filegroups/archives,filetypes/dmg` | 0 | 92.31% | 92.31% | 0.00% |
 | dockerfile | `general,filegroups/build` | 0 | — | — | — |
 | egg | `general,filegroups/archives` | 0 | — | — | — |
 | elixir | `general,filegroups/source` | 0 | — | — | — |
@@ -3549,6 +3205,178 @@ Per filetype, the OR-rule operating point and the gap to the best single route's
 | batch | `general,filegroups/scripts,filetypes/batch` | 0 | 96.09% | 98.87% | -2.78% |
 | elf | `general,filegroups/native,filetypes/elf` | 0 | 97.53% | 98.81% | -1.28% |
 | apk_android | `general,filegroups/archives,filetypes/apk_android` | 0 | 31.44% | 32.05% | -0.62% |
+| aiff | `general,filegroups/audio` | 0 | — | — | — |
+| applescript | `general,filegroups/scripts,filetypes/applescript` | 0 | 100.00% | 100.00% | 0.00% |
+| avif | `general,filegroups/images` | 0 | — | — | — |
+| beam | `general,filegroups/bytecode` | 0 | — | — | — |
+| bmp | `general,filegroups/images,filetypes/bmp` | 0 | 100.00% | 100.00% | 0.00% |
+| cargo.lock | `general,filegroups/config` | 0 | — | — | — |
+| cargo.toml | `general,filegroups/config` | 0 | — | — | — |
+| certificate_signature | `general` | 0 | — | — | — |
+| clojure | `general,filegroups/source` | 0 | — | — | — |
+| cmake | `general,filegroups/build` | 0 | — | — | — |
+| composer | `general,filegroups/archives,filetypes/composer` | 0 | 100.00% | 100.00% | 0.00% |
+| composer.json | `general,filegroups/config` | 0 | — | — | — |
+| composer.lock | `general,filegroups/config` | 0 | — | — | — |
+| conda | `general,filegroups/archives` | 0 | — | — | — |
+| cran | `general,filegroups/archives` | 0 | — | — | — |
+| dmg | `general,filegroups/archives,filetypes/dmg` | 0 | 92.31% | 92.31% | 0.00% |
+| dockerfile | `general,filegroups/build` | 0 | — | — | — |
+| egg | `general,filegroups/archives` | 0 | — | — | — |
+| elixir | `general,filegroups/source` | 0 | — | — | — |
+| flatpak | `general,filegroups/archives` | 0 | — | — | — |
+| font | `general` | 0 | 0.00% | 0.00% | 0.00% |
+| gemfile.lock | `general,filegroups/config` | 0 | — | — | — |
+| gentoo_binpkg | `general,filegroups/archives` | 0 | — | — | — |
+| go.mod | `general,filegroups/config` | 0 | 0.00% | 0.00% | 0.00% |
+| go.sum | `general,filegroups/config` | 0 | — | — | — |
+| hackage | `general,filegroups/archives` | 0 | — | — | — |
+| hex | `general,filegroups/archives` | 0 | — | — | — |
+| ico | `general,filegroups/images,filetypes/ico` | 0 | 92.31% | 92.31% | 0.00% |
+| ics | `general` | 0 | — | — | — |
+| image4_trustcache | `general` | 0 | — | — | — |
+| ipa | `general,filegroups/archives` | 0 | — | — | — |
+| ircii | `general,filegroups/scripts` | 0 | — | — | — |
+| lua | `general,filegroups/scripts,filetypes/lua` | 1 | 90.32% | 90.32% | 0.00% |
+| lzma | `general` | 0 | — | — | — |
+| mp3 | `general,filegroups/audio,filetypes/mp3` | 0 | 100.00% | 100.00% | 0.00% |
+| mp4 | `general` | 0 | — | — | — |
+| nib | `general,filegroups/config` | 0 | — | — | — |
+| nrbf | `general` | 0 | 0.00% | 0.00% | 0.00% |
+| oci_image | `general,filegroups/archives` | 0 | — | — | — |
+| odf | `general,filegroups/documents` | 0 | — | — | — |
+| pbxproj | `general,filegroups/build` | 0 | — | — | — |
+| pgp_signature | `general` | 0 | — | — | — |
+| phar | `general,filegroups/archives` | 0 | — | — | — |
+| pickle | `general` | 0 | — | — | — |
+| pipfile.lock | `general,filegroups/config` | 0 | — | — | — |
+| pkg_arch | `general,filegroups/archives` | 0 | — | — | — |
+| pkg_freebsd | `general,filegroups/archives` | 0 | — | — | — |
+| pnpm-lock.yaml | `general,filegroups/config` | 0 | — | — | — |
+| poetry.lock | `general,filegroups/config` | 0 | — | — | — |
+| pub | `general,filegroups/archives` | 0 | — | — | — |
+| pyproject.toml | `general,filegroups/config,filetypes/pyproject.toml` | 0 | 90.00% | 90.00% | 0.00% |
+| registry | `general,filegroups/config` | 0 | — | — | — |
+| requirements.txt | `general,filegroups/config` | 0 | — | — | — |
+| rpm | `general,filegroups/archives` | 0 | — | — | — |
+| scala | `general,filegroups/source` | 0 | — | — | — |
+| snap | `general,filegroups/archives` | 0 | — | — | — |
+| squashfs | `general,filegroups/archives` | 0 | — | — | — |
+| src_info | `general,filegroups/config` | 0 | — | — | — |
+| static_lib | `general` | 0 | — | — | — |
+| tex | `general,filegroups/documents` | 0 | — | — | — |
+| tiff | `general,filegroups/images` | 0 | — | — | — |
+| vcf | `general` | 0 | — | — | — |
+| vsix_manifest | `general,filegroups/config` | 0 | — | — | — |
+| wav | `general,filegroups/audio` | 0 | — | — | — |
+| yara | `general,filegroups/config` | 0 | — | — | — |
+| yarn.lock | `general,filegroups/config` | 0 | — | — | — |
+| zlib | `general` | 0 | — | — | — |
+| zst | `general` | 0 | — | — | — |
+
+## Deployed OR-rule at L94 hostile
+
+Per filetype, the OR-rule operating point and the gap to the best single route's recall at the SAME FP count.
+
+| Filetype | OR routes | OR FP | OR recall | Best single@OR-FP | Δ |
+| --- | --- | ---: | ---: | --- | ---: |
+| asp | `general,filegroups/scripts,filetypes/asp` | 0 | 0.00% | 100.00% | -100.00% |
+| bz2 | `general` | 0 | 0.00% | 100.00% | -100.00% |
+| cab | `general,filegroups/archives,filetypes/cab` | 0 | 0.00% | 100.00% | -100.00% |
+| cfml | `general,filegroups/scripts` | 0 | 0.00% | 100.00% | -100.00% |
+| cpan | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| cpio | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| deflate | `general` | 0 | 0.00% | 100.00% | -100.00% |
+| desktop_entry | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| gyp | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| jsp | `general,filegroups/scripts,filetypes/jsp` | 0 | 0.00% | 100.00% | -100.00% |
+| mirc | `general,filegroups/scripts` | 0 | 0.00% | 100.00% | -100.00% |
+| objective_c | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
+| package-lock.json | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| postscript | `general,filegroups/documents` | 0 | 0.00% | 100.00% | -100.00% |
+| reg | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| rpa | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| swift | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
+| systemd_service | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| vhd | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| wasm | `general,filegroups/bytecode` | 0 | 0.00% | 100.00% | -100.00% |
+| zig | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
+| chm | `general,filegroups/archives,filetypes/chm` | 0 | 0.00% | 97.22% | -97.22% |
+| ne | `general,filegroups/native` | 0 | 0.00% | 96.61% | -96.61% |
+| json | `general,filegroups/config,filetypes/json` | 0 | 0.00% | 95.86% | -95.86% |
+| static-lib | `general,filegroups/native,filetypes/static-lib` | 0 | 1.49% | 97.01% | -95.52% |
+| java_class | `general,filegroups/bytecode,filetypes/java_class` | 0 | 2.49% | 97.03% | -94.54% |
+| ruby | `general,filegroups/scripts,filetypes/ruby` | 0 | 0.00% | 94.51% | -94.51% |
+| lnk | `general,filegroups/config,filetypes/lnk` | 0 | 4.37% | 96.33% | -91.96% |
+| xz | `general` | 0 | 0.00% | 91.67% | -91.67% |
+| shellcode | `general,filegroups/machine_code` | 0 | 8.82% | 100.00% | -91.18% |
+| shell | `general,filegroups/scripts,filetypes/shell` | 0 | 0.00% | 89.35% | -89.35% |
+| pkg_info | `general,filegroups/config,filetypes/pkg_info` | 0 | 0.00% | 89.00% | -89.00% |
+| rtf | `general,filegroups/documents,filetypes/rtf` | 0 | 11.70% | 98.41% | -86.70% |
+| iso | `general,filegroups/archives` | 0 | 0.10% | 86.67% | -86.57% |
+| asar | `general,filegroups/archives,filetypes/asar` | 0 | 0.00% | 85.71% | -85.71% |
+| rar | `general,filegroups/archives` | 0 | 15.27% | 98.91% | -83.64% |
+| 7z | `general,filegroups/archives,filetypes/7z` | 0 | 14.16% | 94.49% | -80.33% |
+| python_sdist | `general,filegroups/archives,filetypes/python_sdist` | 0 | 8.87% | 85.93% | -77.06% |
+| apk_alpine | `general,filegroups/archives` | 0 | 0.00% | 75.00% | -75.00% |
+| chrome_manifest | `general,filegroups/config` | 0 | 0.00% | 75.00% | -75.00% |
+| pkg_macos | `general,filegroups/archives` | 0 | 0.00% | 75.00% | -75.00% |
+| kotlin | `general,filegroups/source,filetypes/kotlin` | 0 | 23.76% | 97.57% | -73.82% |
+| perl | `general,filegroups/scripts,filetypes/perl` | 0 | 18.37% | 89.80% | -71.43% |
+| msi | `general,filegroups/archives,filetypes/msi` | 0 | 21.08% | 86.70% | -65.62% |
+| macho | `general,filegroups/native,filetypes/macho` | 0 | 31.03% | 89.24% | -58.21% |
+| java | `general,filegroups/source,filetypes/java` | 0 | 36.53% | 94.40% | -57.87% |
+| dex | `general,filegroups/bytecode,filetypes/dex` | 0 | 36.49% | 91.89% | -55.41% |
+| csharp | `general,filegroups/source,filetypes/csharp` | 0 | 0.00% | 54.55% | -54.55% |
+| npm | `general,filegroups/archives,filetypes/npm` | 0 | 1.79% | 53.00% | -51.20% |
+| php | `general,filegroups/scripts,filetypes/php` | 0 | 0.00% | 51.19% | -51.19% |
+| github_actions | `general,filegroups/config,filetypes/github_actions` | 0 | 16.67% | 66.67% | -50.00% |
+| plist | `general,filegroups/config,filetypes/plist` | 0 | 50.00% | 100.00% | -50.00% |
+| svg | `general,filegroups/images` | 0 | 0.00% | 50.00% | -50.00% |
+| webp | `general,filegroups/images` | 0 | 0.00% | 50.00% | -50.00% |
+| gz | `general` | 0 | 0.00% | 49.86% | -49.86% |
+| python_bytecode | `general,filegroups/bytecode,filetypes/python_bytecode` | 1 | 30.48% | 79.68% | -49.20% |
+| xml | `general,filegroups/config,filetypes/xml` | 0 | 2.56% | 51.44% | -48.88% |
+| data | `general,filegroups/data,filegroups/data_recovery` | 0 | 35.70% | 81.29% | -45.59% |
+| gif | `general,filegroups/images,filetypes/gif` | 0 | 28.57% | 71.43% | -42.86% |
+| crate | `general,filegroups/archives,filetypes/crate` | 1 | 47.06% | 88.24% | -41.18% |
+| pe | `general,filegroups/native,filetypes/pe` | 0 | 36.78% | 76.99% | -40.20% |
+| png | `general,filegroups/images,filetypes/png` | 0 | 34.90% | 74.42% | -39.52% |
+| crx | `general,filegroups/archives,filetypes/crx` | 0 | 0.00% | 36.21% | -36.21% |
+| package.json | `general,filegroups/config,filetypes/package.json` | 0 | 42.14% | 76.78% | -34.64% |
+| go_module | `general,filegroups/archives,filetypes/go_module` | 0 | 0.00% | 33.94% | -33.94% |
+| groovy | `general,filegroups/source,filetypes/groovy` | 1 | 44.44% | 77.78% | -33.33% |
+| yaml | `general,filegroups/config,filetypes/yaml` | 0 | 0.00% | 33.33% | -33.33% |
+| nupkg | `general,filegroups/archives,filetypes/nupkg` | 0 | 50.00% | 81.25% | -31.25% |
+| deb | `general,filegroups/archives,filetypes/deb` | 1 | 10.00% | 40.00% | -30.00% |
+| text | `general,filegroups/text,filetypes/text` | 0 | 3.85% | 31.87% | -28.02% |
+| jar | `general,filegroups/archives,filetypes/jar` | 0 | 47.69% | 74.53% | -26.84% |
+| html | `general,filegroups/documents,filetypes/html` | 0 | 51.90% | 78.39% | -26.48% |
+| c | `general,filegroups/source,filetypes/c` | 0 | 11.10% | 37.55% | -26.45% |
+| tar | `general,filegroups/archives,filetypes/tar` | 0 | 24.17% | 50.56% | -26.39% |
+| vsix | `general,filegroups/archives,filetypes/vsix` | 0 | 66.67% | 90.91% | -24.24% |
+| rust | `general,filegroups/source,filetypes/rust` | 0 | 0.00% | 24.00% | -24.00% |
+| gem | `general,filegroups/archives,filetypes/gem` | 0 | 75.08% | 97.44% | -22.36% |
+| fat_boot_sector | `general,filegroups/machine_code` | 0 | 77.78% | 100.00% | -22.22% |
+| zip | `general,filegroups/archives,filetypes/zip` | 0 | 5.09% | 26.01% | -20.92% |
+| whl | `general,filegroups/archives,filetypes/whl` | 0 | 16.53% | 37.32% | -20.79% |
+| jpeg | `general,filegroups/images,filetypes/jpeg` | 0 | 21.85% | 42.02% | -20.17% |
+| ooxml | `general,filegroups/documents,filetypes/ooxml` | 0 | 78.61% | 98.34% | -19.74% |
+| go | `general,filegroups/source,filetypes/go` | 0 | 2.77% | 21.84% | -19.06% |
+| javascript | `general,filegroups/scripts,filetypes/javascript` | 0 | 32.67% | 51.67% | -19.01% |
+| makefile | `general,filegroups/build,filetypes/makefile` | 0 | 51.52% | 69.70% | -18.18% |
+| xpi | `general,filegroups/archives,filetypes/xpi` | 0 | 84.62% | 100.00% | -15.38% |
+| vbs | `general,filegroups/scripts,filetypes/vbs` | 0 | 74.05% | 89.05% | -15.00% |
+| apk_android | `general,filegroups/archives,filetypes/apk_android` | 1 | 33.42% | 47.03% | -13.61% |
+| markdown | `general,filegroups/documents,filetypes/markdown` | 0 | 6.06% | 18.18% | -12.12% |
+| ole_doc | `general,filegroups/documents,filetypes/ole_doc` | 0 | 91.30% | 97.48% | -6.18% |
+| python | `general,filegroups/scripts,filetypes/python` | 0 | 30.51% | 35.98% | -5.48% |
+| powershell | `general,filegroups/scripts,filetypes/powershell` | 0 | 78.19% | 83.06% | -4.87% |
+| dos_com | `general,filegroups/machine_code,filetypes/dos_com` | 0 | 68.44% | 73.29% | -4.85% |
+| unknown | `general` | 0 | 0.00% | 3.65% | -3.65% |
+| pdf | `general,filegroups/documents,filetypes/pdf` | 0 | 95.93% | 99.00% | -3.06% |
+| batch | `general,filegroups/scripts,filetypes/batch` | 0 | 96.17% | 98.87% | -2.71% |
+| elf | `general,filegroups/native,filetypes/elf` | 0 | 97.61% | 98.81% | -1.20% |
 | aiff | `general,filegroups/audio` | 0 | — | — | — |
 | applescript | `general,filegroups/scripts,filetypes/applescript` | 0 | 100.00% | 100.00% | 0.00% |
 | avif | `general,filegroups/images` | 0 | — | — | — |
@@ -4306,6 +4134,178 @@ Per filetype, the OR-rule operating point and the gap to the best single route's
 | zlib | `general` | 0 | — | — | — |
 | zst | `general` | 0 | — | — | — |
 
+## Deployed OR-rule at L188 hostile
+
+Per filetype, the OR-rule operating point and the gap to the best single route's recall at the SAME FP count.
+
+| Filetype | OR routes | OR FP | OR recall | Best single@OR-FP | Δ |
+| --- | --- | ---: | ---: | --- | ---: |
+| asp | `general,filegroups/scripts,filetypes/asp` | 0 | 0.00% | 100.00% | -100.00% |
+| bz2 | `general` | 0 | 0.00% | 100.00% | -100.00% |
+| cfml | `general,filegroups/scripts` | 0 | 0.00% | 100.00% | -100.00% |
+| cpan | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| cpio | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| deflate | `general` | 0 | 0.00% | 100.00% | -100.00% |
+| desktop_entry | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| gyp | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| jsp | `general,filegroups/scripts,filetypes/jsp` | 0 | 0.00% | 100.00% | -100.00% |
+| mirc | `general,filegroups/scripts` | 0 | 0.00% | 100.00% | -100.00% |
+| objective_c | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
+| package-lock.json | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| postscript | `general,filegroups/documents` | 0 | 0.00% | 100.00% | -100.00% |
+| reg | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| rpa | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| swift | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
+| systemd_service | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| vhd | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| wasm | `general,filegroups/bytecode` | 0 | 0.00% | 100.00% | -100.00% |
+| zig | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
+| cab | `general,filegroups/archives,filetypes/cab` | 0 | 0.74% | 100.00% | -99.26% |
+| chm | `general,filegroups/archives,filetypes/chm` | 0 | 0.00% | 97.22% | -97.22% |
+| ne | `general,filegroups/native` | 0 | 0.00% | 96.61% | -96.61% |
+| static-lib | `general,filegroups/native,filetypes/static-lib` | 0 | 1.49% | 97.01% | -95.52% |
+| ruby | `general,filegroups/scripts,filetypes/ruby` | 0 | 0.00% | 94.51% | -94.51% |
+| xz | `general` | 0 | 0.00% | 91.67% | -91.67% |
+| shell | `general,filegroups/scripts,filetypes/shell` | 0 | 0.00% | 89.35% | -89.35% |
+| pkg_info | `general,filegroups/config,filetypes/pkg_info` | 0 | 0.00% | 89.00% | -89.00% |
+| java_class | `general,filegroups/bytecode,filetypes/java_class` | 0 | 13.70% | 97.03% | -83.33% |
+| iso | `general,filegroups/archives` | 0 | 3.48% | 86.67% | -83.18% |
+| apk_alpine | `general,filegroups/archives` | 0 | 0.00% | 75.00% | -75.00% |
+| chrome_manifest | `general,filegroups/config` | 0 | 0.00% | 75.00% | -75.00% |
+| pkg_macos | `general,filegroups/archives` | 0 | 0.00% | 75.00% | -75.00% |
+| shellcode | `general,filegroups/machine_code` | 0 | 26.47% | 100.00% | -73.53% |
+| asar | `general,filegroups/archives,filetypes/asar` | 0 | 14.29% | 85.71% | -71.43% |
+| lnk | `general,filegroups/config,filetypes/lnk` | 0 | 25.52% | 96.33% | -70.80% |
+| 7z | `general,filegroups/archives,filetypes/7z` | 0 | 39.95% | 94.49% | -54.55% |
+| csharp | `general,filegroups/source,filetypes/csharp` | 0 | 0.00% | 54.55% | -54.55% |
+| php | `general,filegroups/scripts,filetypes/php` | 0 | 0.00% | 51.19% | -51.19% |
+| plist | `general,filegroups/config,filetypes/plist` | 0 | 50.00% | 100.00% | -50.00% |
+| svg | `general,filegroups/images` | 0 | 0.00% | 50.00% | -50.00% |
+| webp | `general,filegroups/images` | 0 | 0.00% | 50.00% | -50.00% |
+| gz | `general` | 0 | 0.00% | 49.86% | -49.86% |
+| python_bytecode | `general,filegroups/bytecode,filetypes/python_bytecode` | 1 | 31.55% | 79.68% | -48.13% |
+| macho | `general,filegroups/native,filetypes/macho` | 0 | 45.79% | 89.24% | -43.45% |
+| npm | `general,filegroups/archives,filetypes/npm` | 0 | 10.59% | 53.00% | -42.41% |
+| rar | `general,filegroups/archives` | 0 | 56.93% | 98.91% | -41.97% |
+| crate | `general,filegroups/archives,filetypes/crate` | 1 | 47.06% | 88.24% | -41.18% |
+| xml | `general,filegroups/config,filetypes/xml` | 0 | 10.54% | 51.44% | -40.89% |
+| rtf | `general,filegroups/documents,filetypes/rtf` | 0 | 58.07% | 98.41% | -40.34% |
+| crx | `general,filegroups/archives,filetypes/crx` | 0 | 0.00% | 36.21% | -36.21% |
+| groovy | `general,filegroups/source,filetypes/groovy` | 1 | 44.44% | 77.78% | -33.33% |
+| msi | `general,filegroups/archives,filetypes/msi` | 0 | 53.36% | 86.70% | -33.33% |
+| github_actions | `general,filegroups/config,filetypes/github_actions` | 0 | 33.33% | 66.67% | -33.33% |
+| yaml | `general,filegroups/config,filetypes/yaml` | 0 | 0.00% | 33.33% | -33.33% |
+| perl | `general,filegroups/scripts,filetypes/perl` | 0 | 57.14% | 89.80% | -32.65% |
+| go_module | `general,filegroups/archives,filetypes/go_module` | 0 | 6.57% | 33.94% | -27.37% |
+| text | `general,filegroups/text,filetypes/text` | 0 | 5.62% | 31.87% | -26.25% |
+| python_sdist | `general,filegroups/archives,filetypes/python_sdist` | 0 | 61.26% | 85.93% | -24.68% |
+| rust | `general,filegroups/source,filetypes/rust` | 0 | 0.00% | 24.00% | -24.00% |
+| fat_boot_sector | `general,filegroups/machine_code` | 0 | 77.78% | 100.00% | -22.22% |
+| kotlin | `general,filegroups/source,filetypes/kotlin` | 0 | 75.94% | 97.57% | -21.63% |
+| nupkg | `general,filegroups/archives,filetypes/nupkg` | 0 | 62.50% | 81.25% | -18.75% |
+| png | `general,filegroups/images,filetypes/png` | 0 | 56.73% | 74.42% | -17.69% |
+| dex | `general,filegroups/bytecode,filetypes/dex` | 0 | 74.32% | 91.89% | -17.57% |
+| pe | `general,filegroups/native,filetypes/pe` | 0 | 60.25% | 76.99% | -16.74% |
+| c | `general,filegroups/source,filetypes/c` | 0 | 21.03% | 37.55% | -16.52% |
+| java | `general,filegroups/source,filetypes/java` | 0 | 78.13% | 94.40% | -16.27% |
+| json | `general,filegroups/config,filetypes/json` | 0 | 80.69% | 95.86% | -15.17% |
+| gif | `general,filegroups/images,filetypes/gif` | 0 | 57.14% | 71.43% | -14.29% |
+| data | `general,filegroups/data,filegroups/data_recovery` | 0 | 67.85% | 81.29% | -13.44% |
+| tar | `general,filegroups/archives,filetypes/tar` | 0 | 37.66% | 50.56% | -12.91% |
+| gem | `general,filegroups/archives,filetypes/gem` | 0 | 85.30% | 97.44% | -12.14% |
+| vsix | `general,filegroups/archives,filetypes/vsix` | 0 | 78.79% | 90.91% | -12.12% |
+| jpeg | `general,filegroups/images,filetypes/jpeg` | 0 | 31.09% | 42.02% | -10.92% |
+| dos_com | `general,filegroups/machine_code,filetypes/dos_com` | 1 | 70.35% | 80.92% | -10.57% |
+| makefile | `general,filegroups/build,filetypes/makefile` | 0 | 60.61% | 69.70% | -9.09% |
+| whl | `general,filegroups/archives,filetypes/whl` | 0 | 28.97% | 37.32% | -8.35% |
+| go | `general,filegroups/source,filetypes/go` | 0 | 13.86% | 21.84% | -7.97% |
+| ooxml | `general,filegroups/documents,filetypes/ooxml` | 0 | 90.41% | 98.34% | -7.94% |
+| jar | `general,filegroups/archives,filetypes/jar` | 0 | 66.84% | 74.53% | -7.69% |
+| xpi | `general,filegroups/archives,filetypes/xpi` | 0 | 92.31% | 100.00% | -7.69% |
+| html | `general,filegroups/documents,filetypes/html` | 0 | 70.89% | 78.39% | -7.49% |
+| package.json | `general,filegroups/config,filetypes/package.json` | 0 | 69.43% | 76.78% | -7.35% |
+| unknown | `general` | 0 | 0.00% | 3.65% | -3.65% |
+| zip | `general,filegroups/archives,filetypes/zip` | 0 | 22.37% | 26.01% | -3.64% |
+| vbs | `general,filegroups/scripts,filetypes/vbs` | 0 | 85.58% | 89.05% | -3.47% |
+| markdown | `general,filegroups/documents,filetypes/markdown` | 0 | 15.15% | 18.18% | -3.03% |
+| ole_doc | `general,filegroups/documents,filetypes/ole_doc` | 0 | 95.30% | 97.48% | -2.18% |
+| pdf | `general,filegroups/documents,filetypes/pdf` | 0 | 96.92% | 99.00% | -2.08% |
+| batch | `general,filegroups/scripts,filetypes/batch` | 0 | 97.32% | 98.87% | -1.56% |
+| powershell | `general,filegroups/scripts,filetypes/powershell` | 1 | 86.89% | 87.47% | -0.58% |
+| elf | `general,filegroups/native,filetypes/elf` | 0 | 98.43% | 98.81% | -0.38% |
+| aiff | `general,filegroups/audio` | 0 | — | — | — |
+| apk_android | `general,filegroups/archives,filetypes/apk_android` | 2 | 53.84% | — | — |
+| applescript | `general,filegroups/scripts,filetypes/applescript` | 0 | 100.00% | 100.00% | 0.00% |
+| avif | `general,filegroups/images` | 0 | — | — | — |
+| beam | `general,filegroups/bytecode` | 0 | — | — | — |
+| bmp | `general,filegroups/images,filetypes/bmp` | 0 | 100.00% | 100.00% | 0.00% |
+| cargo.lock | `general,filegroups/config` | 0 | — | — | — |
+| cargo.toml | `general,filegroups/config` | 0 | — | — | — |
+| certificate_signature | `general` | 0 | — | — | — |
+| clojure | `general,filegroups/source` | 0 | — | — | — |
+| cmake | `general,filegroups/build` | 0 | — | — | — |
+| composer | `general,filegroups/archives,filetypes/composer` | 0 | 100.00% | 100.00% | 0.00% |
+| composer.json | `general,filegroups/config` | 0 | — | — | — |
+| composer.lock | `general,filegroups/config` | 0 | — | — | — |
+| conda | `general,filegroups/archives` | 0 | — | — | — |
+| cran | `general,filegroups/archives` | 0 | — | — | — |
+| deb | `general,filegroups/archives,filetypes/deb` | 2 | 10.00% | — | — |
+| dmg | `general,filegroups/archives,filetypes/dmg` | 2 | 92.31% | — | — |
+| dockerfile | `general,filegroups/build` | 0 | — | — | — |
+| egg | `general,filegroups/archives` | 0 | — | — | — |
+| elixir | `general,filegroups/source` | 0 | — | — | — |
+| flatpak | `general,filegroups/archives` | 0 | — | — | — |
+| font | `general` | 0 | 0.00% | 0.00% | 0.00% |
+| gemfile.lock | `general,filegroups/config` | 0 | — | — | — |
+| gentoo_binpkg | `general,filegroups/archives` | 0 | — | — | — |
+| go.mod | `general,filegroups/config` | 0 | 0.00% | 0.00% | 0.00% |
+| go.sum | `general,filegroups/config` | 0 | — | — | — |
+| hackage | `general,filegroups/archives` | 0 | — | — | — |
+| hex | `general,filegroups/archives` | 0 | — | — | — |
+| ico | `general,filegroups/images,filetypes/ico` | 0 | 92.31% | 92.31% | 0.00% |
+| ics | `general` | 0 | — | — | — |
+| image4_trustcache | `general` | 0 | — | — | — |
+| ipa | `general,filegroups/archives` | 0 | — | — | — |
+| ircii | `general,filegroups/scripts` | 0 | — | — | — |
+| javascript | `general,filegroups/scripts,filetypes/javascript` | 2 | 53.26% | — | — |
+| lua | `general,filegroups/scripts,filetypes/lua` | 4 | 93.55% | — | — |
+| lzma | `general` | 0 | — | — | — |
+| mp3 | `general,filegroups/audio,filetypes/mp3` | 0 | 100.00% | 100.00% | 0.00% |
+| mp4 | `general` | 0 | — | — | — |
+| nib | `general,filegroups/config` | 0 | — | — | — |
+| nrbf | `general` | 0 | 0.00% | 0.00% | 0.00% |
+| oci_image | `general,filegroups/archives` | 0 | — | — | — |
+| odf | `general,filegroups/documents` | 0 | — | — | — |
+| pbxproj | `general,filegroups/build` | 0 | — | — | — |
+| pgp_signature | `general` | 0 | — | — | — |
+| phar | `general,filegroups/archives` | 0 | — | — | — |
+| pickle | `general` | 0 | — | — | — |
+| pipfile.lock | `general,filegroups/config` | 0 | — | — | — |
+| pkg_arch | `general,filegroups/archives` | 0 | — | — | — |
+| pkg_freebsd | `general,filegroups/archives` | 0 | — | — | — |
+| pnpm-lock.yaml | `general,filegroups/config` | 0 | — | — | — |
+| poetry.lock | `general,filegroups/config` | 0 | — | — | — |
+| pub | `general,filegroups/archives` | 0 | — | — | — |
+| pyproject.toml | `general,filegroups/config,filetypes/pyproject.toml` | 0 | 90.00% | 90.00% | 0.00% |
+| python | `general,filegroups/scripts,filetypes/python` | 2 | 42.50% | — | — |
+| registry | `general,filegroups/config` | 0 | — | — | — |
+| requirements.txt | `general,filegroups/config` | 0 | — | — | — |
+| rpm | `general,filegroups/archives` | 0 | — | — | — |
+| scala | `general,filegroups/source` | 0 | — | — | — |
+| snap | `general,filegroups/archives` | 0 | — | — | — |
+| squashfs | `general,filegroups/archives` | 0 | — | — | — |
+| src_info | `general,filegroups/config` | 0 | — | — | — |
+| static_lib | `general` | 0 | — | — | — |
+| tex | `general,filegroups/documents` | 0 | — | — | — |
+| tiff | `general,filegroups/images` | 0 | — | — | — |
+| vcf | `general` | 0 | — | — | — |
+| vsix_manifest | `general,filegroups/config` | 0 | — | — | — |
+| wav | `general,filegroups/audio` | 0 | — | — | — |
+| yara | `general,filegroups/config` | 0 | — | — | — |
+| yarn.lock | `general,filegroups/config` | 0 | — | — | — |
+| zlib | `general` | 0 | — | — | — |
+| zst | `general` | 0 | — | — | — |
+
 ## Deployed OR-rule at L200 hostile
 
 Per filetype, the OR-rule operating point and the gap to the best single route's recall at the SAME FP count.
@@ -4821,6 +4821,350 @@ Per filetype, the OR-rule operating point and the gap to the best single route's
 | zlib | `general` | 0 | — | — | — |
 | zst | `general` | 0 | — | — | — |
 | html | `general,filegroups/documents,filetypes/html` | 0 | 78.96% | 78.39% | 0.57% |
+
+## Deployed OR-rule at L375 hostile
+
+Per filetype, the OR-rule operating point and the gap to the best single route's recall at the SAME FP count.
+
+| Filetype | OR routes | OR FP | OR recall | Best single@OR-FP | Δ |
+| --- | --- | ---: | ---: | --- | ---: |
+| asp | `general,filegroups/scripts,filetypes/asp` | 0 | 0.00% | 100.00% | -100.00% |
+| bz2 | `general` | 0 | 0.00% | 100.00% | -100.00% |
+| cfml | `general,filegroups/scripts` | 0 | 0.00% | 100.00% | -100.00% |
+| cpan | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| cpio | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| deflate | `general` | 0 | 0.00% | 100.00% | -100.00% |
+| desktop_entry | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| gyp | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| jsp | `general,filegroups/scripts,filetypes/jsp` | 0 | 0.00% | 100.00% | -100.00% |
+| mirc | `general,filegroups/scripts` | 0 | 0.00% | 100.00% | -100.00% |
+| objective_c | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
+| package-lock.json | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| postscript | `general,filegroups/documents` | 0 | 0.00% | 100.00% | -100.00% |
+| reg | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| rpa | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| swift | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
+| systemd_service | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| vhd | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| wasm | `general,filegroups/bytecode` | 0 | 0.00% | 100.00% | -100.00% |
+| zig | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
+| ne | `general,filegroups/native` | 0 | 0.00% | 96.61% | -96.61% |
+| ruby | `general,filegroups/scripts,filetypes/ruby` | 0 | 0.00% | 94.51% | -94.51% |
+| chm | `general,filegroups/archives,filetypes/chm` | 0 | 2.78% | 97.22% | -94.44% |
+| static-lib | `general,filegroups/native,filetypes/static-lib` | 0 | 2.99% | 97.01% | -94.03% |
+| xz | `general` | 0 | 0.00% | 91.67% | -91.67% |
+| cab | `general,filegroups/archives,filetypes/cab` | 0 | 10.37% | 100.00% | -89.63% |
+| pkg_info | `general,filegroups/config,filetypes/pkg_info` | 0 | 4.31% | 89.00% | -84.69% |
+| java_class | `general,filegroups/bytecode,filetypes/java_class` | 0 | 19.87% | 97.03% | -77.16% |
+| apk_alpine | `general,filegroups/archives` | 0 | 0.00% | 75.00% | -75.00% |
+| chrome_manifest | `general,filegroups/config` | 0 | 0.00% | 75.00% | -75.00% |
+| pkg_macos | `general,filegroups/archives` | 0 | 0.00% | 75.00% | -75.00% |
+| iso | `general,filegroups/archives` | 0 | 18.71% | 86.67% | -67.96% |
+| shellcode | `general,filegroups/machine_code` | 0 | 32.35% | 100.00% | -67.65% |
+| plist | `general,filegroups/config,filetypes/plist` | 1 | 50.00% | 100.00% | -50.00% |
+| svg | `general,filegroups/images` | 0 | 0.00% | 50.00% | -50.00% |
+| webp | `general,filegroups/images` | 0 | 0.00% | 50.00% | -50.00% |
+| gz | `general` | 0 | 0.28% | 49.86% | -49.59% |
+| python_bytecode | `general,filegroups/bytecode,filetypes/python_bytecode` | 1 | 33.16% | 79.68% | -46.52% |
+| php | `general,filegroups/scripts,filetypes/php` | 0 | 6.71% | 51.19% | -44.48% |
+| csharp | `general,filegroups/source,filetypes/csharp` | 0 | 10.19% | 54.55% | -44.35% |
+| asar | `general,filegroups/archives,filetypes/asar` | 0 | 42.86% | 85.71% | -42.86% |
+| crate | `general,filegroups/archives,filetypes/crate` | 1 | 47.06% | 88.24% | -41.18% |
+| lnk | `general,filegroups/config,filetypes/lnk` | 0 | 57.52% | 96.33% | -38.81% |
+| 7z | `general,filegroups/archives,filetypes/7z` | 0 | 57.08% | 94.49% | -37.41% |
+| crx | `general,filegroups/archives,filetypes/crx` | 0 | 0.00% | 36.21% | -36.21% |
+| groovy | `general,filegroups/source,filetypes/groovy` | 1 | 44.44% | 77.78% | -33.33% |
+| xml | `general,filegroups/config,filetypes/xml` | 0 | 18.85% | 51.44% | -32.59% |
+| go | `general,filegroups/source,filetypes/go` | 1 | 24.61% | 56.67% | -32.06% |
+| npm | `general,filegroups/archives,filetypes/npm` | 0 | 27.26% | 53.00% | -25.73% |
+| rar | `general,filegroups/archives` | 0 | 73.33% | 98.91% | -25.58% |
+| perl | `general,filegroups/scripts,filetypes/perl` | 0 | 65.31% | 89.80% | -24.49% |
+| rust | `general,filegroups/source,filetypes/rust` | 0 | 0.00% | 24.00% | -24.00% |
+| go_module | `general,filegroups/archives,filetypes/go_module` | 0 | 11.31% | 33.94% | -22.63% |
+| fat_boot_sector | `general,filegroups/machine_code` | 0 | 77.78% | 100.00% | -22.22% |
+| msi | `general,filegroups/archives,filetypes/msi` | 0 | 67.86% | 86.70% | -18.83% |
+| nupkg | `general,filegroups/archives,filetypes/nupkg` | 0 | 62.50% | 81.25% | -18.75% |
+| zip | `general,filegroups/archives,filetypes/zip` | 1 | 48.34% | 66.81% | -18.47% |
+| python_sdist | `general,filegroups/archives,filetypes/python_sdist` | 0 | 71.00% | 85.93% | -14.94% |
+| rtf | `general,filegroups/documents,filetypes/rtf` | 0 | 83.52% | 98.41% | -14.89% |
+| macho | `general,filegroups/native,filetypes/macho` | 0 | 74.48% | 89.24% | -14.76% |
+| makefile | `general,filegroups/build,filetypes/makefile` | 1 | 63.64% | 75.76% | -12.12% |
+| jar | `general,filegroups/archives,filetypes/jar` | 1 | 76.07% | 87.35% | -11.28% |
+| dex | `general,filegroups/bytecode,filetypes/dex` | 1 | 89.19% | 100.00% | -10.81% |
+| shell | `general,filegroups/scripts,filetypes/shell` | 0 | 79.34% | 89.35% | -10.01% |
+| json | `general,filegroups/config,filetypes/json` | 0 | 86.21% | 95.86% | -9.66% |
+| kotlin | `general,filegroups/source,filetypes/kotlin` | 0 | 88.01% | 97.57% | -9.56% |
+| c | `general,filegroups/source,filetypes/c` | 0 | 28.09% | 37.55% | -9.45% |
+| vsix | `general,filegroups/archives,filetypes/vsix` | 0 | 81.82% | 90.91% | -9.09% |
+| whl | `general,filegroups/archives,filetypes/whl` | 1 | 39.12% | 47.95% | -8.84% |
+| dos_com | `general,filegroups/machine_code,filetypes/dos_com` | 1 | 72.10% | 80.92% | -8.82% |
+| xpi | `general,filegroups/archives,filetypes/xpi` | 0 | 92.31% | 100.00% | -7.69% |
+| gif | `general,filegroups/images,filetypes/gif` | 0 | 64.29% | 71.43% | -7.14% |
+| gem | `general,filegroups/archives,filetypes/gem` | 0 | 91.05% | 97.44% | -6.39% |
+| data | `general,filegroups/data,filegroups/data_recovery` | 0 | 75.23% | 81.29% | -6.06% |
+| github_actions | `general,filegroups/config,filetypes/github_actions` | 0 | 61.11% | 66.67% | -5.56% |
+| ooxml | `general,filegroups/documents,filetypes/ooxml` | 0 | 93.11% | 98.34% | -5.24% |
+| tar | `general,filegroups/archives,filetypes/tar` | 0 | 45.91% | 50.56% | -4.65% |
+| png | `general,filegroups/images,filetypes/png` | 0 | 70.29% | 74.42% | -4.13% |
+| html | `general,filegroups/documents,filetypes/html` | 1 | 81.90% | 85.80% | -3.90% |
+| unknown | `general` | 0 | 0.00% | 3.65% | -3.65% |
+| markdown | `general,filegroups/documents,filetypes/markdown` | 0 | 15.15% | 18.18% | -3.03% |
+| jpeg | `general,filegroups/images,filetypes/jpeg` | 0 | 39.50% | 42.02% | -2.52% |
+| java | `general,filegroups/source,filetypes/java` | 0 | 92.53% | 94.40% | -1.87% |
+| pe | `general,filegroups/native,filetypes/pe` | 0 | 75.27% | 76.99% | -1.72% |
+| pdf | `general,filegroups/documents,filetypes/pdf` | 0 | 97.33% | 99.00% | -1.67% |
+| batch | `general,filegroups/scripts,filetypes/batch` | 0 | 97.72% | 98.87% | -1.15% |
+| ole_doc | `general,filegroups/documents,filetypes/ole_doc` | 0 | 96.60% | 97.48% | -0.87% |
+| powershell | `general,filegroups/scripts,filetypes/powershell` | 3 | 90.26% | 90.72% | -0.46% |
+| vbs | `general,filegroups/scripts,filetypes/vbs` | 1 | 90.84% | 90.89% | -0.05% |
+| elf | `general,filegroups/native,filetypes/elf` | 1 | 98.92% | 98.96% | -0.04% |
+| aiff | `general,filegroups/audio` | 0 | — | — | — |
+| apk_android | `general,filegroups/archives,filetypes/apk_android` | 2 | 65.35% | — | — |
+| applescript | `general,filegroups/scripts,filetypes/applescript` | 1 | 100.00% | 100.00% | 0.00% |
+| avif | `general,filegroups/images` | 0 | — | — | — |
+| beam | `general,filegroups/bytecode` | 0 | — | — | — |
+| bmp | `general,filegroups/images,filetypes/bmp` | 1 | 100.00% | 100.00% | 0.00% |
+| cargo.lock | `general,filegroups/config` | 0 | — | — | — |
+| cargo.toml | `general,filegroups/config` | 0 | — | — | — |
+| certificate_signature | `general` | 0 | — | — | — |
+| clojure | `general,filegroups/source` | 0 | — | — | — |
+| cmake | `general,filegroups/build` | 0 | — | — | — |
+| composer | `general,filegroups/archives,filetypes/composer` | 1 | 100.00% | 100.00% | 0.00% |
+| composer.json | `general,filegroups/config` | 0 | — | — | — |
+| composer.lock | `general,filegroups/config` | 0 | — | — | — |
+| conda | `general,filegroups/archives` | 0 | — | — | — |
+| cran | `general,filegroups/archives` | 0 | — | — | — |
+| deb | `general,filegroups/archives,filetypes/deb` | 2 | 20.00% | — | — |
+| dmg | `general,filegroups/archives,filetypes/dmg` | 2 | 92.31% | — | — |
+| dockerfile | `general,filegroups/build` | 0 | — | — | — |
+| egg | `general,filegroups/archives` | 0 | — | — | — |
+| elixir | `general,filegroups/source` | 0 | — | — | — |
+| flatpak | `general,filegroups/archives` | 0 | — | — | — |
+| font | `general` | 0 | 0.00% | 0.00% | 0.00% |
+| gemfile.lock | `general,filegroups/config` | 0 | — | — | — |
+| gentoo_binpkg | `general,filegroups/archives` | 0 | — | — | — |
+| go.mod | `general,filegroups/config` | 0 | 0.00% | 0.00% | 0.00% |
+| go.sum | `general,filegroups/config` | 0 | — | — | — |
+| hackage | `general,filegroups/archives` | 0 | — | — | — |
+| hex | `general,filegroups/archives` | 0 | — | — | — |
+| ico | `general,filegroups/images,filetypes/ico` | 0 | 92.31% | 92.31% | 0.00% |
+| ics | `general` | 0 | — | — | — |
+| image4_trustcache | `general` | 0 | — | — | — |
+| ipa | `general,filegroups/archives` | 0 | — | — | — |
+| ircii | `general,filegroups/scripts` | 0 | — | — | — |
+| javascript | `general,filegroups/scripts,filetypes/javascript` | 7 | 65.15% | — | — |
+| lua | `general,filegroups/scripts,filetypes/lua` | 4 | 93.55% | — | — |
+| lzma | `general` | 0 | — | — | — |
+| mp3 | `general,filegroups/audio,filetypes/mp3` | 0 | 100.00% | 100.00% | 0.00% |
+| mp4 | `general` | 0 | — | — | — |
+| nib | `general,filegroups/config` | 0 | — | — | — |
+| nrbf | `general` | 0 | 0.00% | 0.00% | 0.00% |
+| oci_image | `general,filegroups/archives` | 0 | — | — | — |
+| odf | `general,filegroups/documents` | 0 | — | — | — |
+| package.json | `general,filegroups/config,filetypes/package.json` | 2 | 80.13% | — | — |
+| pbxproj | `general,filegroups/build` | 0 | — | — | — |
+| pgp_signature | `general` | 0 | — | — | — |
+| phar | `general,filegroups/archives` | 0 | — | — | — |
+| pickle | `general` | 0 | — | — | — |
+| pipfile.lock | `general,filegroups/config` | 0 | — | — | — |
+| pkg_arch | `general,filegroups/archives` | 0 | — | — | — |
+| pkg_freebsd | `general,filegroups/archives` | 0 | — | — | — |
+| pnpm-lock.yaml | `general,filegroups/config` | 0 | — | — | — |
+| poetry.lock | `general,filegroups/config` | 0 | — | — | — |
+| pub | `general,filegroups/archives` | 0 | — | — | — |
+| pyproject.toml | `general,filegroups/config,filetypes/pyproject.toml` | 0 | 90.00% | 90.00% | 0.00% |
+| python | `general,filegroups/scripts,filetypes/python` | 2 | 52.48% | — | — |
+| registry | `general,filegroups/config` | 0 | — | — | — |
+| requirements.txt | `general,filegroups/config` | 0 | — | — | — |
+| rpm | `general,filegroups/archives` | 0 | — | — | — |
+| scala | `general,filegroups/source` | 0 | — | — | — |
+| snap | `general,filegroups/archives` | 0 | — | — | — |
+| squashfs | `general,filegroups/archives` | 0 | — | — | — |
+| src_info | `general,filegroups/config` | 0 | — | — | — |
+| static_lib | `general` | 0 | — | — | — |
+| tex | `general,filegroups/documents` | 0 | — | — | — |
+| text | `general,filegroups/text,filetypes/text` | 2 | 16.24% | — | — |
+| tiff | `general,filegroups/images` | 0 | — | — | — |
+| vcf | `general` | 0 | — | — | — |
+| vsix_manifest | `general,filegroups/config` | 0 | — | — | — |
+| wav | `general,filegroups/audio` | 0 | — | — | — |
+| yaml | `general,filegroups/config,filetypes/yaml` | 0 | 33.33% | 33.33% | 0.00% |
+| yara | `general,filegroups/config` | 0 | — | — | — |
+| yarn.lock | `general,filegroups/config` | 0 | — | — | — |
+| zlib | `general` | 0 | — | — | — |
+| zst | `general` | 0 | — | — | — |
+
+## Deployed OR-rule at L400 hostile
+
+Per filetype, the OR-rule operating point and the gap to the best single route's recall at the SAME FP count.
+
+| Filetype | OR routes | OR FP | OR recall | Best single@OR-FP | Δ |
+| --- | --- | ---: | ---: | --- | ---: |
+| asp | `general,filegroups/scripts,filetypes/asp` | 0 | 0.00% | 100.00% | -100.00% |
+| bz2 | `general` | 0 | 0.00% | 100.00% | -100.00% |
+| cfml | `general,filegroups/scripts` | 0 | 0.00% | 100.00% | -100.00% |
+| cpan | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| cpio | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| deflate | `general` | 0 | 0.00% | 100.00% | -100.00% |
+| desktop_entry | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| gyp | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| jsp | `general,filegroups/scripts,filetypes/jsp` | 0 | 0.00% | 100.00% | -100.00% |
+| mirc | `general,filegroups/scripts` | 0 | 0.00% | 100.00% | -100.00% |
+| objective_c | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
+| package-lock.json | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| postscript | `general,filegroups/documents` | 0 | 0.00% | 100.00% | -100.00% |
+| reg | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| rpa | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| swift | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
+| systemd_service | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| vhd | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| wasm | `general,filegroups/bytecode` | 0 | 0.00% | 100.00% | -100.00% |
+| zig | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
+| ne | `general,filegroups/native` | 0 | 0.00% | 96.61% | -96.61% |
+| ruby | `general,filegroups/scripts,filetypes/ruby` | 0 | 0.00% | 94.51% | -94.51% |
+| chm | `general,filegroups/archives,filetypes/chm` | 0 | 2.78% | 97.22% | -94.44% |
+| static-lib | `general,filegroups/native,filetypes/static-lib` | 0 | 2.99% | 97.01% | -94.03% |
+| xz | `general` | 0 | 0.00% | 91.67% | -91.67% |
+| cab | `general,filegroups/archives,filetypes/cab` | 0 | 11.11% | 100.00% | -88.89% |
+| pkg_info | `general,filegroups/config,filetypes/pkg_info` | 0 | 4.31% | 89.00% | -84.69% |
+| java_class | `general,filegroups/bytecode,filetypes/java_class` | 0 | 20.34% | 97.03% | -76.69% |
+| apk_alpine | `general,filegroups/archives` | 0 | 0.00% | 75.00% | -75.00% |
+| chrome_manifest | `general,filegroups/config` | 0 | 0.00% | 75.00% | -75.00% |
+| pkg_macos | `general,filegroups/archives` | 0 | 0.00% | 75.00% | -75.00% |
+| iso | `general,filegroups/archives` | 0 | 20.60% | 86.67% | -66.07% |
+| shellcode | `general,filegroups/machine_code` | 0 | 38.24% | 100.00% | -61.76% |
+| plist | `general,filegroups/config,filetypes/plist` | 1 | 50.00% | 100.00% | -50.00% |
+| svg | `general,filegroups/images` | 0 | 0.00% | 50.00% | -50.00% |
+| webp | `general,filegroups/images` | 0 | 0.00% | 50.00% | -50.00% |
+| gz | `general` | 0 | 0.28% | 49.86% | -49.59% |
+| python_bytecode | `general,filegroups/bytecode,filetypes/python_bytecode` | 1 | 34.22% | 79.68% | -45.45% |
+| php | `general,filegroups/scripts,filetypes/php` | 0 | 7.13% | 51.19% | -44.06% |
+| asar | `general,filegroups/archives,filetypes/asar` | 0 | 42.86% | 85.71% | -42.86% |
+| crate | `general,filegroups/archives,filetypes/crate` | 1 | 47.06% | 88.24% | -41.18% |
+| csharp | `general,filegroups/source,filetypes/csharp` | 0 | 15.43% | 54.55% | -39.12% |
+| crx | `general,filegroups/archives,filetypes/crx` | 0 | 0.00% | 36.21% | -36.21% |
+| 7z | `general,filegroups/archives,filetypes/7z` | 0 | 58.48% | 94.49% | -36.01% |
+| lnk | `general,filegroups/config,filetypes/lnk` | 0 | 60.49% | 96.33% | -35.84% |
+| groovy | `general,filegroups/source,filetypes/groovy` | 1 | 44.44% | 77.78% | -33.33% |
+| go | `general,filegroups/source,filetypes/go` | 1 | 26.00% | 56.67% | -30.68% |
+| xml | `general,filegroups/config,filetypes/xml` | 0 | 20.77% | 51.44% | -30.67% |
+| perl | `general,filegroups/scripts,filetypes/perl` | 0 | 65.31% | 89.80% | -24.49% |
+| npm | `general,filegroups/archives,filetypes/npm` | 0 | 28.70% | 53.00% | -24.30% |
+| rar | `general,filegroups/archives` | 0 | 74.62% | 98.91% | -24.28% |
+| rust | `general,filegroups/source,filetypes/rust` | 0 | 0.00% | 24.00% | -24.00% |
+| go_module | `general,filegroups/archives,filetypes/go_module` | 0 | 11.68% | 33.94% | -22.26% |
+| fat_boot_sector | `general,filegroups/machine_code` | 0 | 77.78% | 100.00% | -22.22% |
+| msi | `general,filegroups/archives,filetypes/msi` | 0 | 68.16% | 86.70% | -18.54% |
+| zip | `general,filegroups/archives,filetypes/zip` | 1 | 49.22% | 66.81% | -17.59% |
+| python_sdist | `general,filegroups/archives,filetypes/python_sdist` | 0 | 71.43% | 85.93% | -14.50% |
+| rtf | `general,filegroups/documents,filetypes/rtf` | 0 | 84.77% | 98.41% | -13.64% |
+| macho | `general,filegroups/native,filetypes/macho` | 0 | 76.14% | 89.24% | -13.10% |
+| nupkg | `general,filegroups/archives,filetypes/nupkg` | 0 | 68.75% | 81.25% | -12.50% |
+| makefile | `general,filegroups/build,filetypes/makefile` | 1 | 63.64% | 75.76% | -12.12% |
+| jar | `general,filegroups/archives,filetypes/jar` | 1 | 76.41% | 87.35% | -10.94% |
+| dex | `general,filegroups/bytecode,filetypes/dex` | 1 | 89.19% | 100.00% | -10.81% |
+| json | `general,filegroups/config,filetypes/json` | 0 | 86.21% | 95.86% | -9.66% |
+| c | `general,filegroups/source,filetypes/c` | 0 | 28.25% | 37.55% | -9.29% |
+| vsix | `general,filegroups/archives,filetypes/vsix` | 0 | 81.82% | 90.91% | -9.09% |
+| shell | `general,filegroups/scripts,filetypes/shell` | 0 | 80.36% | 89.35% | -8.99% |
+| kotlin | `general,filegroups/source,filetypes/kotlin` | 0 | 88.60% | 97.57% | -8.97% |
+| dos_com | `general,filegroups/machine_code,filetypes/dos_com` | 1 | 72.18% | 80.92% | -8.74% |
+| whl | `general,filegroups/archives,filetypes/whl` | 1 | 39.93% | 47.95% | -8.02% |
+| xpi | `general,filegroups/archives,filetypes/xpi` | 0 | 92.31% | 100.00% | -7.69% |
+| gif | `general,filegroups/images,filetypes/gif` | 0 | 64.29% | 71.43% | -7.14% |
+| gem | `general,filegroups/archives,filetypes/gem` | 0 | 91.37% | 97.44% | -6.07% |
+| github_actions | `general,filegroups/config,filetypes/github_actions` | 0 | 61.11% | 66.67% | -5.56% |
+| data | `general,filegroups/data,filegroups/data_recovery` | 0 | 75.76% | 81.29% | -5.53% |
+| ooxml | `general,filegroups/documents,filetypes/ooxml` | 0 | 93.27% | 98.34% | -5.07% |
+| tar | `general,filegroups/archives,filetypes/tar` | 0 | 46.52% | 50.56% | -4.04% |
+| unknown | `general` | 0 | 0.00% | 3.65% | -3.65% |
+| html | `general,filegroups/documents,filetypes/html` | 1 | 82.33% | 85.80% | -3.47% |
+| png | `general,filegroups/images,filetypes/png` | 0 | 71.25% | 74.42% | -3.17% |
+| jpeg | `general,filegroups/images,filetypes/jpeg` | 0 | 39.50% | 42.02% | -2.52% |
+| pdf | `general,filegroups/documents,filetypes/pdf` | 0 | 97.34% | 99.00% | -1.66% |
+| java | `general,filegroups/source,filetypes/java` | 0 | 93.07% | 94.40% | -1.33% |
+| batch | `general,filegroups/scripts,filetypes/batch` | 0 | 97.75% | 98.87% | -1.12% |
+| ole_doc | `general,filegroups/documents,filetypes/ole_doc` | 0 | 96.69% | 97.48% | -0.79% |
+| pe | `general,filegroups/native,filetypes/pe` | 0 | 76.30% | 76.99% | -0.69% |
+| powershell | `general,filegroups/scripts,filetypes/powershell` | 3 | 90.37% | 90.72% | -0.35% |
+| elf | `general,filegroups/native,filetypes/elf` | 1 | 98.94% | 98.96% | -0.01% |
+| aiff | `general,filegroups/audio` | 0 | — | — | — |
+| apk_android | `general,filegroups/archives,filetypes/apk_android` | 2 | 66.34% | — | — |
+| applescript | `general,filegroups/scripts,filetypes/applescript` | 1 | 100.00% | 100.00% | 0.00% |
+| avif | `general,filegroups/images` | 0 | — | — | — |
+| beam | `general,filegroups/bytecode` | 0 | — | — | — |
+| bmp | `general,filegroups/images,filetypes/bmp` | 1 | 100.00% | 100.00% | 0.00% |
+| cargo.lock | `general,filegroups/config` | 0 | — | — | — |
+| cargo.toml | `general,filegroups/config` | 0 | — | — | — |
+| certificate_signature | `general` | 0 | — | — | — |
+| clojure | `general,filegroups/source` | 0 | — | — | — |
+| cmake | `general,filegroups/build` | 0 | — | — | — |
+| composer | `general,filegroups/archives,filetypes/composer` | 1 | 100.00% | 100.00% | 0.00% |
+| composer.json | `general,filegroups/config` | 0 | — | — | — |
+| composer.lock | `general,filegroups/config` | 0 | — | — | — |
+| conda | `general,filegroups/archives` | 0 | — | — | — |
+| cran | `general,filegroups/archives` | 0 | — | — | — |
+| deb | `general,filegroups/archives,filetypes/deb` | 2 | 20.00% | — | — |
+| dmg | `general,filegroups/archives,filetypes/dmg` | 2 | 94.87% | — | — |
+| dockerfile | `general,filegroups/build` | 0 | — | — | — |
+| egg | `general,filegroups/archives` | 0 | — | — | — |
+| elixir | `general,filegroups/source` | 0 | — | — | — |
+| flatpak | `general,filegroups/archives` | 0 | — | — | — |
+| font | `general` | 0 | 0.00% | 0.00% | 0.00% |
+| gemfile.lock | `general,filegroups/config` | 0 | — | — | — |
+| gentoo_binpkg | `general,filegroups/archives` | 0 | — | — | — |
+| go.mod | `general,filegroups/config` | 0 | 0.00% | 0.00% | 0.00% |
+| go.sum | `general,filegroups/config` | 0 | — | — | — |
+| hackage | `general,filegroups/archives` | 0 | — | — | — |
+| hex | `general,filegroups/archives` | 0 | — | — | — |
+| ico | `general,filegroups/images,filetypes/ico` | 0 | 92.31% | 92.31% | 0.00% |
+| ics | `general` | 0 | — | — | — |
+| image4_trustcache | `general` | 0 | — | — | — |
+| ipa | `general,filegroups/archives` | 0 | — | — | — |
+| ircii | `general,filegroups/scripts` | 0 | — | — | — |
+| javascript | `general,filegroups/scripts,filetypes/javascript` | 7 | 66.04% | — | — |
+| lua | `general,filegroups/scripts,filetypes/lua` | 4 | 93.55% | — | — |
+| lzma | `general` | 0 | — | — | — |
+| markdown | `general,filegroups/documents,filetypes/markdown` | 0 | 18.18% | 18.18% | 0.00% |
+| mp3 | `general,filegroups/audio,filetypes/mp3` | 0 | 100.00% | 100.00% | 0.00% |
+| mp4 | `general` | 0 | — | — | — |
+| nib | `general,filegroups/config` | 0 | — | — | — |
+| nrbf | `general` | 0 | 0.00% | 0.00% | 0.00% |
+| oci_image | `general,filegroups/archives` | 0 | — | — | — |
+| odf | `general,filegroups/documents` | 0 | — | — | — |
+| package.json | `general,filegroups/config,filetypes/package.json` | 2 | 80.93% | — | — |
+| pbxproj | `general,filegroups/build` | 0 | — | — | — |
+| pgp_signature | `general` | 0 | — | — | — |
+| phar | `general,filegroups/archives` | 0 | — | — | — |
+| pickle | `general` | 0 | — | — | — |
+| pipfile.lock | `general,filegroups/config` | 0 | — | — | — |
+| pkg_arch | `general,filegroups/archives` | 0 | — | — | — |
+| pkg_freebsd | `general,filegroups/archives` | 0 | — | — | — |
+| pnpm-lock.yaml | `general,filegroups/config` | 0 | — | — | — |
+| poetry.lock | `general,filegroups/config` | 0 | — | — | — |
+| pub | `general,filegroups/archives` | 0 | — | — | — |
+| pyproject.toml | `general,filegroups/config,filetypes/pyproject.toml` | 0 | 90.00% | 90.00% | 0.00% |
+| python | `general,filegroups/scripts,filetypes/python` | 2 | 53.46% | — | — |
+| registry | `general,filegroups/config` | 0 | — | — | — |
+| requirements.txt | `general,filegroups/config` | 0 | — | — | — |
+| rpm | `general,filegroups/archives` | 0 | — | — | — |
+| scala | `general,filegroups/source` | 0 | — | — | — |
+| snap | `general,filegroups/archives` | 0 | — | — | — |
+| squashfs | `general,filegroups/archives` | 0 | — | — | — |
+| src_info | `general,filegroups/config` | 0 | — | — | — |
+| static_lib | `general` | 0 | — | — | — |
+| tex | `general,filegroups/documents` | 0 | — | — | — |
+| text | `general,filegroups/text,filetypes/text` | 2 | 16.32% | — | — |
+| tiff | `general,filegroups/images` | 0 | — | — | — |
+| vbs | `general,filegroups/scripts,filetypes/vbs` | 2 | 91.00% | — | — |
+| vcf | `general` | 0 | — | — | — |
+| vsix_manifest | `general,filegroups/config` | 0 | — | — | — |
+| wav | `general,filegroups/audio` | 0 | — | — | — |
+| yaml | `general,filegroups/config,filetypes/yaml` | 0 | 33.33% | 33.33% | 0.00% |
+| yara | `general,filegroups/config` | 0 | — | — | — |
+| yarn.lock | `general,filegroups/config` | 0 | — | — | — |
+| zlib | `general` | 0 | — | — | — |
+| zst | `general` | 0 | — | — | — |
 
 ## Deployed OR-rule at L500 hostile
 
@@ -7230,178 +7574,6 @@ Per filetype, the OR-rule operating point and the gap to the best single route's
 | zlib | `general` | 0 | — | — | — |
 | zst | `general` | 0 | — | — | — |
 
-## Deployed OR-rule at L8000 hostile
-
-Per filetype, the OR-rule operating point and the gap to the best single route's recall at the SAME FP count.
-
-| Filetype | OR routes | OR FP | OR recall | Best single@OR-FP | Δ |
-| --- | --- | ---: | ---: | --- | ---: |
-| asp | `general,filegroups/scripts,filetypes/asp` | 0 | 0.00% | 100.00% | -100.00% |
-| bz2 | `general` | 0 | 0.00% | 100.00% | -100.00% |
-| cfml | `general,filegroups/scripts` | 0 | 0.00% | 100.00% | -100.00% |
-| cpan | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
-| cpio | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
-| deflate | `general` | 0 | 0.00% | 100.00% | -100.00% |
-| desktop_entry | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
-| gyp | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
-| jsp | `general,filegroups/scripts,filetypes/jsp` | 0 | 0.00% | 100.00% | -100.00% |
-| mirc | `general,filegroups/scripts` | 0 | 0.00% | 100.00% | -100.00% |
-| objective_c | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
-| package-lock.json | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
-| postscript | `general,filegroups/documents` | 0 | 0.00% | 100.00% | -100.00% |
-| reg | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
-| rpa | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
-| swift | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
-| systemd_service | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
-| zig | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
-| xz | `general` | 0 | 0.00% | 91.67% | -91.67% |
-| ne | `general,filegroups/native` | 0 | 6.78% | 96.61% | -89.83% |
-| vhd | `general,filegroups/archives` | 0 | 11.76% | 100.00% | -88.24% |
-| apk_alpine | `general,filegroups/archives` | 0 | 0.00% | 75.00% | -75.00% |
-| chrome_manifest | `general,filegroups/config` | 0 | 0.00% | 75.00% | -75.00% |
-| pkg_macos | `general,filegroups/archives` | 0 | 0.00% | 75.00% | -75.00% |
-| chm | `general,filegroups/archives,filetypes/chm` | 0 | 33.33% | 97.22% | -63.89% |
-| shellcode | `general,filegroups/machine_code` | 0 | 38.24% | 100.00% | -61.76% |
-| wasm | `general,filegroups/bytecode` | 0 | 50.00% | 100.00% | -50.00% |
-| webp | `general,filegroups/images` | 0 | 0.00% | 50.00% | -50.00% |
-| groovy | `general,filegroups/source,filetypes/groovy` | 3 | 44.44% | 77.78% | -33.33% |
-| fat_boot_sector | `general,filegroups/machine_code` | 1 | 77.78% | 100.00% | -22.22% |
-| asar | `general,filegroups/archives,filetypes/asar` | 0 | 64.29% | 85.71% | -21.43% |
-| deb | `general,filegroups/archives,filetypes/deb` | 3 | 30.00% | 50.00% | -20.00% |
-| markdown | `general,filegroups/documents,filetypes/markdown` | 1 | 18.18% | 27.27% | -9.09% |
-| vsix | `general,filegroups/archives,filetypes/vsix` | 0 | 81.82% | 90.91% | -9.09% |
-| csharp | `general,filegroups/source,filetypes/csharp` | 3 | 77.13% | 84.02% | -6.89% |
-| nupkg | `general,filegroups/archives,filetypes/nupkg` | 0 | 75.00% | 81.25% | -6.25% |
-| whl | `general,filegroups/archives,filetypes/whl` | 3 | 59.57% | 65.79% | -6.22% |
-| perl | `general,filegroups/scripts,filetypes/perl` | 0 | 83.67% | 89.80% | -6.12% |
-| github_actions | `general,filegroups/config,filetypes/github_actions` | 0 | 61.11% | 66.67% | -5.56% |
-| png | `general,filegroups/images,filetypes/png` | 3 | 86.35% | 91.25% | -4.90% |
-| 7z | `general,filegroups/archives,filetypes/7z` | 0 | 89.86% | 94.49% | -4.63% |
-| msi | `general,filegroups/archives,filetypes/msi` | 3 | 88.49% | 90.28% | -1.79% |
-| cab | `general,filegroups/archives,filetypes/cab` | 0 | 99.26% | 100.00% | -0.74% |
-| elf | `general,filegroups/native,filetypes/elf` | 3 | 99.65% | 99.75% | -0.11% |
-| rar | `general,filegroups/archives` | 0 | 98.80% | 98.91% | -0.10% |
-| batch | `general,filegroups/scripts,filetypes/batch` | 0 | 98.78% | 98.87% | -0.09% |
-| aiff | `general,filegroups/audio` | 0 | — | — | — |
-| apk_android | `general,filegroups/archives,filetypes/apk_android` | 8 | 89.98% | — | — |
-| applescript | `general,filegroups/scripts,filetypes/applescript` | 2 | 100.00% | — | — |
-| avif | `general,filegroups/images` | 0 | — | — | — |
-| beam | `general,filegroups/bytecode` | 0 | — | — | — |
-| bmp | `general,filegroups/images,filetypes/bmp` | 6 | 100.00% | — | — |
-| c | `general,filegroups/source,filetypes/c` | 15 | 59.43% | — | — |
-| cargo.lock | `general,filegroups/config` | 0 | — | — | — |
-| cargo.toml | `general,filegroups/config` | 0 | — | — | — |
-| certificate_signature | `general` | 0 | — | — | — |
-| clojure | `general,filegroups/source` | 0 | — | — | — |
-| cmake | `general,filegroups/build` | 0 | — | — | — |
-| composer | `general,filegroups/archives,filetypes/composer` | 2 | 100.00% | — | — |
-| composer.json | `general,filegroups/config` | 0 | — | — | — |
-| composer.lock | `general,filegroups/config` | 0 | — | — | — |
-| conda | `general,filegroups/archives` | 0 | — | — | — |
-| cran | `general,filegroups/archives` | 0 | — | — | — |
-| crate | `general,filegroups/archives,filetypes/crate` | 2 | 70.59% | — | — |
-| crx | `general,filegroups/archives,filetypes/crx` | 19 | 69.55% | — | — |
-| data | `general,filegroups/data,filegroups/data_recovery` | 10 | 93.28% | — | — |
-| dex | `general,filegroups/bytecode,filetypes/dex` | 5 | 100.00% | — | — |
-| dmg | `general,filegroups/archives,filetypes/dmg` | 10 | 97.44% | — | — |
-| dockerfile | `general,filegroups/build` | 0 | — | — | — |
-| dos_com | `general,filegroups/machine_code,filetypes/dos_com` | 2 | 77.27% | — | — |
-| egg | `general,filegroups/archives` | 0 | — | — | — |
-| elixir | `general,filegroups/source` | 0 | — | — | — |
-| flatpak | `general,filegroups/archives` | 0 | — | — | — |
-| font | `general` | 0 | 0.00% | 0.00% | 0.00% |
-| gem | `general,filegroups/archives,filetypes/gem` | 1 | 99.04% | 99.04% | 0.00% |
-| gemfile.lock | `general,filegroups/config` | 0 | — | — | — |
-| gentoo_binpkg | `general,filegroups/archives` | 0 | — | — | — |
-| gif | `general,filegroups/images,filetypes/gif` | 0 | 71.43% | 71.43% | 0.00% |
-| go | `general,filegroups/source,filetypes/go` | 8 | 54.42% | — | — |
-| go.mod | `general,filegroups/config` | 0 | 0.00% | 0.00% | 0.00% |
-| go.sum | `general,filegroups/config` | 0 | — | — | — |
-| go_module | `general,filegroups/archives,filetypes/go_module` | 15 | 76.28% | — | — |
-| gz | `general` | 6 | 54.42% | — | — |
-| hackage | `general,filegroups/archives` | 0 | — | — | — |
-| hex | `general,filegroups/archives` | 0 | — | — | — |
-| html | `general,filegroups/documents,filetypes/html` | 6 | 91.46% | — | — |
-| ico | `general,filegroups/images,filetypes/ico` | 3 | 92.31% | 92.31% | 0.00% |
-| ics | `general` | 0 | — | — | — |
-| image4_trustcache | `general` | 0 | — | — | — |
-| ipa | `general,filegroups/archives` | 0 | — | — | — |
-| ircii | `general,filegroups/scripts` | 0 | — | — | — |
-| iso | `general,filegroups/archives` | 2 | 95.02% | — | — |
-| jar | `general,filegroups/archives,filetypes/jar` | 7 | 92.65% | — | — |
-| java | `general,filegroups/source,filetypes/java` | 4 | 96.80% | — | — |
-| java_class | `general,filegroups/bytecode,filetypes/java_class` | 8 | 99.70% | — | — |
-| javascript | `general,filegroups/scripts,filetypes/javascript` | 92 | 81.79% | — | — |
-| jpeg | `general,filegroups/images,filetypes/jpeg` | 7 | 52.10% | — | — |
-| json | `general,filegroups/config,filetypes/json` | 6 | 98.62% | — | — |
-| kotlin | `general,filegroups/source,filetypes/kotlin` | 14 | 99.85% | — | — |
-| lnk | `general,filegroups/config,filetypes/lnk` | 4 | 98.43% | — | — |
-| lua | `general,filegroups/scripts,filetypes/lua` | 12 | 93.55% | — | — |
-| lzma | `general` | 0 | — | — | — |
-| makefile | `general,filegroups/build,filetypes/makefile` | 2 | 78.79% | — | — |
-| mp3 | `general,filegroups/audio,filetypes/mp3` | 976 | 100.00% | — | — |
-| mp4 | `general` | 0 | — | — | — |
-| nib | `general,filegroups/config` | 0 | — | — | — |
-| npm | `general,filegroups/archives,filetypes/npm` | 10 | 60.31% | — | — |
-| nrbf | `general` | 0 | 0.00% | 0.00% | 0.00% |
-| oci_image | `general,filegroups/archives` | 0 | — | — | — |
-| odf | `general,filegroups/documents` | 0 | — | — | — |
-| ole_doc | `general,filegroups/documents,filetypes/ole_doc` | 10 | 98.83% | — | — |
-| ooxml | `general,filegroups/documents,filetypes/ooxml` | 4 | 97.28% | — | — |
-| package.json | `general,filegroups/config,filetypes/package.json` | 13 | 98.62% | — | — |
-| pbxproj | `general,filegroups/build` | 0 | — | — | — |
-| pdf | `general,filegroups/documents,filetypes/pdf` | 5 | 99.12% | — | — |
-| pe | `general,filegroups/native,filetypes/pe` | 5 | 90.32% | — | — |
-| pgp_signature | `general` | 0 | — | — | — |
-| phar | `general,filegroups/archives` | 0 | — | — | — |
-| php | `general,filegroups/scripts,filetypes/php` | 2 | 89.65% | — | — |
-| pickle | `general` | 0 | — | — | — |
-| pipfile.lock | `general,filegroups/config` | 0 | — | — | — |
-| pkg_arch | `general,filegroups/archives` | 0 | — | — | — |
-| pkg_freebsd | `general,filegroups/archives` | 0 | — | — | — |
-| pkg_info | `general,filegroups/config,filetypes/pkg_info` | 5 | 93.78% | — | — |
-| plist | `general,filegroups/config,filetypes/plist` | 3 | 100.00% | 100.00% | 0.00% |
-| pnpm-lock.yaml | `general,filegroups/config` | 0 | — | — | — |
-| poetry.lock | `general,filegroups/config` | 0 | — | — | — |
-| powershell | `general,filegroups/scripts,filetypes/powershell` | 9 | 95.13% | — | — |
-| pub | `general,filegroups/archives` | 0 | — | — | — |
-| pyproject.toml | `general,filegroups/config,filetypes/pyproject.toml` | 2 | 90.00% | — | — |
-| python | `general,filegroups/scripts,filetypes/python` | 6 | 70.14% | — | — |
-| python_bytecode | `general,filegroups/bytecode,filetypes/python_bytecode` | 8 | 88.77% | — | — |
-| python_sdist | `general,filegroups/archives,filetypes/python_sdist` | 2 | 85.93% | — | — |
-| registry | `general,filegroups/config` | 0 | — | — | — |
-| requirements.txt | `general,filegroups/config` | 0 | — | — | — |
-| rpm | `general,filegroups/archives` | 0 | — | — | — |
-| rtf | `general,filegroups/documents,filetypes/rtf` | 129 | 100.00% | — | — |
-| ruby | `general,filegroups/scripts,filetypes/ruby` | 22 | 98.51% | — | — |
-| rust | `general,filegroups/source,filetypes/rust` | 61 | 78.67% | — | — |
-| scala | `general,filegroups/source` | 0 | — | — | — |
-| shell | `general,filegroups/scripts,filetypes/shell` | 16 | 95.48% | — | — |
-| snap | `general,filegroups/archives` | 0 | — | — | — |
-| squashfs | `general,filegroups/archives` | 0 | — | — | — |
-| src_info | `general,filegroups/config` | 0 | — | — | — |
-| static-lib | `general,filegroups/native,filetypes/static-lib` | 24 | 98.51% | — | — |
-| static_lib | `general` | 0 | — | — | — |
-| svg | `general,filegroups/images` | 0 | 50.00% | 50.00% | 0.00% |
-| tar | `general,filegroups/archives,filetypes/tar` | 7 | 77.30% | — | — |
-| tex | `general,filegroups/documents` | 0 | — | — | — |
-| text | `general,filegroups/text,filetypes/text` | 13 | 58.04% | — | — |
-| tiff | `general,filegroups/images` | 0 | — | — | — |
-| unknown | `general` | 6 | 13.26% | — | — |
-| vbs | `general,filegroups/scripts,filetypes/vbs` | 16 | 97.79% | — | — |
-| vcf | `general` | 0 | — | — | — |
-| vsix_manifest | `general,filegroups/config` | 0 | — | — | — |
-| wav | `general,filegroups/audio` | 0 | — | — | — |
-| xml | `general,filegroups/config,filetypes/xml` | 17 | 66.45% | — | — |
-| xpi | `general,filegroups/archives,filetypes/xpi` | 0 | 100.00% | 100.00% | 0.00% |
-| yaml | `general,filegroups/config,filetypes/yaml` | 6 | 33.33% | — | — |
-| yara | `general,filegroups/config` | 0 | — | — | — |
-| yarn.lock | `general,filegroups/config` | 0 | — | — | — |
-| zip | `general,filegroups/archives,filetypes/zip` | 14 | 72.91% | — | — |
-| zlib | `general` | 0 | — | — | — |
-| zst | `general` | 0 | — | — | — |
-| macho | `general,filegroups/native,filetypes/macho` | 1 | 91.45% | 91.31% | 0.14% |
-
 ## Deployed OR-rule at L10000 hostile
 
 Per filetype, the OR-rule operating point and the gap to the best single route's recall at the SAME FP count.
@@ -7573,6 +7745,178 @@ Per filetype, the OR-rule operating point and the gap to the best single route's
 | zlib | `general` | 0 | — | — | — |
 | zst | `general` | 0 | — | — | — |
 | macho | `general,filegroups/native,filetypes/macho` | 1 | 91.86% | 91.31% | 0.55% |
+
+## Deployed OR-rule at L12000 hostile
+
+Per filetype, the OR-rule operating point and the gap to the best single route's recall at the SAME FP count.
+
+| Filetype | OR routes | OR FP | OR recall | Best single@OR-FP | Δ |
+| --- | --- | ---: | ---: | --- | ---: |
+| bz2 | `general` | 0 | 0.00% | 100.00% | -100.00% |
+| cpan | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| cpio | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| deflate | `general` | 0 | 0.00% | 100.00% | -100.00% |
+| desktop_entry | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| mirc | `general,filegroups/scripts` | 0 | 0.00% | 100.00% | -100.00% |
+| objective_c | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
+| package-lock.json | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| postscript | `general,filegroups/documents` | 0 | 0.00% | 100.00% | -100.00% |
+| reg | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| rpa | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| swift | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
+| systemd_service | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| zig | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
+| asp | `general,filegroups/scripts,filetypes/asp` | 0 | 6.38% | 100.00% | -93.62% |
+| xz | `general` | 0 | 0.00% | 91.67% | -91.67% |
+| vhd | `general,filegroups/archives` | 0 | 11.76% | 100.00% | -88.24% |
+| ne | `general,filegroups/native` | 0 | 8.47% | 96.61% | -88.14% |
+| jsp | `general,filegroups/scripts,filetypes/jsp` | 0 | 13.04% | 100.00% | -86.96% |
+| apk_alpine | `general,filegroups/archives` | 0 | 0.00% | 75.00% | -75.00% |
+| chrome_manifest | `general,filegroups/config` | 0 | 0.00% | 75.00% | -75.00% |
+| pkg_macos | `general,filegroups/archives` | 0 | 0.00% | 75.00% | -75.00% |
+| shellcode | `general,filegroups/machine_code` | 0 | 38.24% | 100.00% | -61.76% |
+| chm | `general,filegroups/archives,filetypes/chm` | 0 | 38.89% | 97.22% | -58.33% |
+| wasm | `general,filegroups/bytecode` | 0 | 50.00% | 100.00% | -50.00% |
+| webp | `general,filegroups/images` | 0 | 0.00% | 50.00% | -50.00% |
+| fat_boot_sector | `general,filegroups/machine_code` | 1 | 77.78% | 100.00% | -22.22% |
+| groovy | `general,filegroups/source,filetypes/groovy` | 3 | 55.56% | 77.78% | -22.22% |
+| asar | `general,filegroups/archives,filetypes/asar` | 0 | 64.29% | 85.71% | -21.43% |
+| deb | `general,filegroups/archives,filetypes/deb` | 3 | 30.00% | 50.00% | -20.00% |
+| markdown | `general,filegroups/documents,filetypes/markdown` | 1 | 18.18% | 27.27% | -9.09% |
+| vsix | `general,filegroups/archives,filetypes/vsix` | 0 | 81.82% | 90.91% | -9.09% |
+| nupkg | `general,filegroups/archives,filetypes/nupkg` | 0 | 75.00% | 81.25% | -6.25% |
+| github_actions | `general,filegroups/config,filetypes/github_actions` | 0 | 61.11% | 66.67% | -5.56% |
+| perl | `general,filegroups/scripts,filetypes/perl` | 0 | 85.71% | 89.80% | -4.08% |
+| 7z | `general,filegroups/archives,filetypes/7z` | 0 | 90.47% | 94.49% | -4.02% |
+| cab | `general,filegroups/archives,filetypes/cab` | 0 | 99.26% | 100.00% | -0.74% |
+| rar | `general,filegroups/archives` | 0 | 98.80% | 98.91% | -0.10% |
+| elf | `general,filegroups/native,filetypes/elf` | 3 | 99.66% | 99.75% | -0.09% |
+| aiff | `general,filegroups/audio` | 5 | — | — | — |
+| apk_android | `general,filegroups/archives,filetypes/apk_android` | 9 | 91.71% | — | — |
+| applescript | `general,filegroups/scripts,filetypes/applescript` | 2 | 100.00% | — | — |
+| avif | `general,filegroups/images` | 0 | — | — | — |
+| beam | `general,filegroups/bytecode` | 0 | — | — | — |
+| bmp | `general,filegroups/images,filetypes/bmp` | 7 | 100.00% | — | — |
+| c | `general,filegroups/source,filetypes/c` | 21 | 61.39% | — | — |
+| cargo.lock | `general,filegroups/config` | 0 | — | — | — |
+| cargo.toml | `general,filegroups/config` | 0 | — | — | — |
+| certificate_signature | `general` | 0 | — | — | — |
+| cfml | `general,filegroups/scripts` | 0 | 100.00% | 100.00% | 0.00% |
+| clojure | `general,filegroups/source` | 0 | — | — | — |
+| cmake | `general,filegroups/build` | 0 | — | — | — |
+| composer | `general,filegroups/archives,filetypes/composer` | 2 | 100.00% | — | — |
+| composer.json | `general,filegroups/config` | 0 | — | — | — |
+| composer.lock | `general,filegroups/config` | 0 | — | — | — |
+| conda | `general,filegroups/archives` | 0 | — | — | — |
+| cran | `general,filegroups/archives` | 0 | — | — | — |
+| crate | `general,filegroups/archives,filetypes/crate` | 2 | 70.59% | — | — |
+| crx | `general,filegroups/archives,filetypes/crx` | 25 | 73.25% | — | — |
+| csharp | `general,filegroups/source,filetypes/csharp` | 5 | 80.99% | — | — |
+| data | `general,filegroups/data,filegroups/data_recovery` | 12 | 94.60% | — | — |
+| dex | `general,filegroups/bytecode,filetypes/dex` | 5 | 100.00% | — | — |
+| dmg | `general,filegroups/archives,filetypes/dmg` | 11 | 97.44% | — | — |
+| dockerfile | `general,filegroups/build` | 0 | — | — | — |
+| dos_com | `general,filegroups/machine_code,filetypes/dos_com` | 2 | 77.34% | — | — |
+| egg | `general,filegroups/archives` | 0 | — | — | — |
+| elixir | `general,filegroups/source` | 0 | — | — | — |
+| flatpak | `general,filegroups/archives` | 0 | — | — | — |
+| font | `general` | 0 | 0.00% | 0.00% | 0.00% |
+| gem | `general,filegroups/archives,filetypes/gem` | 1 | 99.04% | 99.04% | 0.00% |
+| gemfile.lock | `general,filegroups/config` | 0 | — | — | — |
+| gentoo_binpkg | `general,filegroups/archives` | 0 | — | — | — |
+| gif | `general,filegroups/images,filetypes/gif` | 1 | 78.57% | 78.57% | 0.00% |
+| go | `general,filegroups/source,filetypes/go` | 8 | 57.71% | — | — |
+| go.mod | `general,filegroups/config` | 0 | 0.00% | 0.00% | 0.00% |
+| go.sum | `general,filegroups/config` | 0 | — | — | — |
+| go_module | `general,filegroups/archives,filetypes/go_module` | 18 | 79.93% | — | — |
+| gyp | `general,filegroups/config` | 0 | 100.00% | 100.00% | 0.00% |
+| gz | `general` | 7 | 54.42% | — | — |
+| hackage | `general,filegroups/archives` | 0 | — | — | — |
+| hex | `general,filegroups/archives` | 0 | — | — | — |
+| html | `general,filegroups/documents,filetypes/html` | 6 | 92.09% | — | — |
+| ico | `general,filegroups/images,filetypes/ico` | 3 | 92.31% | 92.31% | 0.00% |
+| ics | `general` | 0 | — | — | — |
+| image4_trustcache | `general` | 0 | — | — | — |
+| ipa | `general,filegroups/archives` | 0 | — | — | — |
+| ircii | `general,filegroups/scripts` | 0 | — | — | — |
+| iso | `general,filegroups/archives` | 2 | 95.02% | — | — |
+| jar | `general,filegroups/archives,filetypes/jar` | 8 | 92.65% | — | — |
+| java | `general,filegroups/source,filetypes/java` | 5 | 96.80% | — | — |
+| java_class | `general,filegroups/bytecode,filetypes/java_class` | 11 | 99.70% | — | — |
+| javascript | `general,filegroups/scripts,filetypes/javascript` | 125 | 83.80% | — | — |
+| jpeg | `general,filegroups/images,filetypes/jpeg` | 11 | 57.14% | — | — |
+| json | `general,filegroups/config,filetypes/json` | 6 | 99.31% | — | — |
+| kotlin | `general,filegroups/source,filetypes/kotlin` | 14 | 99.85% | — | — |
+| lnk | `general,filegroups/config,filetypes/lnk` | 6 | 99.48% | — | — |
+| lua | `general,filegroups/scripts,filetypes/lua` | 15 | 93.55% | — | — |
+| lzma | `general` | 0 | — | — | — |
+| makefile | `general,filegroups/build,filetypes/makefile` | 2 | 78.79% | — | — |
+| mp3 | `general,filegroups/audio,filetypes/mp3` | 976 | 100.00% | — | — |
+| mp4 | `general` | 0 | — | — | — |
+| msi | `general,filegroups/archives,filetypes/msi` | 4 | 89.09% | — | — |
+| nib | `general,filegroups/config` | 0 | — | — | — |
+| npm | `general,filegroups/archives,filetypes/npm` | 11 | 61.61% | — | — |
+| nrbf | `general` | 0 | 0.00% | 0.00% | 0.00% |
+| oci_image | `general,filegroups/archives` | 0 | — | — | — |
+| odf | `general,filegroups/documents` | 0 | — | — | — |
+| ole_doc | `general,filegroups/documents,filetypes/ole_doc` | 13 | 98.88% | — | — |
+| ooxml | `general,filegroups/documents,filetypes/ooxml` | 4 | 97.41% | — | — |
+| package.json | `general,filegroups/config,filetypes/package.json` | 14 | 98.98% | — | — |
+| pbxproj | `general,filegroups/build` | 0 | — | — | — |
+| pdf | `general,filegroups/documents,filetypes/pdf` | 5 | 99.15% | — | — |
+| pe | `general,filegroups/native,filetypes/pe` | 7 | 91.38% | — | — |
+| pgp_signature | `general` | 0 | — | — | — |
+| phar | `general,filegroups/archives` | 0 | — | — | — |
+| pickle | `general` | 0 | — | — | — |
+| pipfile.lock | `general,filegroups/config` | 0 | — | — | — |
+| pkg_arch | `general,filegroups/archives` | 0 | — | — | — |
+| pkg_freebsd | `general,filegroups/archives` | 0 | — | — | — |
+| pkg_info | `general,filegroups/config,filetypes/pkg_info` | 6 | 96.65% | — | — |
+| plist | `general,filegroups/config,filetypes/plist` | 3 | 100.00% | 100.00% | 0.00% |
+| png | `general,filegroups/images,filetypes/png` | 6 | 87.69% | — | — |
+| pnpm-lock.yaml | `general,filegroups/config` | 0 | — | — | — |
+| poetry.lock | `general,filegroups/config` | 0 | — | — | — |
+| powershell | `general,filegroups/scripts,filetypes/powershell` | 9 | 95.48% | — | — |
+| pub | `general,filegroups/archives` | 0 | — | — | — |
+| pyproject.toml | `general,filegroups/config,filetypes/pyproject.toml` | 5 | 90.00% | — | — |
+| python | `general,filegroups/scripts,filetypes/python` | 8 | 71.38% | — | — |
+| python_bytecode | `general,filegroups/bytecode,filetypes/python_bytecode` | 8 | 88.77% | — | — |
+| python_sdist | `general,filegroups/archives,filetypes/python_sdist` | 2 | 86.58% | — | — |
+| registry | `general,filegroups/config` | 0 | — | — | — |
+| requirements.txt | `general,filegroups/config` | 0 | — | — | — |
+| rpm | `general,filegroups/archives` | 0 | — | — | — |
+| rtf | `general,filegroups/documents,filetypes/rtf` | 129 | 100.00% | — | — |
+| ruby | `general,filegroups/scripts,filetypes/ruby` | 42 | 99.07% | — | — |
+| rust | `general,filegroups/source,filetypes/rust` | 68 | 81.33% | — | — |
+| scala | `general,filegroups/source` | 0 | — | — | — |
+| shell | `general,filegroups/scripts,filetypes/shell` | 20 | 95.87% | — | — |
+| snap | `general,filegroups/archives` | 0 | — | — | — |
+| squashfs | `general,filegroups/archives` | 0 | — | — | — |
+| src_info | `general,filegroups/config` | 0 | — | — | — |
+| static-lib | `general,filegroups/native,filetypes/static-lib` | 51 | 98.51% | — | — |
+| static_lib | `general` | 0 | — | — | — |
+| svg | `general,filegroups/images` | 0 | 50.00% | 50.00% | 0.00% |
+| tar | `general,filegroups/archives,filetypes/tar` | 7 | 78.46% | — | — |
+| tex | `general,filegroups/documents` | 0 | — | — | — |
+| text | `general,filegroups/text,filetypes/text` | 21 | 63.36% | — | — |
+| tiff | `general,filegroups/images` | 0 | — | — | — |
+| unknown | `general` | 7 | 14.11% | — | — |
+| vbs | `general,filegroups/scripts,filetypes/vbs` | 21 | 98.00% | — | — |
+| vcf | `general` | 0 | — | — | — |
+| vsix_manifest | `general,filegroups/config` | 0 | — | — | — |
+| wav | `general,filegroups/audio` | 253 | — | — | — |
+| whl | `general,filegroups/archives,filetypes/whl` | 4 | 62.68% | — | — |
+| xml | `general,filegroups/config,filetypes/xml` | 22 | 69.97% | — | — |
+| xpi | `general,filegroups/archives,filetypes/xpi` | 0 | 100.00% | 100.00% | 0.00% |
+| yaml | `general,filegroups/config,filetypes/yaml` | 6 | 33.33% | — | — |
+| yara | `general,filegroups/config` | 0 | — | — | — |
+| yarn.lock | `general,filegroups/config` | 0 | — | — | — |
+| zip | `general,filegroups/archives,filetypes/zip` | 16 | 74.85% | — | — |
+| zlib | `general` | 0 | — | — | — |
+| zst | `general` | 0 | — | — | — |
+| batch | `general,filegroups/scripts,filetypes/batch` | 0 | 98.90% | 98.87% | 0.02% |
+| macho | `general,filegroups/native,filetypes/macho` | 1 | 92.00% | 91.31% | 0.69% |
+| php | `general,filegroups/scripts,filetypes/php` | 3 | 90.49% | 87.55% | 2.94% |
 
 ## Deployed OR-rule at L15000 hostile
 
@@ -7918,6 +8262,178 @@ Per filetype, the OR-rule operating point and the gap to the best single route's
 | batch | `general,filegroups/scripts,filetypes/batch` | 0 | 98.94% | 98.87% | 0.06% |
 | macho | `general,filegroups/native,filetypes/macho` | 1 | 92.00% | 91.31% | 0.69% |
 
+## Deployed OR-rule at L24000 hostile
+
+Per filetype, the OR-rule operating point and the gap to the best single route's recall at the SAME FP count.
+
+| Filetype | OR routes | OR FP | OR recall | Best single@OR-FP | Δ |
+| --- | --- | ---: | ---: | --- | ---: |
+| bz2 | `general` | 0 | 0.00% | 100.00% | -100.00% |
+| cpan | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| cpio | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| deflate | `general` | 0 | 0.00% | 100.00% | -100.00% |
+| desktop_entry | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| mirc | `general,filegroups/scripts` | 0 | 0.00% | 100.00% | -100.00% |
+| objective_c | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
+| package-lock.json | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| postscript | `general,filegroups/documents` | 0 | 0.00% | 100.00% | -100.00% |
+| reg | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| rpa | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| swift | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
+| systemd_service | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| zig | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
+| asp | `general,filegroups/scripts,filetypes/asp` | 0 | 6.38% | 100.00% | -93.62% |
+| xz | `general` | 0 | 0.00% | 91.67% | -91.67% |
+| vhd | `general,filegroups/archives` | 0 | 11.76% | 100.00% | -88.24% |
+| ne | `general,filegroups/native` | 0 | 8.47% | 96.61% | -88.14% |
+| jsp | `general,filegroups/scripts,filetypes/jsp` | 0 | 13.04% | 100.00% | -86.96% |
+| apk_alpine | `general,filegroups/archives` | 0 | 0.00% | 75.00% | -75.00% |
+| chrome_manifest | `general,filegroups/config` | 0 | 0.00% | 75.00% | -75.00% |
+| pkg_macos | `general,filegroups/archives` | 0 | 0.00% | 75.00% | -75.00% |
+| shellcode | `general,filegroups/machine_code` | 0 | 38.24% | 100.00% | -61.76% |
+| chm | `general,filegroups/archives,filetypes/chm` | 0 | 41.67% | 97.22% | -55.56% |
+| wasm | `general,filegroups/bytecode` | 0 | 50.00% | 100.00% | -50.00% |
+| webp | `general,filegroups/images` | 0 | 0.00% | 50.00% | -50.00% |
+| fat_boot_sector | `general,filegroups/machine_code` | 1 | 77.78% | 100.00% | -22.22% |
+| groovy | `general,filegroups/source,filetypes/groovy` | 3 | 55.56% | 77.78% | -22.22% |
+| asar | `general,filegroups/archives,filetypes/asar` | 0 | 64.29% | 85.71% | -21.43% |
+| deb | `general,filegroups/archives,filetypes/deb` | 3 | 30.00% | 50.00% | -20.00% |
+| nupkg | `general,filegroups/archives,filetypes/nupkg` | 0 | 75.00% | 81.25% | -6.25% |
+| vsix | `general,filegroups/archives,filetypes/vsix` | 0 | 84.85% | 90.91% | -6.06% |
+| 7z | `general,filegroups/archives,filetypes/7z` | 0 | 90.56% | 94.49% | -3.93% |
+| python_sdist | `general,filegroups/archives,filetypes/python_sdist` | 3 | 86.80% | 88.96% | -2.16% |
+| perl | `general,filegroups/scripts,filetypes/perl` | 0 | 87.76% | 89.80% | -2.04% |
+| cab | `general,filegroups/archives,filetypes/cab` | 0 | 99.26% | 100.00% | -0.74% |
+| rar | `general,filegroups/archives` | 0 | 98.80% | 98.91% | -0.10% |
+| aiff | `general,filegroups/audio` | 5 | — | — | — |
+| apk_android | `general,filegroups/archives,filetypes/apk_android` | 11 | 92.08% | — | — |
+| applescript | `general,filegroups/scripts,filetypes/applescript` | 2 | 100.00% | — | — |
+| avif | `general,filegroups/images` | 0 | — | — | — |
+| beam | `general,filegroups/bytecode` | 0 | — | — | — |
+| bmp | `general,filegroups/images,filetypes/bmp` | 9 | 100.00% | — | — |
+| c | `general,filegroups/source,filetypes/c` | 22 | 62.56% | — | — |
+| cargo.lock | `general,filegroups/config` | 0 | — | — | — |
+| cargo.toml | `general,filegroups/config` | 0 | — | — | — |
+| certificate_signature | `general` | 0 | — | — | — |
+| cfml | `general,filegroups/scripts` | 0 | 100.00% | 100.00% | 0.00% |
+| clojure | `general,filegroups/source` | 0 | — | — | — |
+| cmake | `general,filegroups/build` | 0 | — | — | — |
+| composer | `general,filegroups/archives,filetypes/composer` | 2 | 100.00% | — | — |
+| composer.json | `general,filegroups/config` | 0 | — | — | — |
+| composer.lock | `general,filegroups/config` | 0 | — | — | — |
+| conda | `general,filegroups/archives` | 0 | — | — | — |
+| cran | `general,filegroups/archives` | 0 | — | — | — |
+| crate | `general,filegroups/archives,filetypes/crate` | 2 | 70.59% | — | — |
+| crx | `general,filegroups/archives,filetypes/crx` | 26 | 75.31% | — | — |
+| csharp | `general,filegroups/source,filetypes/csharp` | 5 | 82.09% | — | — |
+| data | `general,filegroups/data,filegroups/data_recovery` | 12 | 94.86% | — | — |
+| dex | `general,filegroups/bytecode,filetypes/dex` | 5 | 100.00% | — | — |
+| dmg | `general,filegroups/archives,filetypes/dmg` | 12 | 100.00% | — | — |
+| dockerfile | `general,filegroups/build` | 0 | — | — | — |
+| dos_com | `general,filegroups/machine_code,filetypes/dos_com` | 2 | 77.34% | — | — |
+| egg | `general,filegroups/archives` | 0 | — | — | — |
+| elf | `general,filegroups/native,filetypes/elf` | 4 | 99.67% | — | — |
+| elixir | `general,filegroups/source` | 0 | — | — | — |
+| flatpak | `general,filegroups/archives` | 0 | — | — | — |
+| font | `general` | 0 | 0.00% | 0.00% | 0.00% |
+| gem | `general,filegroups/archives,filetypes/gem` | 1 | 99.04% | 99.04% | 0.00% |
+| gemfile.lock | `general,filegroups/config` | 0 | — | — | — |
+| gentoo_binpkg | `general,filegroups/archives` | 0 | — | — | — |
+| gif | `general,filegroups/images,filetypes/gif` | 1 | 78.57% | 78.57% | 0.00% |
+| github_actions | `general,filegroups/config,filetypes/github_actions` | 0 | 66.67% | 66.67% | 0.00% |
+| go | `general,filegroups/source,filetypes/go` | 8 | 58.58% | — | — |
+| go.mod | `general,filegroups/config` | 0 | 0.00% | 0.00% | 0.00% |
+| go.sum | `general,filegroups/config` | 0 | — | — | — |
+| go_module | `general,filegroups/archives,filetypes/go_module` | 20 | 81.02% | — | — |
+| gyp | `general,filegroups/config` | 0 | 100.00% | 100.00% | 0.00% |
+| gz | `general` | 7 | 54.42% | — | — |
+| hackage | `general,filegroups/archives` | 0 | — | — | — |
+| hex | `general,filegroups/archives` | 0 | — | — | — |
+| html | `general,filegroups/documents,filetypes/html` | 7 | 92.38% | — | — |
+| ico | `general,filegroups/images,filetypes/ico` | 3 | 92.31% | 92.31% | 0.00% |
+| ics | `general` | 0 | — | — | — |
+| image4_trustcache | `general` | 0 | — | — | — |
+| ipa | `general,filegroups/archives` | 0 | — | — | — |
+| ircii | `general,filegroups/scripts` | 0 | — | — | — |
+| iso | `general,filegroups/archives` | 2 | 95.02% | — | — |
+| jar | `general,filegroups/archives,filetypes/jar` | 9 | 92.65% | — | — |
+| java | `general,filegroups/source,filetypes/java` | 7 | 97.33% | — | — |
+| java_class | `general,filegroups/bytecode,filetypes/java_class` | 14 | 99.70% | — | — |
+| javascript | `general,filegroups/scripts,filetypes/javascript` | 147 | 84.61% | — | — |
+| jpeg | `general,filegroups/images,filetypes/jpeg` | 13 | 58.82% | — | — |
+| json | `general,filegroups/config,filetypes/json` | 7 | 100.00% | — | — |
+| kotlin | `general,filegroups/source,filetypes/kotlin` | 16 | 99.85% | — | — |
+| lnk | `general,filegroups/config,filetypes/lnk` | 8 | 99.48% | — | — |
+| lua | `general,filegroups/scripts,filetypes/lua` | 16 | 93.55% | — | — |
+| lzma | `general` | 0 | — | — | — |
+| makefile | `general,filegroups/build,filetypes/makefile` | 2 | 78.79% | — | — |
+| markdown | `general,filegroups/documents,filetypes/markdown` | 2 | 18.18% | — | — |
+| mp3 | `general,filegroups/audio,filetypes/mp3` | 976 | 100.00% | — | — |
+| mp4 | `general` | 0 | — | — | — |
+| msi | `general,filegroups/archives,filetypes/msi` | 4 | 89.24% | — | — |
+| nib | `general,filegroups/config` | 0 | — | — | — |
+| npm | `general,filegroups/archives,filetypes/npm` | 15 | 62.24% | — | — |
+| nrbf | `general` | 0 | 0.00% | 0.00% | 0.00% |
+| oci_image | `general,filegroups/archives` | 0 | — | — | — |
+| odf | `general,filegroups/documents` | 0 | — | — | — |
+| ole_doc | `general,filegroups/documents,filetypes/ole_doc` | 15 | 98.96% | — | — |
+| ooxml | `general,filegroups/documents,filetypes/ooxml` | 4 | 97.45% | — | — |
+| package.json | `general,filegroups/config,filetypes/package.json` | 14 | 99.13% | — | — |
+| pbxproj | `general,filegroups/build` | 0 | — | — | — |
+| pdf | `general,filegroups/documents,filetypes/pdf` | 6 | 99.18% | — | — |
+| pe | `general,filegroups/native,filetypes/pe` | 8 | 91.92% | — | — |
+| pgp_signature | `general` | 0 | — | — | — |
+| phar | `general,filegroups/archives` | 0 | — | — | — |
+| php | `general,filegroups/scripts,filetypes/php` | 4 | 90.77% | — | — |
+| pickle | `general` | 0 | — | — | — |
+| pipfile.lock | `general,filegroups/config` | 0 | — | — | — |
+| pkg_arch | `general,filegroups/archives` | 0 | — | — | — |
+| pkg_freebsd | `general,filegroups/archives` | 0 | — | — | — |
+| pkg_info | `general,filegroups/config,filetypes/pkg_info` | 6 | 96.65% | — | — |
+| plist | `general,filegroups/config,filetypes/plist` | 3 | 100.00% | 100.00% | 0.00% |
+| png | `general,filegroups/images,filetypes/png` | 7 | 88.17% | — | — |
+| pnpm-lock.yaml | `general,filegroups/config` | 0 | — | — | — |
+| poetry.lock | `general,filegroups/config` | 0 | — | — | — |
+| powershell | `general,filegroups/scripts,filetypes/powershell` | 9 | 95.59% | — | — |
+| pub | `general,filegroups/archives` | 0 | — | — | — |
+| pyproject.toml | `general,filegroups/config,filetypes/pyproject.toml` | 10 | 90.00% | — | — |
+| python | `general,filegroups/scripts,filetypes/python` | 10 | 72.36% | — | — |
+| python_bytecode | `general,filegroups/bytecode,filetypes/python_bytecode` | 8 | 89.84% | — | — |
+| registry | `general,filegroups/config` | 0 | — | — | — |
+| requirements.txt | `general,filegroups/config` | 0 | — | — | — |
+| rpm | `general,filegroups/archives` | 0 | — | — | — |
+| rtf | `general,filegroups/documents,filetypes/rtf` | 129 | 100.00% | — | — |
+| ruby | `general,filegroups/scripts,filetypes/ruby` | 118 | 99.16% | — | — |
+| rust | `general,filegroups/source,filetypes/rust` | 70 | 81.33% | — | — |
+| scala | `general,filegroups/source` | 0 | — | — | — |
+| shell | `general,filegroups/scripts,filetypes/shell` | 20 | 96.12% | — | — |
+| snap | `general,filegroups/archives` | 0 | — | — | — |
+| squashfs | `general,filegroups/archives` | 0 | — | — | — |
+| src_info | `general,filegroups/config` | 0 | — | — | — |
+| static-lib | `general,filegroups/native,filetypes/static-lib` | 1013 | 100.00% | — | — |
+| static_lib | `general` | 0 | — | — | — |
+| svg | `general,filegroups/images` | 0 | 50.00% | 50.00% | 0.00% |
+| tar | `general,filegroups/archives,filetypes/tar` | 7 | 79.29% | — | — |
+| tex | `general,filegroups/documents` | 0 | — | — | — |
+| text | `general,filegroups/text,filetypes/text` | 24 | 64.97% | — | — |
+| tiff | `general,filegroups/images` | 0 | — | — | — |
+| unknown | `general` | 9 | 14.40% | — | — |
+| vbs | `general,filegroups/scripts,filetypes/vbs` | 24 | 98.32% | — | — |
+| vcf | `general` | 0 | — | — | — |
+| vsix_manifest | `general,filegroups/config` | 0 | — | — | — |
+| wav | `general,filegroups/audio` | 597 | — | — | — |
+| whl | `general,filegroups/archives,filetypes/whl` | 5 | 64.16% | — | — |
+| xml | `general,filegroups/config,filetypes/xml` | 24 | 71.57% | — | — |
+| xpi | `general,filegroups/archives,filetypes/xpi` | 1 | 100.00% | 100.00% | 0.00% |
+| yaml | `general,filegroups/config,filetypes/yaml` | 6 | 33.33% | — | — |
+| yara | `general,filegroups/config` | 0 | — | — | — |
+| yarn.lock | `general,filegroups/config` | 0 | — | — | — |
+| zip | `general,filegroups/archives,filetypes/zip` | 16 | 75.55% | — | — |
+| zlib | `general` | 0 | — | — | — |
+| zst | `general` | 0 | — | — | — |
+| batch | `general,filegroups/scripts,filetypes/batch` | 0 | 98.94% | 98.87% | 0.06% |
+| macho | `general,filegroups/native,filetypes/macho` | 1 | 92.14% | 91.31% | 0.83% |
+
 ## Deployed OR-rule at L25000 hostile
 
 Per filetype, the OR-rule operating point and the gap to the best single route's recall at the SAME FP count.
@@ -8089,3 +8605,175 @@ Per filetype, the OR-rule operating point and the gap to the best single route's
 | zst | `general` | 0 | — | — | — |
 | batch | `general,filegroups/scripts,filetypes/batch` | 0 | 98.94% | 98.87% | 0.06% |
 | macho | `general,filegroups/native,filetypes/macho` | 1 | 92.14% | 91.31% | 0.83% |
+
+## Deployed OR-rule at L32767 hostile
+
+Per filetype, the OR-rule operating point and the gap to the best single route's recall at the SAME FP count.
+
+| Filetype | OR routes | OR FP | OR recall | Best single@OR-FP | Δ |
+| --- | --- | ---: | ---: | --- | ---: |
+| bz2 | `general` | 0 | 0.00% | 100.00% | -100.00% |
+| cpan | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| cpio | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| deflate | `general` | 0 | 0.00% | 100.00% | -100.00% |
+| desktop_entry | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| mirc | `general,filegroups/scripts` | 0 | 0.00% | 100.00% | -100.00% |
+| objective_c | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
+| package-lock.json | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| postscript | `general,filegroups/documents` | 0 | 0.00% | 100.00% | -100.00% |
+| reg | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| rpa | `general,filegroups/archives` | 0 | 0.00% | 100.00% | -100.00% |
+| swift | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
+| systemd_service | `general,filegroups/config` | 0 | 0.00% | 100.00% | -100.00% |
+| zig | `general,filegroups/source` | 0 | 0.00% | 100.00% | -100.00% |
+| xz | `general` | 0 | 0.00% | 91.67% | -91.67% |
+| asp | `general,filegroups/scripts,filetypes/asp` | 0 | 8.51% | 100.00% | -91.49% |
+| vhd | `general,filegroups/archives` | 0 | 11.76% | 100.00% | -88.24% |
+| ne | `general,filegroups/native` | 0 | 8.47% | 96.61% | -88.14% |
+| jsp | `general,filegroups/scripts,filetypes/jsp` | 0 | 17.39% | 100.00% | -82.61% |
+| apk_alpine | `general,filegroups/archives` | 0 | 0.00% | 75.00% | -75.00% |
+| chrome_manifest | `general,filegroups/config` | 0 | 0.00% | 75.00% | -75.00% |
+| pkg_macos | `general,filegroups/archives` | 0 | 0.00% | 75.00% | -75.00% |
+| shellcode | `general,filegroups/machine_code` | 0 | 38.24% | 100.00% | -61.76% |
+| chm | `general,filegroups/archives,filetypes/chm` | 0 | 44.44% | 97.22% | -52.78% |
+| wasm | `general,filegroups/bytecode` | 0 | 50.00% | 100.00% | -50.00% |
+| webp | `general,filegroups/images` | 0 | 0.00% | 50.00% | -50.00% |
+| fat_boot_sector | `general,filegroups/machine_code` | 1 | 77.78% | 100.00% | -22.22% |
+| groovy | `general,filegroups/source,filetypes/groovy` | 3 | 55.56% | 77.78% | -22.22% |
+| asar | `general,filegroups/archives,filetypes/asar` | 0 | 64.29% | 85.71% | -21.43% |
+| deb | `general,filegroups/archives,filetypes/deb` | 3 | 30.00% | 50.00% | -20.00% |
+| nupkg | `general,filegroups/archives,filetypes/nupkg` | 0 | 75.00% | 81.25% | -6.25% |
+| vsix | `general,filegroups/archives,filetypes/vsix` | 0 | 84.85% | 90.91% | -6.06% |
+| 7z | `general,filegroups/archives,filetypes/7z` | 0 | 90.65% | 94.49% | -3.85% |
+| python_sdist | `general,filegroups/archives,filetypes/python_sdist` | 3 | 86.80% | 88.96% | -2.16% |
+| cab | `general,filegroups/archives,filetypes/cab` | 0 | 99.26% | 100.00% | -0.74% |
+| rar | `general,filegroups/archives` | 0 | 98.80% | 98.91% | -0.10% |
+| aiff | `general,filegroups/audio` | 5 | — | — | — |
+| apk_android | `general,filegroups/archives,filetypes/apk_android` | 12 | 92.20% | — | — |
+| applescript | `general,filegroups/scripts,filetypes/applescript` | 2 | 100.00% | — | — |
+| avif | `general,filegroups/images` | 0 | — | — | — |
+| beam | `general,filegroups/bytecode` | 0 | — | — | — |
+| bmp | `general,filegroups/images,filetypes/bmp` | 10 | 100.00% | — | — |
+| c | `general,filegroups/source,filetypes/c` | 25 | 62.88% | — | — |
+| cargo.lock | `general,filegroups/config` | 0 | — | — | — |
+| cargo.toml | `general,filegroups/config` | 0 | — | — | — |
+| certificate_signature | `general` | 0 | — | — | — |
+| cfml | `general,filegroups/scripts` | 0 | 100.00% | 100.00% | 0.00% |
+| clojure | `general,filegroups/source` | 0 | — | — | — |
+| cmake | `general,filegroups/build` | 0 | — | — | — |
+| composer | `general,filegroups/archives,filetypes/composer` | 2 | 100.00% | — | — |
+| composer.json | `general,filegroups/config` | 0 | — | — | — |
+| composer.lock | `general,filegroups/config` | 0 | — | — | — |
+| conda | `general,filegroups/archives` | 0 | — | — | — |
+| cran | `general,filegroups/archives` | 0 | — | — | — |
+| crate | `general,filegroups/archives,filetypes/crate` | 2 | 70.59% | — | — |
+| crx | `general,filegroups/archives,filetypes/crx` | 26 | 75.72% | — | — |
+| csharp | `general,filegroups/source,filetypes/csharp` | 6 | 82.37% | — | — |
+| data | `general,filegroups/data,filegroups/data_recovery` | 12 | 94.99% | — | — |
+| dex | `general,filegroups/bytecode,filetypes/dex` | 6 | 100.00% | — | — |
+| dmg | `general,filegroups/archives,filetypes/dmg` | 12 | 100.00% | — | — |
+| dockerfile | `general,filegroups/build` | 0 | — | — | — |
+| dos_com | `general,filegroups/machine_code,filetypes/dos_com` | 2 | 77.34% | — | — |
+| egg | `general,filegroups/archives` | 0 | — | — | — |
+| elf | `general,filegroups/native,filetypes/elf` | 4 | 99.68% | — | — |
+| elixir | `general,filegroups/source` | 0 | — | — | — |
+| flatpak | `general,filegroups/archives` | 0 | — | — | — |
+| font | `general` | 0 | 0.00% | 0.00% | 0.00% |
+| gem | `general,filegroups/archives,filetypes/gem` | 1 | 99.04% | 99.04% | 0.00% |
+| gemfile.lock | `general,filegroups/config` | 0 | — | — | — |
+| gentoo_binpkg | `general,filegroups/archives` | 0 | — | — | — |
+| gif | `general,filegroups/images,filetypes/gif` | 1 | 78.57% | 78.57% | 0.00% |
+| github_actions | `general,filegroups/config,filetypes/github_actions` | 0 | 66.67% | 66.67% | 0.00% |
+| go | `general,filegroups/source,filetypes/go` | 8 | 59.10% | — | — |
+| go.mod | `general,filegroups/config` | 0 | 0.00% | 0.00% | 0.00% |
+| go.sum | `general,filegroups/config` | 0 | — | — | — |
+| go_module | `general,filegroups/archives,filetypes/go_module` | 23 | 81.39% | — | — |
+| gyp | `general,filegroups/config` | 0 | 100.00% | 100.00% | 0.00% |
+| gz | `general` | 7 | 54.42% | — | — |
+| hackage | `general,filegroups/archives` | 0 | — | — | — |
+| hex | `general,filegroups/archives` | 0 | — | — | — |
+| html | `general,filegroups/documents,filetypes/html` | 7 | 92.52% | — | — |
+| ico | `general,filegroups/images,filetypes/ico` | 3 | 92.31% | 92.31% | 0.00% |
+| ics | `general` | 0 | — | — | — |
+| image4_trustcache | `general` | 0 | — | — | — |
+| ipa | `general,filegroups/archives` | 0 | — | — | — |
+| ircii | `general,filegroups/scripts` | 0 | — | — | — |
+| iso | `general,filegroups/archives` | 2 | 95.02% | — | — |
+| jar | `general,filegroups/archives,filetypes/jar` | 9 | 92.65% | — | — |
+| java | `general,filegroups/source,filetypes/java` | 7 | 97.33% | — | — |
+| java_class | `general,filegroups/bytecode,filetypes/java_class` | 16 | 99.70% | — | — |
+| javascript | `general,filegroups/scripts,filetypes/javascript` | 156 | 84.97% | — | — |
+| jpeg | `general,filegroups/images,filetypes/jpeg` | 13 | 58.82% | — | — |
+| json | `general,filegroups/config,filetypes/json` | 8 | 100.00% | — | — |
+| kotlin | `general,filegroups/source,filetypes/kotlin` | 16 | 99.88% | — | — |
+| lnk | `general,filegroups/config,filetypes/lnk` | 9 | 99.48% | — | — |
+| lua | `general,filegroups/scripts,filetypes/lua` | 16 | 93.55% | — | — |
+| lzma | `general` | 0 | — | — | — |
+| makefile | `general,filegroups/build,filetypes/makefile` | 2 | 78.79% | — | — |
+| markdown | `general,filegroups/documents,filetypes/markdown` | 2 | 18.18% | — | — |
+| mp3 | `general,filegroups/audio,filetypes/mp3` | 976 | 100.00% | — | — |
+| mp4 | `general` | 0 | — | — | — |
+| msi | `general,filegroups/archives,filetypes/msi` | 4 | 89.39% | — | — |
+| nib | `general,filegroups/config` | 0 | — | — | — |
+| npm | `general,filegroups/archives,filetypes/npm` | 18 | 62.44% | — | — |
+| nrbf | `general` | 0 | 0.00% | 0.00% | 0.00% |
+| oci_image | `general,filegroups/archives` | 0 | — | — | — |
+| odf | `general,filegroups/documents` | 0 | — | — | — |
+| ole_doc | `general,filegroups/documents,filetypes/ole_doc` | 15 | 98.98% | — | — |
+| ooxml | `general,filegroups/documents,filetypes/ooxml` | 4 | 97.52% | — | — |
+| package.json | `general,filegroups/config,filetypes/package.json` | 14 | 99.20% | — | — |
+| pbxproj | `general,filegroups/build` | 0 | — | — | — |
+| pdf | `general,filegroups/documents,filetypes/pdf` | 6 | 99.19% | — | — |
+| pe | `general,filegroups/native,filetypes/pe` | 8 | 92.14% | — | — |
+| perl | `general,filegroups/scripts,filetypes/perl` | 1 | 89.80% | 89.80% | 0.00% |
+| pgp_signature | `general` | 0 | — | — | — |
+| phar | `general,filegroups/archives` | 0 | — | — | — |
+| php | `general,filegroups/scripts,filetypes/php` | 4 | 90.91% | — | — |
+| pickle | `general` | 0 | — | — | — |
+| pipfile.lock | `general,filegroups/config` | 0 | — | — | — |
+| pkg_arch | `general,filegroups/archives` | 0 | — | — | — |
+| pkg_freebsd | `general,filegroups/archives` | 0 | — | — | — |
+| pkg_info | `general,filegroups/config,filetypes/pkg_info` | 6 | 97.13% | — | — |
+| plist | `general,filegroups/config,filetypes/plist` | 3 | 100.00% | 100.00% | 0.00% |
+| png | `general,filegroups/images,filetypes/png` | 8 | 88.17% | — | — |
+| pnpm-lock.yaml | `general,filegroups/config` | 0 | — | — | — |
+| poetry.lock | `general,filegroups/config` | 0 | — | — | — |
+| powershell | `general,filegroups/scripts,filetypes/powershell` | 9 | 95.71% | — | — |
+| pub | `general,filegroups/archives` | 0 | — | — | — |
+| pyproject.toml | `general,filegroups/config,filetypes/pyproject.toml` | 10 | 90.00% | — | — |
+| python | `general,filegroups/scripts,filetypes/python` | 10 | 72.49% | — | — |
+| python_bytecode | `general,filegroups/bytecode,filetypes/python_bytecode` | 8 | 89.84% | — | — |
+| registry | `general,filegroups/config` | 0 | — | — | — |
+| requirements.txt | `general,filegroups/config` | 0 | — | — | — |
+| rpm | `general,filegroups/archives` | 0 | — | — | — |
+| rtf | `general,filegroups/documents,filetypes/rtf` | 129 | 100.00% | — | — |
+| ruby | `general,filegroups/scripts,filetypes/ruby` | 127 | 99.26% | — | — |
+| rust | `general,filegroups/source,filetypes/rust` | 71 | 81.33% | — | — |
+| scala | `general,filegroups/source` | 0 | — | — | — |
+| shell | `general,filegroups/scripts,filetypes/shell` | 20 | 96.21% | — | — |
+| snap | `general,filegroups/archives` | 0 | — | — | — |
+| squashfs | `general,filegroups/archives` | 0 | — | — | — |
+| src_info | `general,filegroups/config` | 0 | — | — | — |
+| static-lib | `general,filegroups/native,filetypes/static-lib` | 2309 | 100.00% | — | — |
+| static_lib | `general` | 0 | — | — | — |
+| svg | `general,filegroups/images` | 0 | 50.00% | 50.00% | 0.00% |
+| tar | `general,filegroups/archives,filetypes/tar` | 8 | 79.55% | — | — |
+| tex | `general,filegroups/documents` | 0 | — | — | — |
+| text | `general,filegroups/text,filetypes/text` | 25 | 65.59% | — | — |
+| tiff | `general,filegroups/images` | 0 | — | — | — |
+| unknown | `general` | 9 | 14.40% | — | — |
+| vbs | `general,filegroups/scripts,filetypes/vbs` | 25 | 98.32% | — | — |
+| vcf | `general` | 0 | — | — | — |
+| vsix_manifest | `general,filegroups/config` | 0 | — | — | — |
+| wav | `general,filegroups/audio` | 597 | — | — | — |
+| whl | `general,filegroups/archives,filetypes/whl` | 5 | 64.48% | — | — |
+| xml | `general,filegroups/config,filetypes/xml` | 27 | 71.88% | — | — |
+| xpi | `general,filegroups/archives,filetypes/xpi` | 1 | 100.00% | 100.00% | 0.00% |
+| yaml | `general,filegroups/config,filetypes/yaml` | 6 | 33.33% | — | — |
+| yara | `general,filegroups/config` | 0 | — | — | — |
+| yarn.lock | `general,filegroups/config` | 0 | — | — | — |
+| zip | `general,filegroups/archives,filetypes/zip` | 16 | 76.21% | — | — |
+| zlib | `general` | 0 | — | — | — |
+| zst | `general` | 0 | — | — | — |
+| batch | `general,filegroups/scripts,filetypes/batch` | 0 | 98.95% | 98.87% | 0.08% |
+| macho | `general,filegroups/native,filetypes/macho` | 1 | 92.41% | 91.31% | 1.10% |

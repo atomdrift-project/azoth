@@ -51,7 +51,7 @@
 | 20000 | hostile | 20000.0 | 1333 | 90.84% | 99.15% | 94.81% | 3061 | 50367.438775424576 | exceeds_adjusted_budget |
 | 25000 | hostile | 25000.0 | 1637 | 90.86% | 98.83% | 94.67% | 4227 | 69553.46739749091 | exceeds_adjusted_budget |
 
-At L500, the one-sided 95% upper bound is 1078.0319523546393 FP/100M (informational).
+At L1500, the one-sided 95% upper bound is 2191.5650922952914 FP/100M (informational).
 
 ## Routes exceeding their allowance
 

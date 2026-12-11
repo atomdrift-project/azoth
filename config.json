@@ -63752,7 +63752,7 @@
    }
   }
  ],
- "default_severity_level": 500,
+ "default_severity_level": 1500,
  "level_semantics": "population_rate_per_100M_v1",
  "level_curve": {
   "schema": "azoth.level_curve.v1",

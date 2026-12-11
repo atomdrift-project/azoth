@@ -8,23 +8,23 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 Routed ensemble (general + filegroup + filetype where applicable) on the `png` slice of the locked test partition: 1,040 malware / 64,020 benign (65,060 rows).
 
-| PR AUC | ROC AUC | F1 | Recall @ FPR 500 | Brier |
+| PR AUC | ROC AUC | F1 | Recall @ FPR 1500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.991324 | 0.999793 | 0.848283 | 73.65% | - |
+| 0.991324 | 0.999793 | 0.877023 | 78.17% | - |
 
 ## Specialist Performance
 
 `filetypes/png` specialist scored alone on the same held-out slice, using its saved thresholds.
 
-| PR AUC | ROC AUC | F1 | Recall @ FPR 500 | Brier | Δ vs EMBER 2024 |
+| PR AUC | ROC AUC | F1 | Recall @ FPR 1500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.993576 | 0.999867 | 0.837989 | 72.12% | 0.0010 | — |
+| 0.993576 | 0.999867 | 0.864776 | 76.25% | 0.0010 | — |
 
 ## Recall by FP level (pool-adjusted)
 
 <img src="recall_curve.svg" alt="png: recall by FP level (pool-adjusted)" height="300" />
 
-Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero observed calibration FPs; positive L allows `1 + (L - 1) * N / 100_000_000` for N benigns. See the [shared level definition](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md). The vertical dashed line marks the FPR 500 reported operating point.
+Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero observed calibration FPs; positive L allows `1 + (L - 1) * N / 100_000_000` for N benigns. See the [shared level definition](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md). The vertical dashed line marks the FPR 1500 reported operating point.
 
 ## Routing
 
