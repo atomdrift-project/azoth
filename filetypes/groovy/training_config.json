@@ -1,7 +1,7 @@
 {
   "schema": "azoth.model_config.v1",
   "route": "filetypes/groovy",
-  "updated_at": "2026-12-10T19:36:57.426710+00:00",
+  "updated_at": "2026-12-13T03:55:37.688692+00:00",
   "train_config": {
     "learner": "azoth",
     "seed": 42,
@@ -31,6 +31,8 @@
     "max_delta_step": 2.0,
     "boosting_type": "gbdt",
     "extra_trees": false,
+    "early_stopping_metric": "binary_logloss",
+    "min_boost_rounds": 100,
     "num_threads": 8
   },
   "feature_env": {

@@ -1,13 +1,20 @@
 {
   "version": 28,
   "abi_version": 20,
-  "feature_layout_hash": "e0d809434df347dfb9e9fac6e3b7c27c90c1ac5bd447571a68cf5eb45725c1d9",
+  "feature_layout_hash": "00766ffa939bcb4796fab07fa80621f54f852e99593c479e80a8bb5d5408327d",
   "presence_vocab": [
     "metadata",
     "metadata/encoded-payload",
+    "metadata/encoded-payload/base64",
     "metadata/encoded-payload/hex",
     "metadata/file",
+    "metadata/file/extension",
     "metadata/file/format",
+    "metadata/package",
+    "metadata/package/testing",
+    "micro-behaviors",
+    "micro-behaviors/os",
+    "micro-behaviors/os/module",
     "objectives",
     "objectives/evasion",
     "objectives/evasion/masquerade",
@@ -17,6 +24,7 @@
     "mp3"
   ],
   "element_vocab": [
+    "H(Os)Md",
     "Md",
     "O(Er)",
     "O(Er)Md"
@@ -27,11 +35,11 @@
   ],
   "ghost_vocab": [],
   "skeleton_vocab": [
-    "Md"
+    "Md",
+    "OErMd"
   ],
   "rare_element_vocab": [
-    "O(Er)",
-    "O(Er)Md"
+    "O(Er)"
   ],
   "trigram_vocab": [],
   "metric_vocab": [
@@ -112,18 +120,32 @@
   "feature_names": [
     "present:metadata",
     "present:metadata/encoded-payload",
+    "present:metadata/encoded-payload/base64",
     "present:metadata/encoded-payload/hex",
     "present:metadata/file",
+    "present:metadata/file/extension",
     "present:metadata/file/format",
+    "present:metadata/package",
+    "present:metadata/package/testing",
+    "present:micro-behaviors",
+    "present:micro-behaviors/os",
+    "present:micro-behaviors/os/module",
     "present:objectives",
     "present:objectives/evasion",
     "present:objectives/evasion/masquerade",
     "present:objectives/evasion/process",
     "maxcrit:metadata",
     "maxcrit:metadata/encoded-payload",
+    "maxcrit:metadata/encoded-payload/base64",
     "maxcrit:metadata/encoded-payload/hex",
     "maxcrit:metadata/file",
+    "maxcrit:metadata/file/extension",
     "maxcrit:metadata/file/format",
+    "maxcrit:metadata/package",
+    "maxcrit:metadata/package/testing",
+    "maxcrit:micro-behaviors",
+    "maxcrit:micro-behaviors/os",
+    "maxcrit:micro-behaviors/os/module",
     "maxcrit:objectives",
     "maxcrit:objectives/evasion",
     "maxcrit:objectives/evasion/masquerade",
@@ -234,6 +256,7 @@
     "struct:hostile_file_fraction",
     "struct:suspicious_file_count_log",
     "struct:hostile_file_count_log",
+    "elements:H(Os)Md",
     "elements:Md",
     "elements:O(Er)",
     "elements:O(Er)Md",
@@ -276,8 +299,8 @@
     "tierbi:s:objectives + s:objectives/evasion/process",
     "tierbi:s:objectives/evasion + s:objectives/evasion/process",
     "skeleton:Md",
+    "skeleton:OErMd",
     "rare:O(Er)",
-    "rare:O(Er)Md",
     "struct:packaged_capability",
     "struct:mtime_range_hours",
     "struct:mtime_std_dev_hours",
@@ -312,7 +335,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 201,
+  "total_features": 216,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

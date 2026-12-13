@@ -1,16 +1,20 @@
 {
   "version": 28,
   "abi_version": 20,
-  "feature_layout_hash": "3ce1388cae494e1e5584832142cd08094ceb103babf5343b77e95814d3a38088",
+  "feature_layout_hash": "7efc0dc2dfd6489b4404758df4fdd016b7bbd3622c7018cfc9b71566918b9e18",
   "presence_vocab": [
     "metadata",
     "metadata/encoded-payload",
     "metadata/encoded-payload/base64",
     "metadata/encoded-payload/hex",
+    "metadata/encoded-payload/url",
     "metadata/file",
     "metadata/file/format",
     "metadata/package",
     "metadata/package/testing",
+    "micro-behaviors",
+    "micro-behaviors/data",
+    "micro-behaviors/data/embedded",
     "objectives",
     "objectives/evasion",
     "objectives/evasion/masquerade"
@@ -30,7 +34,9 @@
     "metadata/package",
     "metadata/package/testing"
   ],
-  "skeleton_vocab": [],
+  "skeleton_vocab": [
+    "Md"
+  ],
   "rare_element_vocab": [
     "O(Er)Md"
   ],
@@ -97,10 +103,14 @@
     "present:metadata/encoded-payload",
     "present:metadata/encoded-payload/base64",
     "present:metadata/encoded-payload/hex",
+    "present:metadata/encoded-payload/url",
     "present:metadata/file",
     "present:metadata/file/format",
     "present:metadata/package",
     "present:metadata/package/testing",
+    "present:micro-behaviors",
+    "present:micro-behaviors/data",
+    "present:micro-behaviors/data/embedded",
     "present:objectives",
     "present:objectives/evasion",
     "present:objectives/evasion/masquerade",
@@ -108,10 +118,14 @@
     "maxcrit:metadata/encoded-payload",
     "maxcrit:metadata/encoded-payload/base64",
     "maxcrit:metadata/encoded-payload/hex",
+    "maxcrit:metadata/encoded-payload/url",
     "maxcrit:metadata/file",
     "maxcrit:metadata/file/format",
     "maxcrit:metadata/package",
     "maxcrit:metadata/package/testing",
+    "maxcrit:micro-behaviors",
+    "maxcrit:micro-behaviors/data",
+    "maxcrit:micro-behaviors/data/embedded",
     "maxcrit:objectives",
     "maxcrit:objectives/evasion",
     "maxcrit:objectives/evasion/masquerade",
@@ -245,6 +259,7 @@
     "ghost:metadata/encoded-payload/hex",
     "ghost:metadata/package",
     "ghost:metadata/package/testing",
+    "skeleton:Md",
     "rare:O(Er)Md",
     "struct:packaged_capability",
     "struct:mtime_range_hours",
@@ -279,7 +294,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 185,
+  "total_features": 194,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

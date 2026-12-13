@@ -6,7 +6,7 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Performance
 
-Training-time benchmark only (no test-partition rows for `bytecode`). ROC 0.998989, PR 0.998309, F1 0.9888 on 320,374 rows (1,788 mal / 318,586 ben).
+Training-time benchmark only (no test-partition rows for `bytecode`). ROC 0.999972, PR 0.998836, F1 0.9909 on 362,480 rows (1,982 mal / 360,498 ben).
 
 ## Routing
 
@@ -17,8 +17,8 @@ Files matching `bytecode` are scored by none. The ensemble's decisions apply the
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 1,934,607 (10,706 mal / 1,923,901 ben) |
-| Feature spec | 18602 features (`route_specific`) |
+| Train rows | 2,193,281 (11,884 mal / 2,181,397 ben) |
+| Feature spec | 19791 features (`route_specific`) |
 | n_estimators | 250 |
 | num_leaves | 96 |
 | max_depth | 12 |

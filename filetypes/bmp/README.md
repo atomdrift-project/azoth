@@ -6,25 +6,25 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `bmp` slice of the locked test partition: 11 malware / 98 benign (109 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `bmp` slice of the locked test partition: 11 malware / 107 benign (118 rows).
 
-| PR AUC | ROC AUC | F1 | Recall @ FPR 1500 | Brier |
+| PR AUC | ROC AUC | F1 | Recall @ FPR 1250 | Brier |
 |---:|---:|---:|---:|---:|
-| 1.000000 | 1.000000 | 0.956522 | 100.00% | - |
+| 1.000000 | 1.000000 | 1.000000 | 100.00% | - |
 
 ## Specialist Performance
 
 `filetypes/bmp` specialist scored alone on the same held-out slice, using its saved thresholds.
 
-| PR AUC | ROC AUC | F1 | Recall @ FPR 1500 | Brier | Δ vs EMBER 2024 |
+| PR AUC | ROC AUC | F1 | Recall @ FPR 1250 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 1.000000 | 1.000000 | 0.956522 | 100.00% | 0.0017 | — |
+| 1.000000 | 1.000000 | 1.000000 | 100.00% | 0.0001 | — |
 
 ## Recall by FP level (pool-adjusted)
 
 <img src="recall_curve.svg" alt="bmp: recall by FP level (pool-adjusted)" height="300" />
 
-Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero observed calibration FPs; positive L allows `1 + (L - 1) * N / 100_000_000` for N benigns. See the [shared level definition](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md). The vertical dashed line marks the FPR 1500 reported operating point.
+Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero observed calibration FPs; positive L allows `1 + (L - 1) * N / 100_000_000` for N benigns. See the [shared level definition](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md). The vertical dashed line marks the FPR 1250 reported operating point.
 
 ## Routing
 
@@ -35,8 +35,8 @@ Files matching `bmp` are scored by `filegroups/images`, `filetypes/bmp`, `genera
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 322 (69 mal / 253 ben) |
-| Feature spec | 185 features (`route_specific`) |
+| Train rows | 688 (69 mal / 619 ben) |
+| Feature spec | 194 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

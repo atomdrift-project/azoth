@@ -1,7 +1,7 @@
 {
   "schema": "azoth.model_config.v1",
   "route": "filetypes/perl",
-  "updated_at": "2026-12-10T19:34:58.178410+00:00",
+  "updated_at": "2026-12-13T03:40:41.449190+00:00",
   "train_config": {
     "learner": "azoth",
     "seed": 42,
@@ -31,6 +31,8 @@
     "max_delta_step": 5.0,
     "boosting_type": "gbdt",
     "extra_trees": false,
+    "early_stopping_metric": "binary_logloss",
+    "min_boost_rounds": 100,
     "num_threads": 32
   },
   "feature_env": {
@@ -99,7 +101,7 @@
     "COLLIMATOR_MIN_SAMPLE_SCORE": "0",
     "COLLIMATOR_MTIME_KURTOSIS": "0",
     "COLLIMATOR_NONSTANDARD_SECTION_SIGNAL": "0",
-    "COLLIMATOR_NUM_THREADS": "32",
+    "COLLIMATOR_NUM_THREADS": "8",
     "COLLIMATOR_OBJECTIVE_TRIGRAMS": "0",
     "COLLIMATOR_OVERLAY_SIGNAL": "0",
     "COLLIMATOR_PACKAGED_CAPABILITY_MODE": "paths",
@@ -116,7 +118,7 @@
     "COLLIMATOR_RULE_KEYWORD_VOCAB_MAX": "0",
     "COLLIMATOR_SCORE_WEIGHTED_TRAITS": "1",
     "COLLIMATOR_SEVERITY_FRACTION_FEATURES": "1",
-    "COLLIMATOR_SHARED_VOCAB_DIR": "out/nightly/resume/4764e7b61175c964159161cbaf3bf8ea2236e3654805713cabe012a1c831a9dc/11899786282/shared-vocabulary",
+    "COLLIMATOR_SHARED_VOCAB_DIR": "out/nightly/resume/4764e7b61175c964159161cbaf3bf8ea2236e3654805713cabe012a1c831a9dc/12032830644/shared-vocabulary",
     "COLLIMATOR_SILENT_PACKER_SIGNAL": "0",
     "COLLIMATOR_SIZE_NORMALIZED_METRICS": "0",
     "COLLIMATOR_SOFT_PRESENCE": "1",

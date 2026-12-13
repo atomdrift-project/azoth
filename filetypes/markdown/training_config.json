@@ -1,7 +1,7 @@
 {
   "schema": "azoth.model_config.v1",
   "route": "filetypes/markdown",
-  "updated_at": "2026-12-10T19:35:18.330567+00:00",
+  "updated_at": "2026-12-13T04:03:34.551848+00:00",
   "train_config": {
     "learner": "azoth",
     "seed": 44,
@@ -31,6 +31,8 @@
     "max_delta_step": 5.0,
     "boosting_type": "gbdt",
     "extra_trees": false,
+    "early_stopping_metric": "binary_logloss",
+    "min_boost_rounds": 100,
     "num_threads": 8
   },
   "feature_env": {
@@ -116,7 +118,7 @@
     "COLLIMATOR_RULE_KEYWORD_VOCAB_MAX": "0",
     "COLLIMATOR_SCORE_WEIGHTED_TRAITS": "1",
     "COLLIMATOR_SEVERITY_FRACTION_FEATURES": "0",
-    "COLLIMATOR_SHARED_VOCAB_DIR": "out/nightly/resume/4764e7b61175c964159161cbaf3bf8ea2236e3654805713cabe012a1c831a9dc/11899786282/shared-vocabulary",
+    "COLLIMATOR_SHARED_VOCAB_DIR": "out/nightly/resume/4764e7b61175c964159161cbaf3bf8ea2236e3654805713cabe012a1c831a9dc/12032830644/shared-vocabulary",
     "COLLIMATOR_SILENT_PACKER_SIGNAL": "0",
     "COLLIMATOR_SIZE_NORMALIZED_METRICS": "0",
     "COLLIMATOR_SOFT_PRESENCE": "1",

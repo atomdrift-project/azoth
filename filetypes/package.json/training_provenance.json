@@ -2,6 +2,6 @@
   "training_partitions": [
     "train"
   ],
-  "model_revision": "6d58450cedbd400bc72136be10fc05bab3f7c34e236eda15f8e70b5230912280",
-  "spec_revision": "fdd30476910bddf71ba5eaadcd80fdc0e64d705d88a37ab187acda0acceaac87"
+  "model_revision": "489835b16a46a480198c623414ceff6bacde3a56d4001a69b4789dc85331deaa",
+  "spec_revision": "0727e776d4abefb285957292f3ab43447d5d9a7c5e9f929ea5c82a63b30a07f0"
 }

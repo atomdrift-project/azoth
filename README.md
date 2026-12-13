@@ -1,85 +1,88 @@
 # Azoth
 
-Static malware detection by routed LightGBM ensemble. A general model scores every file; 73 per-filetype and 14 filegroup specialists score files in their domain (PE, ELF, JavaScript, PDF, and 69 more). A file is flagged when its combined score crosses the active operating point.
+Static malware detection by routed LightGBM ensemble. A general model scores every file; 74 per-filetype and 14 filegroup specialists score files in their domain (PE, ELF, JavaScript, PDF, and 70 more). A file is flagged when its combined score crosses the active operating point.
 
 Evidence differs by format: a PE's section table, a PDF's stream dictionary, a shell script's token distribution. A generalist learns averages across formats; a specialist learns the format itself.
 
-Loaded at scan time by [Atomdrift Scan](https://github.com/atomdrift-project/scan). Thresholds are fit on a 6,466,759-row dev split (12.5% of the labeled corpus); every number below comes from a disjoint 6,469,101-row locked test split.
+Loaded at scan time by [Atomdrift Scan](https://github.com/atomdrift-project/scan). Thresholds are fit on a 7,349,534-row dev split (12.5% of the labeled corpus); every number below comes from a disjoint 7,350,650-row locked test split.
 
 ## Operating points
 
-Azoth serves multiple operating points, tuned for the lowest false-positive rate that yields 77–84% recall. We recommend **1,500/100M** (**L5**) as the default false-positive rate (**84.17% recall**, 1,506/100M observed across covered file types on locked test).
+Azoth serves multiple operating points, tuned for the lowest false-positive rate that yields 77–84% recall. We recommend **1,250/100M** (**L5**) as the default false-positive rate (**84.32% recall**, 1,286/100M observed across covered file types on locked test).
 
 Select an operating point with a relative preset (`-0`..`-9` / `level=0..9`, default `-5`) or an exact budget (`--fpr N` / `fpr=N`, per 100M benign files). For the full `L0`–`L9` table, `--fpr` reference, and calibration diagnostics, see [LEVELS.md](LEVELS.md).
 
 ## Bundle layout
 
-Input is a JSON report from `cleave`; output is `benign` or `hostile`. `config.json` holds the served curve and thresholds. Routes live under `general/`, `filegroups/<name>/` (14), and `filetypes/<name>/` (73), each with ONNX tree ensembles (`models/seed_*.onnx`) and `feature_spec.json`. Scores are raw LightGBM probabilities.
+Input is a JSON report from `cleave`; output is `benign` or `hostile`. `config.json` holds the served curve and thresholds. Routes live under `general/`, `filegroups/<name>/` (14), and `filetypes/<name>/` (74), each with ONNX tree ensembles (`models/seed_*.onnx`) and `feature_spec.json`. Scores are raw LightGBM probabilities.
 
 Docs: [LEVELS.md](LEVELS.md) · [ENSEMBLE_MODEL.md](ENSEMBLE_MODEL.md) · [GENERALIST_MODEL.md](GENERALIST_MODEL.md). License: Apache 2.0.
 
 ## Per-filetype performance
 
-Frozen routing policies on locked test at **FPR 1500** (L5 default). PR AUC and ROC AUC rank served curve coordinates. Lists filetypes with ≥25 malware and ≥25 benign on test (or ≥100 each overall), excluding pure archive wrappers, `data`, and `unknown`. An ensemble can trail a specialist on test; results are reported verbatim.
+Frozen routing policies on locked test at **FPR 1250** (L5 default). PR AUC and ROC AUC rank served curve coordinates. Lists filetypes with ≥25 malware and ≥25 benign on test (or ≥100 each overall), excluding pure archive wrappers, `data`, and `unknown`. An ensemble can trail a specialist on test; results are reported verbatim.
 
-| File type | Test mal / ben | PR AUC | ROC AUC | F1 | Recall @ FPR 1500 | Δ vs EMBER 2024 |
+| File type | Test mal / ben | PR AUC | ROC AUC | F1 | Recall @ FPR 1250 | Δ vs EMBER 2024 |
 |---|---:|---:|---:|---:|---:|---:|
-| [`dex`](filetypes/dex/README.md) | 74 / 98 | 0.994489 | 0.996139 | 0.973684 | 100.00% | — |
-| [`kotlin`](filetypes/kotlin/README.md) | 3,254 / 10,765 | 0.999751 | 0.999763 | 0.998154 | 99.69% | — |
-| [`elf`](filetypes/elf/README.md) | 25,280 / 150,417 | 0.999951 | 0.999989 | 0.996547 | 99.32% | PR +0.006651 / ROC +0.006689 |
-| [`pdf`](filetypes/pdf/README.md) | 22,484 / 4,092 | 0.999908 | 0.999468 | 0.993532 | 98.71% | PR +0.006608 / ROC +0.008268 |
-| [`batch`](filetypes/batch/README.md) | 22,463 / 2,171 | 0.999992 | 0.999913 | 0.990744 | 98.17% | — |
-| [`gem`](filetypes/gem/README.md) | 313 / 16,637 | 0.995529 | 0.999688 | 0.990323 | 98.08% | — |
-| [`ole_doc`](filetypes/ole_doc/README.md) | 10,654 / 3,424 | 0.999919 | 0.999737 | 0.987938 | 97.63% | — |
-| [`java_class`](filetypes/java_class/README.md) | 1,686 / 203,940 | 0.999514 | 0.999994 | 0.986194 | 97.45% | — |
-| [`dmg`](filetypes/dmg/README.md) | 39 / 105 | 0.990776 | 0.995849 | 0.915663 | 97.44% | — |
-| [`json`](filetypes/json/README.md) | 145 / 89,176 | 0.998558 | 0.999998 | 0.975610 | 96.55% | — |
-| [`ooxml`](filetypes/ooxml/README.md) | 8,517 / 1,033 | 0.999923 | 0.999369 | 0.976694 | 95.46% | — |
-| [`lnk`](filetypes/lnk/README.md) | 572 / 158 | 0.999639 | 0.998650 | 0.975828 | 95.28% | — |
-| [`vbs`](filetypes/vbs/README.md) | 1,900 / 753 | 0.999268 | 0.998124 | 0.974152 | 95.21% | — |
-| [`java`](filetypes/java/README.md) | 375 / 31,529 | 0.997947 | 0.999973 | 0.974008 | 94.93% | — |
-| [`rtf`](filetypes/rtf/README.md) | 880 / 129 | 0.997966 | 0.991984 | 0.971963 | 94.55% | — |
-| [`cab`](filetypes/cab/README.md) | 135 / 33 | 1.000000 | 1.000000 | 0.969466 | 94.07% | — |
-| [`lua`](filetypes/lua/README.md) | 31 / 4,646 | 0.936519 | 0.978844 | 0.840580 | 93.55% | — |
-| [`powershell`](filetypes/powershell/README.md) | 862 / 3,817 | 0.996103 | 0.998983 | 0.959808 | 92.81% | — |
-| [`shell`](filetypes/shell/README.md) | 2,347 / 111,689 | 0.995653 | 0.999805 | 0.959256 | 92.29% | — |
-| [`package.json`](filetypes/package.json/README.md) | 1,374 / 119,673 | 0.998220 | 0.999879 | 0.942485 | 89.45% | — |
-| [`html`](filetypes/html/README.md) | 12,080 / 99,603 | 0.998278 | 0.999541 | 0.931877 | 87.25% | — |
-| [`macho`](filetypes/macho/README.md) | 725 / 11,762 | 0.994522 | 0.999593 | 0.930678 | 87.03% | — |
-| [`ruby`](filetypes/ruby/README.md) | 1,075 / 84,248 | 0.998559 | 0.999979 | 0.928749 | 86.70% | — |
-| [`jar`](filetypes/jar/README.md) | 585 / 5,905 | 0.989293 | 0.998487 | 0.925756 | 86.32% | — |
-| [`7z`](filetypes/7z/README.md) | 1,144 / 94 | 0.999088 | 0.988725 | 0.918715 | 84.97% | — |
-| [`pe`](filetypes/pe/README.md) | 209,181 / 44,889 | 0.999964 | 0.999835 | 0.915307 | 84.38% | PR +0.001664 / ROC +0.001635 |
-| [`php`](filetypes/php/README.md) | 715 / 124,092 | 0.991692 | 0.999933 | 0.909506 | 83.64% | — |
-| [`static-lib`](filetypes/static-lib/README.md) | 67 / 2,309 | 0.989073 | 0.999470 | 0.894309 | 82.09% | — |
-| [`python_sdist`](filetypes/python_sdist/README.md) | 462 / 2,887 | 0.941158 | 0.957062 | 0.901308 | 82.03% | — |
-| [`vsix`](filetypes/vsix/README.md) | 33 / 1,086 | 0.951409 | 0.994643 | 0.900000 | 81.82% | — |
-| [`msi`](filetypes/msi/README.md) | 669 / 132 | 0.993129 | 0.962795 | 0.894215 | 80.87% | — |
-| [`png`](filetypes/png/README.md) | 1,040 / 64,020 | 0.991324 | 0.999793 | 0.877023 | 78.17% | — |
-| [`perl`](filetypes/perl/README.md) | 49 / 11,272 | 0.986515 | 0.999922 | 0.873563 | 77.55% | — |
-| [`apk_android`](filetypes/apk_android/README.md) | 808 / 165 | 0.995288 | 0.981346 | 0.864941 | 76.49% | — |
-| [`pkg_info`](filetypes/pkg_info/README.md) | 209 / 9,540 | 0.994946 | 0.999884 | 0.861035 | 75.60% | — |
-| [`dos_com`](filetypes/dos_com/README.md) | 1,258 / 51 | 0.997902 | 0.951097 | 0.860244 | 75.60% | — |
-| [`javascript`](filetypes/javascript/README.md) | 17,589 / 1,871,085 | 0.994061 | 0.999935 | 0.852401 | 74.32% | — |
-| [`makefile`](filetypes/makefile/README.md) | 33 / 13,465 | 0.906396 | 0.999527 | 0.807018 | 69.70% | — |
-| [`python_bytecode`](filetypes/python_bytecode/README.md) | 187 / 133,825 | 0.964256 | 0.995873 | 0.817610 | 69.52% | — |
-| [`tar`](filetypes/tar/README.md) | 3,115 / 27,372 | 0.987229 | 0.997869 | 0.771868 | 62.89% | — |
-| [`python`](filetypes/python/README.md) | 1,534 / 321,542 | 0.943721 | 0.998930 | 0.762978 | 61.80% | — |
-| [`zip`](filetypes/zip/README.md) | 14,689 / 19,845 | 0.996523 | 0.997235 | 0.739110 | 58.62% | — |
-| [`csharp`](filetypes/csharp/README.md) | 363 / 15,776 | 0.985724 | 0.999682 | 0.733913 | 58.13% | — |
-| [`xml`](filetypes/xml/README.md) | 313 / 48,078 | 0.868293 | 0.991295 | 0.659529 | 49.20% | — |
-| [`npm`](filetypes/npm/README.md) | 4,457 / 130,573 | 0.932545 | 0.991537 | 0.654084 | 48.60% | — |
-| [`go_module`](filetypes/go_module/README.md) | 274 / 17,425 | 0.945040 | 0.993100 | 0.637037 | 47.08% | — |
-| [`whl`](filetypes/whl/README.md) | 611 / 15,268 | 0.947166 | 0.989996 | 0.633929 | 46.48% | — |
-| [`jpeg`](filetypes/jpeg/README.md) | 119 / 6,448 | 0.806599 | 0.993613 | 0.612717 | 44.54% | — |
-| [`c`](filetypes/c/README.md) | 1,883 / 273,156 | 0.918283 | 0.998488 | 0.571104 | 39.99% | — |
-| [`crx`](filetypes/crx/README.md) | 243 / 2,365 | 0.923767 | 0.987985 | 0.568915 | 39.92% | — |
-| [`go`](filetypes/go/README.md) | 577 / 419,231 | 0.915498 | 0.999573 | 0.567534 | 39.69% | — |
-| [`rust`](filetypes/rust/README.md) | 75 / 224,850 | 0.692724 | 0.999793 | 0.470588 | 32.00% | — |
-| [`text`](filetypes/text/README.md) | 1,299 / 163,660 | 0.934495 | 0.999042 | 0.459172 | 29.87% | — |
-| [`markdown`](filetypes/markdown/README.md) | 33 / 171,049 | 0.331762 | 0.991607 | 0.307692 | 18.18% | — |
-| [`jsp`](filetypes/jsp/README.md) | 46 / 43 | 1.000000 | 1.000000 | 0.000000 | 0.00% | — |
-| **Weighted avg** (by test pop) | **5,472,321** | **0.9431** | **0.9989** | **0.7829** | **67.6%** | — |
+| [`applescript`](filetypes/applescript/README.md) | 26 / 192 | 1.000000 | 1.000000 | 1.000000 | 100.00% | — |
+| [`dex`](filetypes/dex/README.md) | 84 / 111 | 0.999718 | 0.999785 | 0.988235 | 100.00% | — |
+| [`kotlin`](filetypes/kotlin/README.md) | 3,254 / 12,489 | 0.999898 | 0.999968 | 0.997691 | 99.60% | — |
+| [`elf`](filetypes/elf/README.md) | 25,494 / 165,380 | 0.999959 | 0.999992 | 0.995667 | 99.14% | PR +0.006659 / ROC +0.006692 |
+| [`ooxml`](filetypes/ooxml/README.md) | 8,519 / 1,055 | 0.999953 | 0.999624 | 0.993329 | 98.76% | — |
+| [`pdf`](filetypes/pdf/README.md) | 22,485 / 4,224 | 0.999913 | 0.999520 | 0.990912 | 98.20% | PR +0.006613 / ROC +0.008320 |
+| [`gem`](filetypes/gem/README.md) | 314 / 16,681 | 0.994641 | 0.999151 | 0.990354 | 98.09% | — |
+| [`ole_doc`](filetypes/ole_doc/README.md) | 10,667 / 3,510 | 0.999913 | 0.999724 | 0.989585 | 97.98% | — |
+| [`dmg`](filetypes/dmg/README.md) | 44 / 106 | 0.989003 | 0.993997 | 0.934783 | 97.73% | — |
+| [`batch`](filetypes/batch/README.md) | 22,496 / 2,461 | 0.999991 | 0.999918 | 0.988262 | 97.68% | — |
+| [`java_class`](filetypes/java_class/README.md) | 1,695 / 205,644 | 0.999443 | 0.999993 | 0.986244 | 97.29% | — |
+| [`static-lib`](filetypes/static-lib/README.md) | 67 / 2,326 | 0.995872 | 0.999846 | 0.984848 | 97.01% | — |
+| [`vbs`](filetypes/vbs/README.md) | 1,923 / 843 | 0.999417 | 0.998653 | 0.976880 | 95.58% | — |
+| [`cab`](filetypes/cab/README.md) | 146 / 49 | 1.000000 | 1.000000 | 0.975439 | 95.21% | — |
+| [`package.json`](filetypes/package.json/README.md) | 1,374 / 144,980 | 0.998758 | 0.999832 | 0.974283 | 95.12% | — |
+| [`lnk`](filetypes/lnk/README.md) | 577 / 159 | 0.999516 | 0.998256 | 0.973357 | 94.97% | — |
+| [`java`](filetypes/java/README.md) | 375 / 36,498 | 0.998048 | 0.999977 | 0.972603 | 94.67% | — |
+| [`rtf`](filetypes/rtf/README.md) | 880 / 144 | 0.999982 | 0.999890 | 0.970760 | 94.32% | — |
+| [`html`](filetypes/html/README.md) | 12,085 / 113,223 | 0.998832 | 0.999712 | 0.966970 | 93.63% | — |
+| [`pkg_info`](filetypes/pkg_info/README.md) | 209 / 10,396 | 0.998070 | 0.999959 | 0.962779 | 92.82% | — |
+| [`shell`](filetypes/shell/README.md) | 2,362 / 130,746 | 0.995768 | 0.999866 | 0.959278 | 92.25% | — |
+| [`lua`](filetypes/lua/README.md) | 31 / 5,261 | 0.938577 | 0.997725 | 0.848485 | 90.32% | — |
+| [`powershell`](filetypes/powershell/README.md) | 893 / 4,360 | 0.997018 | 0.999270 | 0.944641 | 89.81% | — |
+| [`ruby`](filetypes/ruby/README.md) | 1,075 / 87,342 | 0.997982 | 0.999966 | 0.938796 | 88.47% | — |
+| [`macho`](filetypes/macho/README.md) | 753 / 13,547 | 0.996240 | 0.999757 | 0.935689 | 87.92% | — |
+| [`json`](filetypes/json/README.md) | 146 / 109,729 | 0.994459 | 0.999981 | 0.934307 | 87.67% | — |
+| [`apk_android`](filetypes/apk_android/README.md) | 841 / 189 | 0.995136 | 0.984077 | 0.923664 | 86.33% | — |
+| [`pe`](filetypes/pe/README.md) | 212,360 / 59,443 | 0.999975 | 0.999913 | 0.922193 | 85.56% | PR +0.001675 / ROC +0.001713 |
+| [`jar`](filetypes/jar/README.md) | 591 / 6,249 | 0.992382 | 0.999020 | 0.918721 | 85.11% | — |
+| [`perl`](filetypes/perl/README.md) | 49 / 12,466 | 0.987657 | 0.999943 | 0.911111 | 83.67% | — |
+| [`7z`](filetypes/7z/README.md) | 1,153 / 115 | 0.998536 | 0.988084 | 0.908747 | 83.35% | — |
+| [`python_bytecode`](filetypes/python_bytecode/README.md) | 202 / 149,573 | 0.949360 | 0.999652 | 0.903226 | 83.17% | — |
+| [`png`](filetypes/png/README.md) | 1,041 / 66,771 | 0.992351 | 0.999839 | 0.893843 | 80.88% | — |
+| [`python_sdist`](filetypes/python_sdist/README.md) | 461 / 2,950 | 0.939962 | 0.953501 | 0.886473 | 79.61% | — |
+| [`php`](filetypes/php/README.md) | 719 / 140,514 | 0.991217 | 0.999941 | 0.871674 | 77.47% | — |
+| [`msi`](filetypes/msi/README.md) | 669 / 132 | 0.993558 | 0.964941 | 0.868977 | 76.83% | — |
+| [`vsix`](filetypes/vsix/README.md) | 30 / 1,090 | 0.912262 | 0.978746 | 0.867925 | 76.67% | — |
+| [`tar`](filetypes/tar/README.md) | 3,135 / 30,291 | 0.987236 | 0.997937 | 0.861187 | 75.69% | — |
+| [`dos_com`](filetypes/dos_com/README.md) | 1,258 / 53 | 0.997622 | 0.946516 | 0.842299 | 72.81% | — |
+| [`zip`](filetypes/zip/README.md) | 14,854 / 21,886 | 0.996350 | 0.997305 | 0.794498 | 65.91% | — |
+| [`makefile`](filetypes/makefile/README.md) | 35 / 15,546 | 0.891785 | 0.999509 | 0.771930 | 62.86% | — |
+| [`npm`](filetypes/npm/README.md) | 3,865 / 151,608 | 0.960200 | 0.995482 | 0.747367 | 59.66% | — |
+| [`nupkg`](filetypes/nupkg/README.md) | 36 / 9,133 | 0.774455 | 0.994623 | 0.736842 | 58.33% | — |
+| [`csharp`](filetypes/csharp/README.md) | 364 / 18,284 | 0.986839 | 0.999725 | 0.729494 | 57.42% | — |
+| [`xml`](filetypes/xml/README.md) | 324 / 54,533 | 0.858040 | 0.986341 | 0.697856 | 55.25% | — |
+| [`go_module`](filetypes/go_module/README.md) | 285 / 33,565 | 0.896063 | 0.991421 | 0.672769 | 51.58% | — |
+| [`javascript`](filetypes/javascript/README.md) | 17,669 / 2,190,677 | 0.992024 | 0.999927 | 0.673446 | 50.79% | — |
+| [`jpeg`](filetypes/jpeg/README.md) | 119 / 6,698 | 0.801788 | 0.992351 | 0.609195 | 44.54% | — |
+| [`whl`](filetypes/whl/README.md) | 598 / 15,784 | 0.930444 | 0.988694 | 0.593897 | 42.31% | — |
+| [`c`](filetypes/c/README.md) | 1,886 / 296,579 | 0.908083 | 0.998175 | 0.587266 | 41.57% | — |
+| [`crx`](filetypes/crx/README.md) | 244 / 2,366 | 0.935641 | 0.988900 | 0.560472 | 38.93% | — |
+| [`python`](filetypes/python/README.md) | 1,541 / 353,765 | 0.940877 | 0.999461 | 0.495136 | 33.03% | — |
+| [`text`](filetypes/text/README.md) | 1,304 / 192,025 | 0.930504 | 0.998940 | 0.461720 | 30.06% | — |
+| [`rust`](filetypes/rust/README.md) | 75 / 232,930 | 0.766193 | 0.999860 | 0.295455 | 17.33% | — |
+| [`markdown`](filetypes/markdown/README.md) | 33 / 212,924 | 0.361039 | 0.997423 | 0.166667 | 9.09% | — |
+| [`go`](filetypes/go/README.md) | 581 / 513,110 | 0.878711 | 0.999651 | 0.131833 | 7.06% | — |
+| [`asp`](filetypes/asp/README.md) | 47 / 31 | 1.000000 | 1.000000 | 0.000000 | 0.00% | — |
+| [`jsp`](filetypes/jsp/README.md) | 46 / 47 | 1.000000 | 1.000000 | 0.000000 | 0.00% | — |
+| **Weighted avg** (by test pop) | **6,247,172** | **0.9409** | **0.9993** | **0.6616** | **54.7%** | — |
 
 EMBER 2024 deltas compare against Joyce et al., *KDD'25* (Table 5, All files → X).
 
@@ -87,11 +90,11 @@ EMBER 2024 deltas compare against Joyce et al., *KDD'25* (Table 5, All files →
 
 <img src="recall_curve.svg" alt="Corpus-weighted recall by FPR" height="300" />
 
-Corpus-weighted ensemble recall alongside the `general` single-model baseline and `filetypes/elf`. The dashed line marks **FPR 1500**.
+Corpus-weighted ensemble recall alongside the `general` single-model baseline and `filetypes/elf`. The dashed line marks **FPR 1250**.
 
 ## Provenance
 
-Calibration snapshot `11899786282`, score-table `373d013ff6d1`, model-set `aa1a8982e83e`. 1 general, 14 filegroup, 73 filetype routes.
+Calibration snapshot `12032830644`, score-table `637c7cea241a`, model-set `82d11ba1d201`. 1 general, 14 filegroup, 74 filetype routes.
 
 ## Limits
 

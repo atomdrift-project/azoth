@@ -1,10 +1,14 @@
 {
   "version": 28,
   "abi_version": 20,
-  "feature_layout_hash": "bcb3ec9c62ac1f36ec2d09241ab6f808e4ed7f91ca1d3b292ce40570568e30c0",
+  "feature_layout_hash": "b350df820480024ccc2c79f91a2b92ac2ccd964216a3e15750655a090ad94e71",
   "presence_vocab": [
     "metadata",
+    "metadata/encoded-payload",
+    "metadata/encoded-payload/base64",
+    "metadata/encoded-payload/hex",
     "metadata/file",
+    "metadata/file/extension",
     "metadata/file/format",
     "metadata/package",
     "metadata/package/testing",
@@ -24,6 +28,7 @@
   ],
   "ghost_vocab": [],
   "skeleton_vocab": [
+    "Md",
     "OErMd"
   ],
   "rare_element_vocab": [],
@@ -87,7 +92,11 @@
   "base_feature_abi": null,
   "feature_names": [
     "present:metadata",
+    "present:metadata/encoded-payload",
+    "present:metadata/encoded-payload/base64",
+    "present:metadata/encoded-payload/hex",
     "present:metadata/file",
+    "present:metadata/file/extension",
     "present:metadata/file/format",
     "present:metadata/package",
     "present:metadata/package/testing",
@@ -95,7 +104,11 @@
     "present:objectives/evasion",
     "present:objectives/evasion/masquerade",
     "maxcrit:metadata",
+    "maxcrit:metadata/encoded-payload",
+    "maxcrit:metadata/encoded-payload/base64",
+    "maxcrit:metadata/encoded-payload/hex",
     "maxcrit:metadata/file",
+    "maxcrit:metadata/file/extension",
     "maxcrit:metadata/file/format",
     "maxcrit:metadata/package",
     "maxcrit:metadata/package/testing",
@@ -229,6 +242,7 @@
     "tierbi:n:metadata + n:metadata/file",
     "tierbi:n:metadata + n:metadata/file/format",
     "tierbi:n:metadata/file + n:metadata/file/format",
+    "skeleton:Md",
     "skeleton:OErMd",
     "struct:packaged_capability",
     "struct:mtime_range_hours",
@@ -263,7 +277,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 176,
+  "total_features": 185,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

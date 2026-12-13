@@ -6,7 +6,7 @@ Level labels use the [shared pool-adjusted FP allowance](https://github.com/atom
 
 ## Performance
 
-Training-time benchmark only (no test-partition rows for `data_recovery`). ROC 0.999833, PR 0.995911, F1 0.9812 on 26,944 rows (747 mal / 26,197 ben).
+Training-time benchmark only (no test-partition rows for `data_recovery`). ROC 0.997935, PR 0.373110, F1 0.5429 on 496,036 rows (764 mal / 495,272 ben).
 
 ## Routing
 
@@ -17,8 +17,8 @@ Files matching `data_recovery` are scored by none. The ensemble's decisions appl
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 160,369 (4,619 mal / 155,750 ben) |
-| Feature spec | 78404 features (`route_specific`) |
+| Train rows | 2,982,086 (4,730 mal / 2,977,356 ben) |
+| Feature spec | 126595 features (`route_specific`) |
 | n_estimators | 220 |
 | num_leaves | 96 |
 | max_depth | 12 |
