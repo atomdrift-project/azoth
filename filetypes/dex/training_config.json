@@ -1,7 +1,7 @@
 {
   "schema": "azoth.model_config.v1",
   "route": "filetypes/dex",
-  "updated_at": "2026-12-13T03:56:14.237712+00:00",
+  "updated_at": "2026-12-15T10:07:05.724315+00:00",
   "train_config": {
     "learner": "azoth",
     "seed": 42,
@@ -96,7 +96,6 @@
     "COLLIMATOR_MEM_CEILING_GB": "140",
     "COLLIMATOR_MEM_MIN_AVAILABLE_GB": "16",
     "COLLIMATOR_MEM_RESERVE_GB": "2",
-    "COLLIMATOR_MEM_SHARES": "2",
     "COLLIMATOR_METRIC_CORRELATION_PAIRS": "",
     "COLLIMATOR_METRIC_MIN_FREQ_PCT": "5",
     "COLLIMATOR_METRIC_RATIO_FEATURES": "0",

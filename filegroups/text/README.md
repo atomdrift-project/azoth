@@ -2,11 +2,11 @@
 
 LightGBM specialist for `ini`, `text`, `toml`. Member of the Azoth routed ensemble; bundle root: [../..](../..).
 
-Level labels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): L0 allows zero observed calibration FPs; L1 allows one; L25 adds an estimated 24 FP/100M beyond the initial FP.
+False-positive-rate levels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): FPR0 allows zero observed calibration FPs; FPR1 allows one; FPR25 adds an estimated 24 FP/100M beyond the initial FP.
 
 ## Performance
 
-Training-time benchmark only (no test-partition rows for `text`). ROC 0.657878, PR 0.124382, F1 0.1790 on 179,298 rows (1,308 mal / 177,990 ben).
+Training-time benchmark only (no test-partition rows for `text`). ROC 0.635604, PR 0.115246, F1 0.1912 on 215,573 rows (1,307 mal / 214,266 ben).
 
 ## Routing
 
@@ -17,8 +17,8 @@ Files matching `text` are scored by none. The ensemble's decisions apply the sav
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 1,112,092 (785 mal / 1,111,307 ben) |
-| Feature spec | 12045 features (`route_specific`) |
+| Train rows | 1,282,081 (795 mal / 1,281,286 ben) |
+| Feature spec | 12205 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

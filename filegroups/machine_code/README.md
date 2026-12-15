@@ -2,11 +2,11 @@
 
 LightGBM specialist for `dos_com`, `fat_boot_sector`, `shellcode`. Member of the Azoth routed ensemble; bundle root: [../..](../..).
 
-Level labels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): L0 allows zero observed calibration FPs; L1 allows one; L25 adds an estimated 24 FP/100M beyond the initial FP.
+False-positive-rate levels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): FPR0 allows zero observed calibration FPs; FPR1 allows one; FPR25 adds an estimated 24 FP/100M beyond the initial FP.
 
 ## Performance
 
-Training-time benchmark only (no test-partition rows for `machine_code`). ROC 0.963455, PR 0.998330, F1 0.9885 on 1,359 rows (1,304 mal / 55 ben).
+Training-time benchmark only (no test-partition rows for `machine_code`). ROC 0.986189, PR 0.998752, F1 0.9901 on 1,412 rows (1,304 mal / 108 ben).
 
 ## Routing
 
@@ -17,8 +17,8 @@ Files matching `machine_code` are scored by none. The ensemble's decisions apply
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 5,617 (5,281 mal / 336 ben) |
-| Feature spec | 9000 features (`route_specific`) |
+| Train rows | 5,925 (5,286 mal / 639 ben) |
+| Feature spec | 9180 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 15 |
 | max_depth | 6 |

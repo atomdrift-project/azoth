@@ -2,29 +2,29 @@
 
 LightGBM specialist for `powershell`. Member of the Azoth routed ensemble; bundle root: [../..](../..).
 
-Level labels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): L0 allows zero observed calibration FPs; L1 allows one; L25 adds an estimated 24 FP/100M beyond the initial FP.
+False-positive-rate levels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): FPR0 allows zero observed calibration FPs; FPR1 allows one; FPR25 adds an estimated 24 FP/100M beyond the initial FP.
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `powershell` slice of the locked test partition: 893 malware / 4,360 benign (5,253 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `powershell` slice of the locked test partition: 912 malware / 4,927 benign (5,839 rows).
 
-| PR AUC | ROC AUC | F1 | Recall @ FPR 1250 | Brier |
+| PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.997018 | 0.999270 | 0.944641 | 89.81% | - |
+| 0.997412 | 0.999448 | 0.933333 | 87.50% | - |
 
 ## Specialist Performance
 
 `filetypes/powershell` specialist scored alone on the same held-out slice, using its saved thresholds.
 
-| PR AUC | ROC AUC | F1 | Recall @ FPR 1250 | Brier | Δ vs EMBER 2024 |
+| PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.995935 | 0.998824 | 0.956319 | 91.94% | 0.0066 | — |
+| 0.996026 | 0.998944 | 0.938989 | 88.60% | 0.0061 | — |
 
-## Recall by FP level (pool-adjusted)
+## Recall by false-positive-rate level (pool-adjusted)
 
-<img src="recall_curve.svg" alt="powershell: recall by FP level (pool-adjusted)" height="300" />
+<img src="recall_curve.svg" alt="powershell: recall by false-positive-rate level (pool-adjusted)" height="300" />
 
-Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero observed calibration FPs; positive L allows `1 + (L - 1) * N / 100_000_000` for N benigns. See the [shared level definition](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md). The vertical dashed line marks the FPR 1250 reported operating point.
+Each curve plots recall at the route's pool-adjusted false-positive-rate level. FPR0 allows zero observed calibration FPs; FPR*L*, for positive *L*, allows `1 + (L - 1) * N / 100_000_000` for N benigns. See the [shared level definition](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md). The vertical dashed line marks the FPR500 reported operating point.
 
 ## Routing
 
@@ -35,8 +35,8 @@ Files matching `powershell` are scored by `filegroups/scripts`, `filetypes/power
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 29,910 (5,471 mal / 24,439 ben) |
-| Feature spec | 5260 features (`route_specific`) |
+| Train rows | 35,005 (5,556 mal / 29,449 ben) |
+| Feature spec | 5379 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

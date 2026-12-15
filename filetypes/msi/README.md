@@ -2,29 +2,29 @@
 
 LightGBM specialist for `msi`. Member of the Azoth routed ensemble; bundle root: [../..](../..).
 
-Level labels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): L0 allows zero observed calibration FPs; L1 allows one; L25 adds an estimated 24 FP/100M beyond the initial FP.
+False-positive-rate levels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): FPR0 allows zero observed calibration FPs; FPR1 allows one; FPR25 adds an estimated 24 FP/100M beyond the initial FP.
 
 ## Ensemble Performance
 
 Routed ensemble (general + filegroup + filetype where applicable) on the `msi` slice of the locked test partition: 669 malware / 132 benign (801 rows).
 
-| PR AUC | ROC AUC | F1 | Recall @ FPR 1250 | Brier |
+| PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.993558 | 0.964941 | 0.868977 | 76.83% | - |
+| 0.989646 | 0.945333 | 0.878458 | 78.33% | - |
 
 ## Specialist Performance
 
 `filetypes/msi` specialist scored alone on the same held-out slice, using its saved thresholds.
 
-| PR AUC | ROC AUC | F1 | Recall @ FPR 1250 | Brier | Δ vs EMBER 2024 |
+| PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.995636 | 0.976288 | 0.861277 | 75.64% | 0.0673 | — |
+| 0.995511 | 0.975546 | 0.878458 | 78.33% | 0.0672 | — |
 
-## Recall by FP level (pool-adjusted)
+## Recall by false-positive-rate level (pool-adjusted)
 
-<img src="recall_curve.svg" alt="msi: recall by FP level (pool-adjusted)" height="300" />
+<img src="recall_curve.svg" alt="msi: recall by false-positive-rate level (pool-adjusted)" height="300" />
 
-Each curve plots recall at the route's pool-adjusted FP level. L0 allows zero observed calibration FPs; positive L allows `1 + (L - 1) * N / 100_000_000` for N benigns. See the [shared level definition](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md). The vertical dashed line marks the FPR 1250 reported operating point.
+Each curve plots recall at the route's pool-adjusted false-positive-rate level. FPR0 allows zero observed calibration FPs; FPR*L*, for positive *L*, allows `1 + (L - 1) * N / 100_000_000` for N benigns. See the [shared level definition](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md). The vertical dashed line marks the FPR500 reported operating point.
 
 ## Routing
 
@@ -35,8 +35,8 @@ Files matching `msi` are scored by `filegroups/archives`, `filetypes/msi`, `gene
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 4,168 (3,701 mal / 467 ben) |
-| Feature spec | 20142 features (`route_specific`) |
+| Train rows | 4,166 (3,698 mal / 468 ben) |
+| Feature spec | 20146 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

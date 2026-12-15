@@ -2,11 +2,11 @@
 
 LightGBM specialist for `c`, `clojure`, `cpp`, `csharp`, `elixir`, `go`, `groovy`, `java`, `kotlin`, `objc`, `objective_c`, `objectivec`, `rust`, `scala`, `swift`, `zig`. Member of the Azoth routed ensemble; bundle root: [../..](../..).
 
-Level labels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): L0 allows zero observed calibration FPs; L1 allows one; L25 adds an estimated 24 FP/100M beyond the initial FP.
+False-positive-rate levels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): FPR0 allows zero observed calibration FPs; FPR1 allows one; FPR25 adds an estimated 24 FP/100M beyond the initial FP.
 
 ## Performance
 
-Training-time benchmark only (no test-partition rows for `source`). ROC 0.998328, PR 0.954706, F1 0.9064 on 1,023,359 rows (6,553 mal / 1,016,806 ben).
+Training-time benchmark only (no test-partition rows for `source`). ROC 0.997077, PR 0.929686, F1 0.8710 on 1,219,609 rows (6,571 mal / 1,213,038 ben).
 
 ## Routing
 
@@ -17,8 +17,8 @@ Files matching `source` are scored by none. The ensemble's decisions apply the s
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 6,216,896 (43,790 mal / 6,173,106 ben) |
-| Feature spec | 1743 features (`route_specific`) |
+| Train rows | 7,306,718 (42,676 mal / 7,264,042 ben) |
+| Feature spec | 1747 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

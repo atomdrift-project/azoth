@@ -26,6 +26,6 @@ Per filetype per level, `azoth_route_policy_search.py` picks one of these policy
 
 ## False-positive rates
 
-Scan compares a file's first firing marker on the served curve with the requested FPR. The budget targets false positives per 100 million benign files. FPR 0 targets 0.5 per 100 million.
+Scan compares the false-positive-rate level at which a file first fires on the served curve with the requested false-positive-rate level, which targets that many false positives per 100 million benign files. FPR0 targets 0.5 per 100 million.
 
-Default: FPR 1250 (targeting 1,250 false positives per 100,000,000 benign files). See [LEVELS.md](LEVELS.md) for preset levels, exact FPR reference, and calibration diagnostics.
+Default: FPR500 (targeting 500 false positives per 100,000,000 benign files). See [LEVELS.md](LEVELS.md) for sensitivity levels, the false-positive-rate reference, and calibration diagnostics.

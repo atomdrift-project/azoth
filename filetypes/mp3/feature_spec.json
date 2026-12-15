@@ -1,7 +1,7 @@
 {
   "version": 28,
   "abi_version": 20,
-  "feature_layout_hash": "00766ffa939bcb4796fab07fa80621f54f852e99593c479e80a8bb5d5408327d",
+  "feature_layout_hash": "5b8f74e543b07ab5239033f0d4707b9618bafac29701f3a04b83142c3ed41078",
   "presence_vocab": [
     "metadata",
     "metadata/encoded-payload",
@@ -18,13 +18,17 @@
     "objectives",
     "objectives/evasion",
     "objectives/evasion/masquerade",
-    "objectives/evasion/process"
+    "objectives/evasion/process",
+    "well-known",
+    "well-known/lib",
+    "well-known/lib/media"
   ],
   "filetype_vocab": [
     "mp3"
   ],
   "element_vocab": [
     "H(Os)Md",
+    "K(Li)Md",
     "Md",
     "O(Er)",
     "O(Er)Md"
@@ -57,8 +61,8 @@
   "crit_unigram_vocab": [
     "h:objectives",
     "h:objectives/evasion",
-    "s:objectives",
-    "s:objectives/evasion"
+    "n:well-known",
+    "n:well-known/lib"
   ],
   "crit_bigram_vocab": [
     "h:objectives + h:objectives/evasion",
@@ -134,6 +138,9 @@
     "present:objectives/evasion",
     "present:objectives/evasion/masquerade",
     "present:objectives/evasion/process",
+    "present:well-known",
+    "present:well-known/lib",
+    "present:well-known/lib/media",
     "maxcrit:metadata",
     "maxcrit:metadata/encoded-payload",
     "maxcrit:metadata/encoded-payload/base64",
@@ -150,6 +157,9 @@
     "maxcrit:objectives/evasion",
     "maxcrit:objectives/evasion/masquerade",
     "maxcrit:objectives/evasion/process",
+    "maxcrit:well-known",
+    "maxcrit:well-known/lib",
+    "maxcrit:well-known/lib/media",
     "agg:max_crit",
     "agg:category_breadth",
     "agg:path_breadth_any",
@@ -209,8 +219,8 @@
     "agg:has_attack_and_objective",
     "crit:h:objectives",
     "crit:h:objectives/evasion",
-    "crit:s:objectives",
-    "crit:s:objectives/evasion",
+    "crit:n:well-known",
+    "crit:n:well-known/lib",
     "critbi:h:objectives + h:objectives/evasion",
     "critbi:s:objectives + s:objectives/evasion",
     "ext:third_party_max_crit",
@@ -257,6 +267,7 @@
     "struct:suspicious_file_count_log",
     "struct:hostile_file_count_log",
     "elements:H(Os)Md",
+    "elements:K(Li)Md",
     "elements:Md",
     "elements:O(Er)",
     "elements:O(Er)Md",
@@ -335,7 +346,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 216,
+  "total_features": 223,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

@@ -2,11 +2,11 @@
 
 LightGBM specialist for `cargo.lock`, `cargo.toml`, `cargolock`, `chrome-manifest`, `chrome_manifest`, `chromemanifest`, `composer.json`, `composer.lock`, `composerjson`, `composerlock`, `desktop-entry`, `desktop_entry`, `gemfile.lock`, `gemfilelock`, `github-actions`, `github_actions`, `githubactions`, `go.mod`, `go.sum`, `gomod`, `gosum`, `gyp`, `json`, `lnk`, `nib`, `package-lock.json`, `package.json`, `packagejson`, `pipfile.lock`, `pipfilelock`, `pkg-info`, `pkg_info`, `pkginfo`, `plist`, `pnpm-lock`, `pnpm-lock.yaml`, `pnpm.lock`, `pnpmlock`, `poetry.lock`, `poetrylock`, `pyproject.toml`, `reg`, `registry`, `requirements.txt`, `requirementstxt`, `src_info`, `srcinfo`, `systemd`, `systemd_service`, `vsix_manifest`, `vsixmanifest`, `xml`, `yaml`, `yara`, `yarn.lock`, `yarnlock`, `yml`. Member of the Azoth routed ensemble; bundle root: [../..](../..).
 
-Level labels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): L0 allows zero observed calibration FPs; L1 allows one; L25 adds an estimated 24 FP/100M beyond the initial FP.
+False-positive-rate levels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): FPR0 allows zero observed calibration FPs; FPR1 allows one; FPR25 adds an estimated 24 FP/100M beyond the initial FP.
 
 ## Performance
 
-Training-time benchmark only (no test-partition rows for `config`). ROC 0.998820, PR 0.980143, F1 0.9536 on 441,784 rows (2,686 mal / 439,098 ben).
+Training-time benchmark only (no test-partition rows for `config`). ROC 0.998764, PR 0.975492, F1 0.9445 on 510,576 rows (2,704 mal / 507,872 ben).
 
 ## Routing
 
@@ -17,8 +17,8 @@ Files matching `config` are scored by none. The ensemble's decisions apply the s
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 2,744,531 (19,086 mal / 2,725,445 ben) |
-| Feature spec | 11339 features (`route_specific`) |
+| Train rows | 3,066,560 (19,132 mal / 3,047,428 ben) |
+| Feature spec | 11348 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

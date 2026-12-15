@@ -2,11 +2,11 @@
 
 LightGBM specialist for `doc`, `docm`, `docx`, `dotx`, `hta`, `html`, `markdown`, `msg`, `odf`, `ole`, `ole_doc`, `oledoc`, `ooxml`, `pdf`, `postscript`, `potm`, `potx`, `ppam`, `ppsm`, `ppt`, `pptm`, `pptx`, `rtf`, `sldm`, `sldx`, `tex`, `xlam`, `xls`, `xlsb`, `xlsm`, `xlsx`, `xltm`, `xltx`. Member of the Azoth routed ensemble; bundle root: [../..](../..).
 
-Level labels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): L0 allows zero observed calibration FPs; L1 allows one; L25 adds an estimated 24 FP/100M beyond the initial FP.
+False-positive-rate levels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): FPR0 allows zero observed calibration FPs; FPR1 allows one; FPR25 adds an estimated 24 FP/100M beyond the initial FP.
 
 ## Performance
 
-Training-time benchmark only (no test-partition rows for `documents`). ROC 0.999936, PR 0.999723, F1 0.9945 on 358,218 rows (54,668 mal / 303,550 ben).
+Training-time benchmark only (no test-partition rows for `documents`). ROC 0.999940, PR 0.999706, F1 0.9944 on 423,691 rows (54,681 mal / 369,010 ben).
 
 ## Routing
 
@@ -17,8 +17,8 @@ Files matching `documents` are scored by none. The ensemble's decisions apply th
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 2,215,157 (327,217 mal / 1,887,940 ben) |
-| Feature spec | 11808 features (`route_specific`) |
+| Train rows | 2,540,446 (327,326 mal / 2,213,120 ben) |
+| Feature spec | 11815 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

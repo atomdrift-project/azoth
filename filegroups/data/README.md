@@ -2,11 +2,11 @@
 
 LightGBM specialist for `dat`, `data`. Member of the Azoth routed ensemble; bundle root: [../..](../..).
 
-Level labels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): L0 allows zero observed calibration FPs; L1 allows one; L25 adds an estimated 24 FP/100M beyond the initial FP.
+False-positive-rate levels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): FPR0 allows zero observed calibration FPs; FPR1 allows one; FPR25 adds an estimated 24 FP/100M beyond the initial FP.
 
 ## Performance
 
-Training-time benchmark only (no test-partition rows for `data`). ROC 0.860531, PR 0.830812, F1 0.8447 on 496,036 rows (764 mal / 495,272 ben).
+Training-time benchmark only (no test-partition rows for `data`). ROC 0.854134, PR 0.832063, F1 0.8636 on 524,068 rows (767 mal / 523,301 ben).
 
 ## Routing
 
@@ -17,8 +17,8 @@ Files matching `data` are scored by none. The ensemble's decisions apply the sav
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 2,980,900 (3,544 mal / 2,977,356 ben) |
-| Feature spec | 19471 features (`route_specific`) |
+| Train rows | 3,135,777 (3,564 mal / 3,132,213 ben) |
+| Feature spec | 19673 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

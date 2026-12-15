@@ -2,11 +2,11 @@
 
 LightGBM specialist for `aiff`, `mp3`, `wav`. Member of the Azoth routed ensemble; bundle root: [../..](../..).
 
-Level labels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): L0 allows zero observed calibration FPs; L1 allows one; L25 adds an estimated 24 FP/100M beyond the initial FP.
+False-positive-rate levels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): FPR0 allows zero observed calibration FPs; FPR1 allows one; FPR25 adds an estimated 24 FP/100M beyond the initial FP.
 
 ## Performance
 
-Training-time benchmark only (no test-partition rows for `audio`). ROC 1.000000, PR 1.000000, F1 1.0000 on 1,672 rows (19 mal / 1,653 ben).
+Training-time benchmark only (no test-partition rows for `audio`). ROC 1.000000, PR 1.000000, F1 1.0000 on 2,362 rows (19 mal / 2,343 ben).
 
 ## Routing
 
@@ -17,8 +17,8 @@ Files matching `audio` are scored by none. The ensemble's decisions apply the sa
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 11,315 (111 mal / 11,204 ben) |
-| Feature spec | 218 features (`route_specific`) |
+| Train rows | 13,953 (111 mal / 13,842 ben) |
+| Feature spec | 229 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

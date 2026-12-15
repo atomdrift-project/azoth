@@ -1,7 +1,7 @@
 {
   "version": 28,
   "abi_version": 20,
-  "feature_layout_hash": "287558c47717c2906ef5c6f0d29e4fc50b290b601d81fa9938ac608a14cc47dd",
+  "feature_layout_hash": "c0076ccbea1ec0291d416bc2034e6ba9b5f5bc18b722278ee32d61173cad4850",
   "presence_vocab": [
     "metadata",
     "metadata/encoded-payload",
@@ -78,12 +78,9 @@
     "media_stowaway_entropy",
     "media_trailing_bytes"
   ],
-  "crit_unigram_vocab": [
-    "h:objectives"
-  ],
+  "crit_unigram_vocab": [],
   "crit_bigram_vocab": [
-    "h:objectives + h:objectives/command-and-control",
-    "n:objectives + n:objectives/anti-static"
+    "h:objectives + h:objectives/command-and-control"
   ],
   "crit_trigram_vocab": [],
   "attack_bigram_vocab": [
@@ -293,9 +290,7 @@
     "agg:attack_tactic_count",
     "agg:mbc_behavior_count",
     "agg:has_attack_and_objective",
-    "crit:h:objectives",
     "critbi:h:objectives + h:objectives/command-and-control",
-    "critbi:n:objectives + n:objectives/anti-static",
     "atkbi:T1027.009 + T1027.009,T1505.003",
     "atktri:T1027.009 + T1027.009,T1505.003 + T1505.003",
     "ext:third_party_max_crit",
@@ -474,7 +469,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 291,
+  "total_features": 289,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

@@ -1,12 +1,13 @@
 {
   "version": 28,
   "abi_version": 20,
-  "feature_layout_hash": "2bb4b03c485d352a4b74a928f9d8400883e6bd254897e70464a2844d57a08cbb",
+  "feature_layout_hash": "708a376390c22c778212a8d5e7bc8524d0557d4189091146f9d0ee8ea3545732",
   "presence_vocab": [
     "metadata",
     "metadata/encoded-payload",
     "metadata/encoded-payload/base64",
     "metadata/encoded-payload/hex",
+    "metadata/encoded-payload/url",
     "metadata/file",
     "metadata/file/extension",
     "metadata/file/format",
@@ -18,7 +19,10 @@
     "objectives",
     "objectives/evasion",
     "objectives/evasion/masquerade",
-    "objectives/evasion/process"
+    "objectives/evasion/process",
+    "well-known",
+    "well-known/lib",
+    "well-known/lib/media"
   ],
   "filetype_vocab": [
     "aiff",
@@ -27,6 +31,7 @@
   ],
   "element_vocab": [
     "H(Os)Md",
+    "K(Li)Md",
     "Md",
     "O(Er)",
     "O(Er)Md"
@@ -58,7 +63,9 @@
   ],
   "crit_unigram_vocab": [
     "h:objectives",
-    "h:objectives/evasion"
+    "h:objectives/evasion",
+    "n:well-known",
+    "n:well-known/lib"
   ],
   "crit_bigram_vocab": [
     "h:objectives + h:objectives/evasion",
@@ -122,6 +129,7 @@
     "present:metadata/encoded-payload",
     "present:metadata/encoded-payload/base64",
     "present:metadata/encoded-payload/hex",
+    "present:metadata/encoded-payload/url",
     "present:metadata/file",
     "present:metadata/file/extension",
     "present:metadata/file/format",
@@ -134,10 +142,14 @@
     "present:objectives/evasion",
     "present:objectives/evasion/masquerade",
     "present:objectives/evasion/process",
+    "present:well-known",
+    "present:well-known/lib",
+    "present:well-known/lib/media",
     "maxcrit:metadata",
     "maxcrit:metadata/encoded-payload",
     "maxcrit:metadata/encoded-payload/base64",
     "maxcrit:metadata/encoded-payload/hex",
+    "maxcrit:metadata/encoded-payload/url",
     "maxcrit:metadata/file",
     "maxcrit:metadata/file/extension",
     "maxcrit:metadata/file/format",
@@ -150,6 +162,9 @@
     "maxcrit:objectives/evasion",
     "maxcrit:objectives/evasion/masquerade",
     "maxcrit:objectives/evasion/process",
+    "maxcrit:well-known",
+    "maxcrit:well-known/lib",
+    "maxcrit:well-known/lib/media",
     "agg:max_crit",
     "agg:category_breadth",
     "agg:path_breadth_any",
@@ -209,6 +224,8 @@
     "agg:has_attack_and_objective",
     "crit:h:objectives",
     "crit:h:objectives/evasion",
+    "crit:n:well-known",
+    "crit:n:well-known/lib",
     "critbi:h:objectives + h:objectives/evasion",
     "critbi:s:objectives + s:objectives/evasion",
     "ext:third_party_max_crit",
@@ -257,6 +274,7 @@
     "struct:suspicious_file_count_log",
     "struct:hostile_file_count_log",
     "elements:H(Os)Md",
+    "elements:K(Li)Md",
     "elements:Md",
     "elements:O(Er)",
     "elements:O(Er)Md",
@@ -337,7 +355,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 218,
+  "total_features": 229,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

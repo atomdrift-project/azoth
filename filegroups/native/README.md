@@ -2,11 +2,11 @@
 
 LightGBM specialist for `elf`, `macho`, `ne`, `pe`, `static-lib`. Member of the Azoth routed ensemble; bundle root: [../..](../..).
 
-Level labels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): L0 allows zero observed calibration FPs; L1 allows one; L25 adds an estimated 24 FP/100M beyond the initial FP.
+False-positive-rate levels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): FPR0 allows zero observed calibration FPs; FPR1 allows one; FPR25 adds an estimated 24 FP/100M beyond the initial FP.
 
 ## Performance
 
-Training-time benchmark only (no test-partition rows for `native`). ROC 0.999918, PR 0.999926, F1 0.9973 on 470,273 rows (238,707 mal / 231,566 ben).
+Training-time benchmark only (no test-partition rows for `native`). ROC 0.999922, PR 0.999927, F1 0.9973 on 490,940 rows (241,355 mal / 249,585 ben).
 
 ## Routing
 
@@ -17,8 +17,8 @@ Files matching `native` are scored by none. The ensemble's decisions apply the s
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 2,868,316 (1,429,695 mal / 1,438,621 ben) |
-| Feature spec | 3729 features (`route_specific`) |
+| Train rows | 2,947,543 (1,445,884 mal / 1,501,659 ben) |
+| Feature spec | 3700 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

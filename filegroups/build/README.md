@@ -2,11 +2,11 @@
 
 LightGBM specialist for `cmake`, `dockerfile`, `makefile`, `pbxproj`. Member of the Azoth routed ensemble; bundle root: [../..](../..).
 
-Level labels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): L0 allows zero observed calibration FPs; L1 allows one; L25 adds an estimated 24 FP/100M beyond the initial FP.
+False-positive-rate levels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): FPR0 allows zero observed calibration FPs; FPR1 allows one; FPR25 adds an estimated 24 FP/100M beyond the initial FP.
 
 ## Performance
 
-Training-time benchmark only (no test-partition rows for `build`). ROC 0.756446, PR 0.446764, F1 0.5333 on 24,635 rows (33 mal / 24,602 ben).
+Training-time benchmark only (no test-partition rows for `build`). ROC 0.843579, PR 0.501595, F1 0.6667 on 31,152 rows (34 mal / 31,118 ben).
 
 ## Routing
 
@@ -17,8 +17,8 @@ Files matching `build` are scored by none. The ensemble's decisions apply the sa
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 157,850 (97 mal / 157,753 ben) |
-| Feature spec | 3055 features (`route_specific`) |
+| Train rows | 186,146 (102 mal / 186,044 ben) |
+| Feature spec | 3157 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

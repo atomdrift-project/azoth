@@ -2,11 +2,11 @@
 
 LightGBM specialist for `applescript`, `asp`, `batch`, `cfml`, `ircii`, `javascript`, `jcl`, `jsp`, `lua`, `mirc`, `perl`, `php`, `powershell`, `python`, `ruby`, `shell`, `typescript`, `vbs`, `vbscript`. Member of the Azoth routed ensemble; bundle root: [../..](../..).
 
-Level labels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): L0 allows zero observed calibration FPs; L1 allows one; L25 adds an estimated 24 FP/100M beyond the initial FP.
+False-positive-rate levels use the [shared pool-adjusted FP allowance](https://github.com/atomdrift-project/collimator/blob/main/LEVELS.md): FPR0 allows zero observed calibration FPs; FPR1 allows one; FPR25 adds an estimated 24 FP/100M beyond the initial FP.
 
 ## Performance
 
-Training-time benchmark only (no test-partition rows for `scripts`). ROC 0.999801, PR 0.997311, F1 0.9832 on 2,845,103 rows (48,886 mal / 2,796,217 ben).
+Training-time benchmark only (no test-partition rows for `scripts`). ROC 0.999789, PR 0.997211, F1 0.9824 on 3,194,154 rows (49,053 mal / 3,145,101 ben).
 
 ## Routing
 
@@ -17,8 +17,8 @@ Files matching `scripts` are scored by none. The ensemble's decisions apply the 
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 17,308,176 (294,022 mal / 17,014,154 ben) |
-| Feature spec | 2221 features (`route_specific`) |
+| Train rows | 19,180,758 (294,763 mal / 18,885,995 ben) |
+| Feature spec | 2227 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

@@ -1,7 +1,7 @@
 {
   "version": 28,
   "abi_version": 20,
-  "feature_layout_hash": "4958c7fdaf99ec28975ef0bdd503cee9ff9de359bd2726ec4e525395d75625ec",
+  "feature_layout_hash": "65e4a84005e764155712b374a969227d1c43989f7b26248c8620671c3e23aff8",
   "presence_vocab": [
     "metadata",
     "metadata/build",
@@ -35,7 +35,6 @@
     "objectives/impact/degrade",
     "objectives/supply-chain",
     "objectives/supply-chain/impersonation",
-    "objectives/supply-chain/malicious-dependency",
     "well-known",
     "well-known/app",
     "well-known/app/ai",
@@ -47,16 +46,17 @@
     "well-known/malware/supply-chain",
     "well-known/tool",
     "well-known/tool/detection",
-    "well-known/tool/development"
+    "well-known/tool/development",
+    "well-known/tool/packaging"
   ],
   "filetype_vocab": [
-    "pyproject.toml",
-    "text"
+    "pyproject.toml"
   ],
   "element_vocab": [
     "H(F)Md(Pa)",
     "K(Am)",
     "K(Am)Md(Pa)",
+    "K(Li)Md(BkHePa)",
     "K(Li)Md(Pa)",
     "K(Mc)O(S)Md(Pa)",
     "K(Te)Md(Pa)",
@@ -79,14 +79,19 @@
     "objectives/supply-chain/impersonation/package/wheel-sdist + well-known/malware/supply-chain/esquelesquad"
   ],
   "ghost_vocab": [
+    "metadata/build/maturin",
     "metadata/file",
     "metadata/file/naming",
+    "metadata/hardening",
+    "metadata/hardening/mitigation",
+    "metadata/package/config",
     "metadata/package/files",
     "metadata/package/scripts",
     "metadata/package/testing"
   ],
   "skeleton_vocab": [
     "MdBkPa",
+    "MdHePa",
     "MdPa"
   ],
   "rare_element_vocab": [
@@ -244,7 +249,6 @@
     "present:objectives/impact/degrade",
     "present:objectives/supply-chain",
     "present:objectives/supply-chain/impersonation",
-    "present:objectives/supply-chain/malicious-dependency",
     "present:well-known",
     "present:well-known/app",
     "present:well-known/app/ai",
@@ -257,6 +261,7 @@
     "present:well-known/tool",
     "present:well-known/tool/detection",
     "present:well-known/tool/development",
+    "present:well-known/tool/packaging",
     "maxcrit:metadata",
     "maxcrit:metadata/build",
     "maxcrit:metadata/build/maturin",
@@ -289,7 +294,6 @@
     "maxcrit:objectives/impact/degrade",
     "maxcrit:objectives/supply-chain",
     "maxcrit:objectives/supply-chain/impersonation",
-    "maxcrit:objectives/supply-chain/malicious-dependency",
     "maxcrit:well-known",
     "maxcrit:well-known/app",
     "maxcrit:well-known/app/ai",
@@ -302,6 +306,7 @@
     "maxcrit:well-known/tool",
     "maxcrit:well-known/tool/detection",
     "maxcrit:well-known/tool/development",
+    "maxcrit:well-known/tool/packaging",
     "agg:max_crit",
     "agg:category_breadth",
     "agg:path_breadth_any",
@@ -414,7 +419,6 @@
     "metrics:references_unresolved_extension_count",
     "metrics:references_unresolved_required_extension_count",
     "filetype:pyproject.toml",
-    "filetype:text",
     "struct:tiny_executable",
     "struct:zero_findings",
     "struct:finding_count_log",
@@ -428,6 +432,7 @@
     "elements:H(F)Md(Pa)",
     "elements:K(Am)",
     "elements:K(Am)Md(Pa)",
+    "elements:K(Li)Md(BkHePa)",
     "elements:K(Li)Md(Pa)",
     "elements:K(Mc)O(S)Md(Pa)",
     "elements:K(Te)Md(Pa)",
@@ -442,7 +447,6 @@
     "score:hopper_score",
     "score:density",
     "inter:pyproject.toml*score",
-    "inter:text*score",
     "bigrams:metadata/package/author/domain + metadata/package/description/function",
     "bigrams:metadata/package/author/domain + metadata/package/description/presence",
     "bigrams:metadata/package/author/domain + objectives/supply-chain/impersonation/package/wheel-sdist",
@@ -498,12 +502,17 @@
     "tierbi:s:objectives + s:objectives/supply-chain",
     "tierbi:s:objectives + s:objectives/supply-chain/impersonation",
     "tierbi:s:objectives/supply-chain + s:objectives/supply-chain/impersonation",
+    "ghost:metadata/build/maturin",
     "ghost:metadata/file",
     "ghost:metadata/file/naming",
+    "ghost:metadata/hardening",
+    "ghost:metadata/hardening/mitigation",
+    "ghost:metadata/package/config",
     "ghost:metadata/package/files",
     "ghost:metadata/package/scripts",
     "ghost:metadata/package/testing",
     "skeleton:MdBkPa",
+    "skeleton:MdHePa",
     "skeleton:MdPa",
     "rare:K(Mc)O(S)Md(Pa)",
     "struct:packaged_capability",
@@ -558,7 +567,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 345,
+  "total_features": 349,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",
