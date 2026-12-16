@@ -18,6 +18,27 @@ Input is a JSON report from `cleave`; output is `benign` or `hostile`. `config.j
 
 Docs: [LEVELS.md](LEVELS.md) · [ENSEMBLE_MODEL.md](ENSEMBLE_MODEL.md) · [GENERALIST_MODEL.md](GENERALIST_MODEL.md). License: Apache 2.0.
 
+## Sensitivity and false-positive rate
+
+Higher sensitivity catches more malware and flags more benign files. The curve plots locked-test recall against the measured false-positive rate (population-weighted across covered file types); the dashed line shows the dev calibration target. Targets are fit on dev, not guaranteed in production—choose a level from the measured rate. Exact `--fpr` cuts, 95% intervals, and calibration diagnostics are in [LEVELS.md](LEVELS.md).
+
+<img src="recall_curve.svg" alt="Recall vs. measured false-positive rate across sensitivity levels S0–S9" height="380" />
+
+| Level | Flag | Recall | Measured FP / 100M | Target / 100M |
+|---|---|---:|---:|---:|
+| S0 | `-0` | 0.04% | 10 (1 in 9.9M)* | 16 |
+| S1 | `-1` | 0.29% | 19 (1 in 5.3M)* | 31 |
+| S2 | `-2` | 14.81% | 48 (1 in 2.1M)* | 63 |
+| S3 | `-3` | 48.80% | 254 (1 in 393k) | 125 |
+| S4 | `-4` | 71.82% | 579 (1 in 173k) | 250 |
+| **S5 (default)** | **`-5`** | **82.16%** | **1,161 (1 in 86k)** | **500** |
+| S6 | `-6` | 86.59% | 1,742 (1 in 57k) | 1,000 |
+| S7 | `-7` | 88.62% | 3,574 (1 in 28k) | 2,000 |
+| S8 | `-8` | 89.72% | 4,829 (1 in 21k) | 4,000 |
+| S9 | `-9` | 89.73% | 4,829 (1 in 21k) | 8,000 |
+
+*Fewer than 10 test false positives; rate is mostly sampling interval.*
+
 ## Per-filetype performance
 
 Frozen routing policies on locked test at **FPR500** (S5, the default). PR AUC and ROC AUC rank served curve coordinates. Lists filetypes with ≥25 malware and ≥25 benign on test (or ≥100 each overall), excluding pure archive wrappers, `data`, and `unknown`. An ensemble can trail a specialist on test; results are reported verbatim.
@@ -85,12 +106,6 @@ Frozen routing policies on locked test at **FPR500** (S5, the default). PR AUC a
 | **Weighted avg** (by test pop) | **6,933,038** | **0.9585** | **0.9995** | **0.7980** | **69.0%** | — |
 
 EMBER 2024 deltas compare against Joyce et al., *KDD'25* (Table 5, All files → X).
-
-## Recall by FPR
-
-<img src="recall_curve.svg" alt="Corpus-weighted recall by FPR" height="300" />
-
-Corpus-weighted ensemble recall alongside the `general` single-model baseline and `filetypes/elf`. The dashed line marks **FPR500**.
 
 ## Provenance
 
