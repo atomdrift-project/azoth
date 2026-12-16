@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `json` slice of the locked test partition: 146 malware / 118,592 benign (118,738 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `json` slice of the locked test partition: 146 malware / 123,244 benign (123,390 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.993939 | 0.999978 | 0.949640 | 90.41% | - |
+| 0.992069 | 0.999976 | 0.918519 | 84.93% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `json` 
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.994383 | 0.999985 | 0.964539 | 93.15% | 0.0001 | — |
+| 0.991988 | 0.999971 | 0.938182 | 88.36% | 0.0001 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `json` are scored by `filegroups/config`, `filetypes/json`, `gene
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 712,329 (1,500 mal / 710,829 ben) |
-| Feature spec | 3393 features (`route_specific`) |
+| Train rows | 739,838 (1,502 mal / 738,336 ben) |
+| Feature spec | 3492 features (`route_specific`) |
 | n_estimators | 320 |
 | num_leaves | 128 |
 | max_depth | 12 |

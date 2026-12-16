@@ -6,7 +6,7 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `mp3` slice of the locked test partition: 19 malware / 1,415 benign (1,434 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `mp3` slice of the locked test partition: 19 malware / 1,427 benign (1,446 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
@@ -35,8 +35,8 @@ Files matching `mp3` are scored by `filegroups/audio`, `filetypes/mp3`, `general
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 8,161 (111 mal / 8,050 ben) |
-| Feature spec | 223 features (`route_specific`) |
+| Train rows | 8,197 (107 mal / 8,090 ben) |
+| Feature spec | 241 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

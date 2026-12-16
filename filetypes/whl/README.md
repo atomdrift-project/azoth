@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `whl` slice of the locked test partition: 602 malware / 16,905 benign (17,507 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `whl` slice of the locked test partition: 604 malware / 17,403 benign (18,007 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.950954 | 0.995470 | 0.639640 | 47.18% | - |
+| 0.955406 | 0.995180 | 0.799209 | 66.89% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `whl` s
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.947895 | 0.992461 | 0.705252 | 54.65% | 0.0051 | — |
+| 0.950143 | 0.992558 | 0.769543 | 62.75% | 0.0050 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -28,14 +28,14 @@ Each curve plots recall at the route's pool-adjusted false-positive-rate level. 
 
 ## Routing
 
-Files matching `whl` are scored by `filegroups/archives`, `filetypes/whl`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
+Files matching `whl` are scored by `filegroups/archives`, `filetypes/whl`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
 
 ## Training
 
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 105,905 (3,691 mal / 102,214 ben) |
+| Train rows | 108,756 (3,694 mal / 105,062 ben) |
 | Feature spec | 28818 features (`accepted_pinned`) |
 | n_estimators | 210 |
 | num_leaves | 64 |

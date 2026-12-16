@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `zip` slice of the locked test partition: 14,914 malware / 22,339 benign (37,253 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `zip` slice of the locked test partition: 14,911 malware / 22,549 benign (37,460 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.997984 | 0.998603 | 0.786083 | 64.76% | - |
+| 0.998640 | 0.999064 | 0.742134 | 59.00% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `zip` s
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.998746 | 0.999105 | 0.738743 | 58.58% | 0.0095 | — |
+| 0.998709 | 0.999060 | 0.660739 | 49.34% | 0.0096 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `zip` are scored by `filegroups/archives`, `filetypes/zip`, `gene
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 224,771 (89,460 mal / 135,311 ben) |
-| Feature spec | 2869 features (`route_specific`) |
+| Train rows | 225,976 (89,451 mal / 136,525 ben) |
+| Feature spec | 2872 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

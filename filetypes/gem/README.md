@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `gem` slice of the locked test partition: 316 malware / 16,702 benign (17,018 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `gem` slice of the locked test partition: 316 malware / 16,710 benign (17,026 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.996771 | 0.999822 | 0.987261 | 98.10% | - |
+| 0.996750 | 0.999806 | 0.987302 | 98.42% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `gem` s
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.996742 | 0.999856 | 0.985692 | 98.10% | 0.0004 | — |
+| 0.995906 | 0.999805 | 0.987302 | 98.42% | 0.0004 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `gem` are scored by `filegroups/archives`, `filetypes/gem`, `gene
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 102,609 (1,846 mal / 100,763 ben) |
-| Feature spec | 10827 features (`route_specific`) |
+| Train rows | 102,653 (1,847 mal / 100,806 ben) |
+| Feature spec | 10920 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

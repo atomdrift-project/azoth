@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `markdown` slice of the locked test partition: 33 malware / 237,491 benign (237,524 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `markdown` slice of the locked test partition: 33 malware / 254,450 benign (254,483 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.357525 | 0.997692 | 0.000000 | 0.00% | - |
+| 0.368405 | 0.997525 | 0.216216 | 12.12% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `markdo
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.304550 | 0.987864 | 0.000000 | 0.00% | 0.0001 | — |
+| 0.295508 | 0.977448 | 0.216216 | 12.12% | 0.0001 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `markdown` are scored by `filegroups/documents`, `filetypes/markd
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 1,427,255 (103 mal / 1,427,152 ben) |
-| Feature spec | 106296 features (`route_specific`) |
+| Train rows | 1,529,888 (104 mal / 1,529,784 ben) |
+| Feature spec | 106446 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

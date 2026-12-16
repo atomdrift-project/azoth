@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `asp` slice of the locked test partition: 47 malware / 34 benign (81 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `asp` slice of the locked test partition: 46 malware / 35 benign (81 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.999557 | 0.999374 | 0.000000 | 0.00% | - |
+| 0.999065 | 0.998758 | 0.000000 | 0.00% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `asp` s
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 1.000000 | 1.000000 | 0.000000 | 0.00% | 0.0118 | — |
+| 1.000000 | 1.000000 | 0.000000 | 0.00% | 0.0113 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,7 +35,7 @@ Files matching `asp` are scored by `filegroups/scripts`, `general`. The ensemble
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 428 (260 mal / 168 ben) |
+| Train rows | 432 (260 mal / 172 ben) |
 | Feature spec | 6528 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |

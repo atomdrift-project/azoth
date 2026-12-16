@@ -1,7 +1,7 @@
 {
   "version": 28,
   "abi_version": 20,
-  "feature_layout_hash": "65e4a84005e764155712b374a969227d1c43989f7b26248c8620671c3e23aff8",
+  "feature_layout_hash": "89dc711beea5f172aa742ef86c3b21f90a90b1ee24d7a27391986c5d49b200a7",
   "presence_vocab": [
     "metadata",
     "metadata/build",
@@ -26,6 +26,8 @@
     "metadata/package/testing",
     "metadata/package/workspace",
     "metadata/path",
+    "metadata/path/base",
+    "metadata/path/dir",
     "metadata/path/directory",
     "micro-behaviors",
     "micro-behaviors/fs",
@@ -87,9 +89,12 @@
     "metadata/package/config",
     "metadata/package/files",
     "metadata/package/scripts",
-    "metadata/package/testing"
+    "metadata/package/testing",
+    "metadata/path",
+    "metadata/path/base"
   ],
   "skeleton_vocab": [
+    "MdBk",
     "MdBkPa",
     "MdHePa",
     "MdPa"
@@ -240,6 +245,8 @@
     "present:metadata/package/testing",
     "present:metadata/package/workspace",
     "present:metadata/path",
+    "present:metadata/path/base",
+    "present:metadata/path/dir",
     "present:metadata/path/directory",
     "present:micro-behaviors",
     "present:micro-behaviors/fs",
@@ -285,6 +292,8 @@
     "maxcrit:metadata/package/testing",
     "maxcrit:metadata/package/workspace",
     "maxcrit:metadata/path",
+    "maxcrit:metadata/path/base",
+    "maxcrit:metadata/path/dir",
     "maxcrit:metadata/path/directory",
     "maxcrit:micro-behaviors",
     "maxcrit:micro-behaviors/fs",
@@ -511,6 +520,9 @@
     "ghost:metadata/package/files",
     "ghost:metadata/package/scripts",
     "ghost:metadata/package/testing",
+    "ghost:metadata/path",
+    "ghost:metadata/path/base",
+    "skeleton:MdBk",
     "skeleton:MdBkPa",
     "skeleton:MdHePa",
     "skeleton:MdPa",
@@ -567,7 +579,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 349,
+  "total_features": 356,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

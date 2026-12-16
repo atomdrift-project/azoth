@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `pyproject.toml` slice of the locked test partition: 10 malware / 1,906 benign (1,916 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `pyproject.toml` slice of the locked test partition: 10 malware / 1,975 benign (1,985 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.900736 | 0.950157 | 0.947368 | 90.00% | - |
+| 0.900712 | 0.952810 | 0.947368 | 90.00% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `pyproj
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.900736 | 0.950157 | 0.947368 | 90.00% | 0.0005 | — |
+| 0.900712 | 0.952810 | 0.947368 | 90.00% | 0.0005 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `pyproject.toml` are scored by `filegroups/config`, `filetypes/py
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 12,140 (73 mal / 12,067 ben) |
-| Feature spec | 349 features (`route_specific`) |
+| Train rows | 12,654 (73 mal / 12,581 ben) |
+| Feature spec | 356 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

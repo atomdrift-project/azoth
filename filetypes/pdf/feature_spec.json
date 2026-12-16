@@ -1,7 +1,7 @@
 {
   "version": 28,
   "abi_version": 20,
-  "feature_layout_hash": "f9d799533c18ad5ac9df895a8cd0645ae0f071ab2bc789e2d9e00d92f5dbde87",
+  "feature_layout_hash": "558a19dbca574c70a80760ccb7a562ad3281e2f87ab4d3b7441ab86fb0a81f17",
   "presence_vocab": [
     "metadata",
     "metadata/document",
@@ -81,7 +81,7 @@
     "pdf",
     "php",
     "png",
-    "rust",
+    "python",
     "svg",
     "text",
     "unknown",
@@ -152,6 +152,7 @@
     "O(Xe)H(Po)Md",
     "O(Xe)H(Po)Md(Pd)",
     "O(Xe)H(PoDb)Md(Pd)",
+    "O(Xe)H(U)Md(Pd)",
     "O(Xe)Md",
     "O(Xe)Md(Pa)",
     "O(Xe)Md(PaPd)",
@@ -193,6 +194,7 @@
     "OCHPoMdPd",
     "OXe",
     "OXeHDb",
+    "OXeHDbMdPd",
     "OXeHPo",
     "OXeHPoDbMdPd",
     "OXeHPoMdPd",
@@ -230,6 +232,8 @@
     "pdf_leading_bytes_before_header",
     "pdf_metadata_count",
     "pdf_object_count",
+    "pdf_object_stream_inner_object_count",
+    "pdf_objstm_count",
     "pdf_page_count",
     "pdf_risky_feature_score",
     "pdf_signature_object_count",
@@ -245,7 +249,8 @@
     "pdf_trailing_bytes_after_eof",
     "pdf_unreferenced_object_count",
     "pdf_visible_object_count",
-    "pdf_xobject_count"
+    "pdf_xobject_count",
+    "pdf_xref_stream_count"
   ],
   "crit_unigram_vocab": [
     "h:objectives",
@@ -1201,7 +1206,7 @@
     "inter:pdf*score",
     "inter:php*score",
     "inter:png*score",
-    "inter:rust*score",
+    "inter:python*score",
     "inter:text*score",
     "inter:unknown*score",
     "inter:xml*score",

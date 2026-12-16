@@ -10,7 +10,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `lnk` s
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.999721 | 0.998968 | 0.878993 | 78.41% | - |
+| 0.999058 | 0.996752 | 0.870497 | 77.20% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `lnk` s
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.998833 | 0.995622 | 0.758842 | 61.14% | 0.0852 | — |
+| 0.998824 | 0.995590 | 0.752155 | 60.28% | 0.0848 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 

@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `applescript` slice of the locked test partition: 26 malware / 194 benign (220 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `applescript` slice of the locked test partition: 27 malware / 202 benign (229 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 1.000000 | 1.000000 | 0.981132 | 100.00% | - |
+| 1.000000 | 1.000000 | 1.000000 | 100.00% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `apples
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 1.000000 | 1.000000 | 0.981132 | 100.00% | 0.0001 | — |
+| 1.000000 | 1.000000 | 1.000000 | 100.00% | 0.0000 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `applescript` are scored by `filegroups/scripts`, `filetypes/appl
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 1,354 (105 mal / 1,249 ben) |
-| Feature spec | 17617 features (`route_specific`) |
+| Train rows | 1,389 (106 mal / 1,283 ben) |
+| Feature spec | 17724 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

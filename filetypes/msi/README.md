@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `msi` slice of the locked test partition: 669 malware / 132 benign (801 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `msi` slice of the locked test partition: 654 malware / 132 benign (786 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.989646 | 0.945333 | 0.878458 | 78.33% | - |
+| 0.989224 | 0.944346 | 0.874355 | 77.68% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `msi` s
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.995511 | 0.975546 | 0.878458 | 78.33% | 0.0672 | — |
+| 0.995194 | 0.974383 | 0.874355 | 77.68% | 0.0689 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `msi` are scored by `filegroups/archives`, `filetypes/msi`, `gene
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 4,166 (3,698 mal / 468 ben) |
-| Feature spec | 20146 features (`route_specific`) |
+| Train rows | 4,086 (3,618 mal / 468 ben) |
+| Feature spec | 20174 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

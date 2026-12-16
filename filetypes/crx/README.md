@@ -10,7 +10,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `crx` s
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.925064 | 0.986099 | 0.571429 | 40.00% | - |
+| 0.928282 | 0.986794 | 0.670241 | 51.02% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `crx` s
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.942780 | 0.992215 | 0.610169 | 44.08% | 0.0176 | — |
+| 0.943973 | 0.992693 | 0.691293 | 53.47% | 0.0175 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `crx` are scored by `filegroups/archives`, `filetypes/crx`, `gene
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 17,190 (1,526 mal / 15,664 ben) |
-| Feature spec | 23430 features (`route_specific`) |
+| Train rows | 17,191 (1,527 mal / 15,664 ben) |
+| Feature spec | 23499 features (`route_specific`) |
 | n_estimators | 800 |
 | num_leaves | 128 |
 | max_depth | 12 |

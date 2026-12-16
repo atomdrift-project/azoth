@@ -6,7 +6,7 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Performance
 
-Training-time benchmark only (no test-partition rows for `bytecode`). ROC 0.999924, PR 0.998754, F1 0.9910 on 369,726 rows (2,003 mal / 367,723 ben).
+Training-time benchmark only (no test-partition rows for `bytecode`). ROC 0.999908, PR 0.998688, F1 0.9918 on 371,692 rows (2,005 mal / 369,687 ben).
 
 ## Routing
 
@@ -17,8 +17,8 @@ Files matching `bytecode` are scored by none. The ensemble's decisions apply the
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 2,229,655 (12,096 mal / 2,217,559 ben) |
-| Feature spec | 19936 features (`route_specific`) |
+| Train rows | 2,241,995 (12,104 mal / 2,229,891 ben) |
+| Feature spec | 20041 features (`route_specific`) |
 | n_estimators | 250 |
 | num_leaves | 96 |
 | max_depth | 12 |

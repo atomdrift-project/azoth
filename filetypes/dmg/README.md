@@ -10,7 +10,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `dmg` s
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.988519 | 0.994425 | 0.942529 | 93.18% | - |
+| 0.987361 | 0.993568 | 0.930233 | 90.91% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `dmg` s
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.988519 | 0.994425 | 0.942529 | 93.18% | 0.0289 | — |
+| 0.987361 | 0.993568 | 0.930233 | 90.91% | 0.0280 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `dmg` are scored by `filegroups/archives`, `filetypes/dmg`, `gene
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 771 (275 mal / 496 ben) |
-| Feature spec | 28081 features (`route_specific`) |
+| Train rows | 772 (275 mal / 497 ben) |
+| Feature spec | 28176 features (`route_specific`) |
 | n_estimators | 200 |
 | num_leaves | 16 |
 | max_depth | 6 |

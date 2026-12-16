@@ -6,7 +6,7 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Performance
 
-Training-time benchmark only (no test-partition rows for `archives`). ROC 0.999160, PR 0.993455, F1 0.9681 on 417,889 rows (31,583 mal / 386,306 ben).
+Training-time benchmark only (no test-partition rows for `archives`). ROC 0.999184, PR 0.993344, F1 0.9679 on 432,309 rows (31,601 mal / 400,708 ben).
 
 ## Routing
 
@@ -17,8 +17,8 @@ Files matching `archives` are scored by none. The ensemble's decisions apply the
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 2,510,606 (191,616 mal / 2,318,990 ben) |
-| Feature spec | 922313 features (`route_specific`) |
+| Train rows | 2,596,918 (191,770 mal / 2,405,148 ben) |
+| Feature spec | 969395 features (`route_specific`) |
 | n_estimators | 250 |
 | num_leaves | 128 |
 | max_depth | 12 |

@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `html` slice of the locked test partition: 12,086 malware / 121,567 benign (133,653 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `html` slice of the locked test partition: 12,086 malware / 124,178 benign (136,264 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.998955 | 0.999768 | 0.925409 | 86.12% | - |
+| 0.999443 | 0.999907 | 0.957848 | 91.94% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `html` 
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.991121 | 0.998439 | 0.908081 | 83.17% | 0.0043 | — |
+| 0.990971 | 0.998437 | 0.946451 | 89.86% | 0.0043 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,7 +35,7 @@ Files matching `html` are scored by `filegroups/documents`, `filetypes/html`, `g
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 795,154 (67,969 mal / 727,185 ben) |
+| Train rows | 811,074 (67,971 mal / 743,103 ben) |
 | Feature spec | 19224 features (`accepted_pinned`) |
 | n_estimators | 250 |
 | num_leaves | 96 |

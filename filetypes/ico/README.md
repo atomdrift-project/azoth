@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `ico` slice of the locked test partition: 13 malware / 311 benign (324 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `ico` slice of the locked test partition: 13 malware / 318 benign (331 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.968531 | 0.997774 | 0.960000 | 92.31% | - |
+| 0.973077 | 0.998307 | 0.960000 | 92.31% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `ico` s
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.973077 | 0.998269 | 0.960000 | 92.31% | 0.0278 | — |
+| 0.973077 | 0.998307 | 0.960000 | 92.31% | 0.0276 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `ico` are scored by `filegroups/images`, `filetypes/ico`, `genera
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 2,005 (134 mal / 1,871 ben) |
-| Feature spec | 187 features (`route_specific`) |
+| Train rows | 2,039 (133 mal / 1,906 ben) |
+| Feature spec | 192 features (`route_specific`) |
 | n_estimators | 250 |
 | num_leaves | 96 |
 | max_depth | 12 |

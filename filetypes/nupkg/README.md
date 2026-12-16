@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `nupkg` slice of the locked test partition: 36 malware / 9,136 benign (9,172 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `nupkg` slice of the locked test partition: 36 malware / 11,334 benign (11,370 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.986118 | 0.999942 | 0.736842 | 58.33% | - |
+| 0.945781 | 0.999782 | 0.800000 | 66.67% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `nupkg`
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.760856 | 0.988121 | 0.736842 | 58.33% | 0.0012 | — |
+| 0.749014 | 0.985025 | 0.800000 | 66.67% | 0.0009 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `nupkg` are scored by `filegroups/archives`, `filetypes/nupkg`, `
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 54,158 (139 mal / 54,019 ben) |
-| Feature spec | 18797 features (`route_specific`) |
+| Train rows | 67,321 (139 mal / 67,182 ben) |
+| Feature spec | 19177 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

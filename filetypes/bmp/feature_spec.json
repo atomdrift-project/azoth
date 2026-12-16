@@ -1,7 +1,7 @@
 {
   "version": 28,
   "abi_version": 20,
-  "feature_layout_hash": "7efc0dc2dfd6489b4404758df4fdd016b7bbd3622c7018cfc9b71566918b9e18",
+  "feature_layout_hash": "3d47d7311970877ff9af73a6bf0a65e5ec3a825372046f8d138f2d292e64b979",
   "presence_vocab": [
     "metadata",
     "metadata/encoded-payload",
@@ -10,6 +10,8 @@
     "metadata/encoded-payload/url",
     "metadata/file",
     "metadata/file/format",
+    "metadata/format",
+    "metadata/format/media",
     "metadata/package",
     "metadata/package/testing",
     "micro-behaviors",
@@ -24,6 +26,7 @@
   ],
   "element_vocab": [
     "Md",
+    "Md(Ag)",
     "O(Er)Md"
   ],
   "bigram_vocab": [
@@ -106,6 +109,8 @@
     "present:metadata/encoded-payload/url",
     "present:metadata/file",
     "present:metadata/file/format",
+    "present:metadata/format",
+    "present:metadata/format/media",
     "present:metadata/package",
     "present:metadata/package/testing",
     "present:micro-behaviors",
@@ -121,6 +126,8 @@
     "maxcrit:metadata/encoded-payload/url",
     "maxcrit:metadata/file",
     "maxcrit:metadata/file/format",
+    "maxcrit:metadata/format",
+    "maxcrit:metadata/format/media",
     "maxcrit:metadata/package",
     "maxcrit:metadata/package/testing",
     "maxcrit:micro-behaviors",
@@ -233,6 +240,7 @@
     "struct:suspicious_file_count_log",
     "struct:hostile_file_count_log",
     "elements:Md",
+    "elements:Md(Ag)",
     "elements:O(Er)Md",
     "formula:skeleton_len",
     "formula:unique_elements",
@@ -294,7 +302,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 194,
+  "total_features": 199,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `crate` slice of the locked test partition: 9 malware / 34,486 benign (34,495 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `crate` slice of the locked test partition: 9 malware / 34,552 benign (34,561 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.785565 | 0.943478 | 0.000000 | 0.00% | - |
+| 0.710687 | 0.928253 | 0.461538 | 33.33% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `crate`
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.152998 | 0.931491 | 0.000000 | 0.00% | 0.0469 | — |
+| 0.366828 | 0.966522 | 0.461538 | 33.33% | 0.0678 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `crate` are scored by `filegroups/archives`, `filetypes/crate`, `
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 207,336 (85 mal / 207,251 ben) |
-| Feature spec | 17358 features (`route_specific`) |
+| Train rows | 207,808 (89 mal / 207,719 ben) |
+| Feature spec | 20566 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

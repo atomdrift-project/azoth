@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `pdf` slice of the locked test partition: 22,486 malware / 4,307 benign (26,793 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `pdf` slice of the locked test partition: 22,486 malware / 4,448 benign (26,934 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.999905 | 0.999476 | 0.987482 | 97.53% | - |
+| 0.999898 | 0.999452 | 0.988939 | 97.81% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `pdf` s
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.999851 | 0.999143 | 0.986820 | 97.40% | 0.0062 | PR +0.006551 / ROC +0.007943 |
+| 0.999848 | 0.999154 | 0.986546 | 97.35% | 0.0060 | PR +0.006548 / ROC +0.007954 |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,7 +35,7 @@ Files matching `pdf` are scored by `filegroups/documents`, `filetypes/pdf`, `gen
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 159,605 (134,005 mal / 25,600 ben) |
+| Train rows | 160,470 (134,005 mal / 26,465 ben) |
 | Feature spec | 408 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |

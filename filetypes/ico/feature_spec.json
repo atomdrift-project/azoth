@@ -1,7 +1,7 @@
 {
   "version": 28,
   "abi_version": 20,
-  "feature_layout_hash": "aeedaa3c7ee389bf277ee076fedcdb9bb524ec36ed119fb8b4fb0cc6fd8ff85a",
+  "feature_layout_hash": "4238b2a9275cd7a38a0e9e51fa2eee2cc2e39da1d24293e9a16080af6d93e8b8",
   "presence_vocab": [
     "metadata",
     "metadata/encoded-payload",
@@ -10,6 +10,8 @@
     "metadata/file",
     "metadata/file/extension",
     "metadata/file/format",
+    "metadata/format",
+    "metadata/format/media",
     "metadata/package",
     "metadata/package/testing",
     "objectives",
@@ -21,14 +23,15 @@
   ],
   "element_vocab": [
     "Md",
+    "Md(Ag)",
     "O(Er)Md"
   ],
   "bigram_vocab": [
     "metadata/file/format/media + objectives/evasion/masquerade/extension-mismatch"
   ],
   "ghost_vocab": [
-    "metadata/package",
-    "metadata/package/testing"
+    "metadata/format",
+    "metadata/format/media"
   ],
   "skeleton_vocab": [
     "Md",
@@ -101,6 +104,8 @@
     "present:metadata/file",
     "present:metadata/file/extension",
     "present:metadata/file/format",
+    "present:metadata/format",
+    "present:metadata/format/media",
     "present:metadata/package",
     "present:metadata/package/testing",
     "present:objectives",
@@ -113,6 +118,8 @@
     "maxcrit:metadata/file",
     "maxcrit:metadata/file/extension",
     "maxcrit:metadata/file/format",
+    "maxcrit:metadata/format",
+    "maxcrit:metadata/format/media",
     "maxcrit:metadata/package",
     "maxcrit:metadata/package/testing",
     "maxcrit:objectives",
@@ -222,6 +229,7 @@
     "struct:suspicious_file_count_log",
     "struct:hostile_file_count_log",
     "elements:Md",
+    "elements:Md(Ag)",
     "elements:O(Er)Md",
     "formula:skeleton_len",
     "formula:unique_elements",
@@ -245,8 +253,8 @@
     "tierbi:n:metadata + n:metadata/file",
     "tierbi:n:metadata + n:metadata/file/format",
     "tierbi:n:metadata/file + n:metadata/file/format",
-    "ghost:metadata/package",
-    "ghost:metadata/package/testing",
+    "ghost:metadata/format",
+    "ghost:metadata/format/media",
     "skeleton:Md",
     "skeleton:OErMd",
     "struct:packaged_capability",
@@ -282,7 +290,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 187,
+  "total_features": 192,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

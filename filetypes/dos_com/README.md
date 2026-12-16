@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `dos_com` slice of the locked test partition: 1,258 malware / 57 benign (1,315 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `dos_com` slice of the locked test partition: 1,257 malware / 59 benign (1,316 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.996656 | 0.928688 | 0.847597 | 73.61% | - |
+| 0.997544 | 0.950238 | 0.851142 | 74.14% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `dos_co
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.999001 | 0.979555 | 0.847597 | 73.61% | 0.2181 | — |
+| 0.998964 | 0.979511 | 0.848513 | 73.75% | 0.2366 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `dos_com` are scored by `filegroups/machine_code`, `filetypes/dos
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 5,499 (5,170 mal / 329 ben) |
-| Feature spec | 8600 features (`route_specific`) |
+| Train rows | 5,522 (5,170 mal / 352 ben) |
+| Feature spec | 8604 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 15 |
 | max_depth | 6 |
