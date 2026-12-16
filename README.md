@@ -20,24 +20,9 @@ Docs: [LEVELS.md](LEVELS.md) · [ENSEMBLE_MODEL.md](ENSEMBLE_MODEL.md) · [GENER
 
 ## Sensitivity and false-positive rate
 
-Higher sensitivity catches more malware and flags more benign files. The curve plots locked-test recall against the measured false-positive rate (population-weighted across covered file types); the dashed line shows the dev calibration target. Targets are fit on dev, not guaranteed in production—choose a level from the measured rate. Exact `--fpr` cuts, 95% intervals, and calibration diagnostics are in [LEVELS.md](LEVELS.md).
+Higher sensitivity catches more malware and flags more benign files. The curve plots locked-test recall against the measured false-positive rate (population-weighted across covered file types); the dashed line shows the dev calibration target. Targets are fit on dev, not guaranteed in production—choose a level from the measured rate. The full `S0`–`S9` table, exact `--fpr` cuts, 95% intervals, and calibration diagnostics are in [LEVELS.md](LEVELS.md).
 
 <img src="recall_curve.svg" alt="Recall vs. measured false-positive rate across sensitivity levels S0–S9" width="100%" />
-
-| Level | Flag | Recall | Measured FP / 100M | Target / 100M |
-|---|---|---:|---:|---:|
-| S0 | `-0` | 0.04% | 10* | 16 |
-| S1 | `-1` | 0.29% | 19* | 31 |
-| S2 | `-2` | 14.81% | 48* | 63 |
-| S3 | `-3` | 48.80% | 254 | 125 |
-| S4 | `-4` | 71.82% | 579 | 250 |
-| **S5 (default)** | **`-5`** | **82.16%** | **1,161** | **500** |
-| S6 | `-6` | 86.59% | 1,742 | 1,000 |
-| S7 | `-7` | 88.62% | 3,574 | 2,000 |
-| S8 | `-8` | 89.72% | 4,829 | 4,000 |
-| S9 | `-9` | 89.73% | 4,829 | 8,000 |
-
-*Fewer than 10 test false positives; rate is mostly sampling interval.*
 
 ## Per-filetype performance
 
