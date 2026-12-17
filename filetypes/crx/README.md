@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `crx` slice of the locked test partition: 245 malware / 2,602 benign (2,847 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `crx` slice of the locked test partition: 248 malware / 2,600 benign (2,848 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.928282 | 0.986794 | 0.670241 | 51.02% | - |
+| 0.925263 | 0.984518 | 0.648649 | 48.39% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `crx` s
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.943973 | 0.992693 | 0.691293 | 53.47% | 0.0175 | — |
+| 0.947058 | 0.993407 | 0.691099 | 53.23% | 0.0173 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `crx` are scored by `filegroups/archives`, `filetypes/crx`, `gene
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 17,191 (1,527 mal / 15,664 ben) |
-| Feature spec | 23499 features (`route_specific`) |
+| Train rows | 17,197 (1,532 mal / 15,665 ben) |
+| Feature spec | 23514 features (`route_specific`) |
 | n_estimators | 800 |
 | num_leaves | 128 |
 | max_depth | 12 |

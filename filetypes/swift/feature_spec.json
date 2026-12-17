@@ -1,7 +1,7 @@
 {
   "version": 28,
   "abi_version": 20,
-  "feature_layout_hash": "1a2bd21f0d9d9fd49357ef63acfa2b59f5df20d0ccdf86ce84c82d8871f228a0",
+  "feature_layout_hash": "8d3f1481d39a73e3dc86a08833d5ac9ea759000d4ddf68dad5f37130d0681a6d",
   "presence_vocab": [
     "metadata",
     "metadata/build",
@@ -232,6 +232,8 @@
     "H(CmDbFPoU)Md(Pt)",
     "H(CmDbFTi)Md(Pt)",
     "H(CmDbOs)Md(Pa)",
+    "H(CmDbOs)Md(Pt)",
+    "H(CmDbU)Md(Pt)",
     "H(CmF)",
     "H(CmF)Md(In)",
     "H(CmF)Md(InPa)",
@@ -466,6 +468,7 @@
     "HCmDb",
     "HCmMdPa",
     "HCmMdPt",
+    "HCr",
     "HDb",
     "HDbF",
     "HDbFMdPa",
@@ -1577,6 +1580,8 @@
     "elements:H(CmDbFPoU)Md(Pt)",
     "elements:H(CmDbFTi)Md(Pt)",
     "elements:H(CmDbOs)Md(Pa)",
+    "elements:H(CmDbOs)Md(Pt)",
+    "elements:H(CmDbU)Md(Pt)",
     "elements:H(CmF)",
     "elements:H(CmF)Md(In)",
     "elements:H(CmF)Md(InPa)",
@@ -2076,6 +2081,7 @@
     "skeleton:HCmDb",
     "skeleton:HCmMdPa",
     "skeleton:HCmMdPt",
+    "skeleton:HCr",
     "skeleton:HDb",
     "skeleton:HDbF",
     "skeleton:HDbFMdPa",
@@ -2221,7 +2227,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 1276,
+  "total_features": 1279,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

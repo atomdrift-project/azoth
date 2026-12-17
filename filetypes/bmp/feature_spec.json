@@ -1,7 +1,7 @@
 {
   "version": 28,
   "abi_version": 20,
-  "feature_layout_hash": "3d47d7311970877ff9af73a6bf0a65e5ec3a825372046f8d138f2d292e64b979",
+  "feature_layout_hash": "571f9666865125eb14d0c5b3781c792cc8e5702f1f931a7f3511116bb9a9e993",
   "presence_vocab": [
     "metadata",
     "metadata/encoded-payload",
@@ -34,6 +34,8 @@
   ],
   "ghost_vocab": [
     "metadata/encoded-payload/hex",
+    "metadata/format",
+    "metadata/format/media",
     "metadata/package",
     "metadata/package/testing"
   ],
@@ -265,6 +267,8 @@
     "tierbi:n:metadata + n:metadata/file/format",
     "tierbi:n:metadata/file + n:metadata/file/format",
     "ghost:metadata/encoded-payload/hex",
+    "ghost:metadata/format",
+    "ghost:metadata/format/media",
     "ghost:metadata/package",
     "ghost:metadata/package/testing",
     "skeleton:Md",
@@ -302,7 +306,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 199,
+  "total_features": 201,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

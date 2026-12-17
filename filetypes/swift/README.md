@@ -6,7 +6,7 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `swift` slice of the locked test partition: 7 malware / 7,485 benign (7,492 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `swift` slice of the locked test partition: 7 malware / 7,518 benign (7,525 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
@@ -35,8 +35,8 @@ Files matching `swift` are scored by `filegroups/source`, `filetypes/swift`, `ge
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 46,040 (40 mal / 46,000 ben) |
-| Feature spec | 1276 features (`route_specific`) |
+| Train rows | 46,229 (40 mal / 46,189 ben) |
+| Feature spec | 1279 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

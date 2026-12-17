@@ -1,7 +1,7 @@
 {
   "version": 28,
   "abi_version": 23,
-  "feature_layout_hash": "aed424528d1c69db36f905e893eae8d6fdfb3c1dcacdb918e4f4d9500f885524",
+  "feature_layout_hash": "43752603d4848163e6b7a1d1ee85b107f3b31763694feee2282f0a2518943bf5",
   "presence_vocab": [
     "metadata",
     "metadata/document",
@@ -1031,7 +1031,6 @@
       "digit",
       "directive",
       "directory",
-      "disclosure",
       "discusses",
       "ditekshen",
       "doc",
@@ -1067,7 +1066,6 @@
       "explorer",
       "extension",
       "external",
-      "extraction",
       "feature",
       "field",
       "file",
@@ -1691,7 +1689,6 @@
     "ruletextword:digit",
     "ruletextword:directive",
     "ruletextword:directory",
-    "ruletextword:disclosure",
     "ruletextword:discusses",
     "ruletextword:ditekshen",
     "ruletextword:doc",
@@ -1727,7 +1724,6 @@
     "ruletextword:explorer",
     "ruletextword:extension",
     "ruletextword:external",
-    "ruletextword:extraction",
     "ruletextword:feature",
     "ruletextword:field",
     "ruletextword:file",
@@ -1988,7 +1984,7 @@
     "ruletextword:yang",
     "ruletextword:zero"
   ],
-  "total_features": 656,
+  "total_features": 654,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

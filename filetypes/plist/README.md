@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `plist` slice of the locked test partition: 3 malware / 13,243 benign (13,246 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `plist` slice of the locked test partition: 3 malware / 13,262 benign (13,265 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.456044 | 0.999446 | 0.400000 | 33.33% | - |
+| 0.447917 | 0.999120 | 0.500000 | 33.33% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `plist`
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.456044 | 0.999446 | 0.400000 | 33.33% | 0.0014 | — |
+| 0.450000 | 0.999171 | 0.500000 | 33.33% | 0.0015 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `plist` are scored by `filegroups/config`, `filetypes/plist`, `ge
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 79,818 (343 mal / 79,475 ben) |
-| Feature spec | 254 features (`route_specific`) |
+| Train rows | 79,889 (343 mal / 79,546 ben) |
+| Feature spec | 256 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

@@ -1,7 +1,7 @@
 {
   "version": 28,
   "abi_version": 20,
-  "feature_layout_hash": "80333aac8a16db099626b01455662c3236baa9bbd67aabb0a487b0ecfcbd5b07",
+  "feature_layout_hash": "197f5c5560e783060d396af7bc4bc4d0071d1fcc7c7dcf71491d05844e30603d",
   "presence_vocab": [
     "metadata",
     "metadata/binary",
@@ -264,7 +264,6 @@
     "K(Li)H(CmCrDs)",
     "K(Li)H(CmCrDsOs)",
     "K(Li)H(Cr)",
-    "K(Li)O(C)H(CmCrDsOs)",
     "K(LiMcTe)O(AlAsCCaErLa)H(CmCrDbDsFMgOsPo)Md",
     "K(LiMcTe)O(AlAsCCaErLaP)H(CmCrDbDsFHfMgOsPo)Md(BkPt)",
     "K(LiTe)H(CmCrDbDsFHfOsPo)Md",
@@ -1350,7 +1349,6 @@
     "elements:K(Li)H(CmCrDs)",
     "elements:K(Li)H(CmCrDsOs)",
     "elements:K(Li)H(Cr)",
-    "elements:K(Li)O(C)H(CmCrDsOs)",
     "elements:K(LiMcTe)O(AlAsCCaErLa)H(CmCrDbDsFMgOsPo)Md",
     "elements:K(LiMcTe)O(AlAsCCaErLaP)H(CmCrDbDsFHfMgOsPo)Md(BkPt)",
     "elements:K(LiTe)H(CmCrDbDsFHfOsPo)Md",
@@ -1850,7 +1848,7 @@
     "kv:file.size_bytes:number=pos_1k_9k",
     "kv:file.size_bytes:number=pos_1m_plus"
   ],
-  "total_features": 1094,
+  "total_features": 1093,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

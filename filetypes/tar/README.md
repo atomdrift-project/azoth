@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `tar` slice of the locked test partition: 3,140 malware / 32,696 benign (35,836 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `tar` slice of the locked test partition: 3,107 malware / 37,438 benign (40,545 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.991194 | 0.998920 | 0.913133 | 84.36% | - |
+| 0.991603 | 0.999111 | 0.909314 | 83.59% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `tar` s
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.991194 | 0.998920 | 0.700041 | 53.89% | 0.0058 | — |
+| 0.991603 | 0.999111 | 0.663226 | 49.63% | 0.0051 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `tar` are scored by `filetypes/tar`. The ensemble's decisions app
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 214,390 (18,974 mal / 195,416 ben) |
-| Feature spec | 367723 features (`route_specific`) |
+| Train rows | 242,551 (18,803 mal / 223,748 ben) |
+| Feature spec | 377886 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

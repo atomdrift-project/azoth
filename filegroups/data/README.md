@@ -6,7 +6,7 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Performance
 
-Training-time benchmark only (no test-partition rows for `data`). ROC 0.836232, PR 0.831831, F1 0.8801 on 536,445 rows (767 mal / 535,678 ben).
+Training-time benchmark only (no test-partition rows for `data`). ROC 0.868279, PR 0.830360, F1 0.8516 on 538,781 rows (773 mal / 538,008 ben).
 
 ## Routing
 
@@ -17,8 +17,8 @@ Files matching `data` are scored by none. The ensemble's decisions apply the sav
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 3,209,813 (3,571 mal / 3,206,242 ben) |
-| Feature spec | 19909 features (`route_specific`) |
+| Train rows | 3,224,076 (3,604 mal / 3,220,472 ben) |
+| Feature spec | 19949 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

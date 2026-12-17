@@ -1,7 +1,7 @@
 {
   "version": 28,
   "abi_version": 20,
-  "feature_layout_hash": "36de7f15b4dc6e90b0472254ec949309d11a062924766a2b9d256b83807ff02c",
+  "feature_layout_hash": "ac72e25fad1233d4615b2e4c2d813ffbf7850c880a700f70c89c74a7628f3978",
   "presence_vocab": [
     "metadata",
     "metadata/binary",
@@ -32,6 +32,7 @@
     "micro-behaviors/os",
     "micro-behaviors/os/autorun",
     "micro-behaviors/os/service",
+    "micro-behaviors/process",
     "objectives",
     "objectives/collection",
     "objectives/collection/network",
@@ -76,6 +77,7 @@
     "K(Mc)",
     "K(Mc)Md(Bi)",
     "K(Te)",
+    "K(Te)H(Cm)Md(BiPm)",
     "K(Te)Md(Bi)",
     "K(Te)O(P)",
     "KMd(Bi)",
@@ -224,6 +226,7 @@
     "present:micro-behaviors/os",
     "present:micro-behaviors/os/autorun",
     "present:micro-behaviors/os/service",
+    "present:micro-behaviors/process",
     "present:objectives",
     "present:objectives/collection",
     "present:objectives/collection/network",
@@ -273,6 +276,7 @@
     "maxcrit:micro-behaviors/os",
     "maxcrit:micro-behaviors/os/autorun",
     "maxcrit:micro-behaviors/os/service",
+    "maxcrit:micro-behaviors/process",
     "maxcrit:objectives",
     "maxcrit:objectives/collection",
     "maxcrit:objectives/collection/network",
@@ -450,7 +454,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 254,
+  "total_features": 256,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

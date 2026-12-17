@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `python` slice of the locked test partition: 1,559 malware / 419,056 benign (420,615 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `python` slice of the locked test partition: 1,565 malware / 461,944 benign (463,509 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.985298 | 0.999938 | 0.822114 | 70.11% | - |
+| 0.975197 | 0.999781 | 0.769170 | 62.49% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `python
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.985296 | 0.999938 | 0.390294 | 24.25% | 0.0004 | — |
+| 0.987898 | 0.999950 | 0.793369 | 65.75% | 0.0003 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -28,14 +28,14 @@ Each curve plots recall at the route's pool-adjusted false-positive-rate level. 
 
 ## Routing
 
-Files matching `python` are scored by `filetypes/python`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
+Files matching `python` are scored by `filegroups/scripts`, `filetypes/python`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
 
 ## Training
 
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 2,529,245 (10,114 mal / 2,519,131 ben) |
+| Train rows | 2,787,477 (10,156 mal / 2,777,321 ben) |
 | Feature spec | 79846 features (`accepted_pinned`) |
 | n_estimators | 300 |
 | num_leaves | 128 |

@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `powershell` slice of the locked test partition: 913 malware / 14,939 benign (15,852 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `powershell` slice of the locked test partition: 915 malware / 15,006 benign (15,921 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.996842 | 0.999780 | 0.923439 | 85.87% | - |
+| 0.996436 | 0.999739 | 0.893591 | 80.77% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `powers
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.994579 | 0.999346 | 0.936269 | 88.50% | 0.0024 | — |
+| 0.995172 | 0.999518 | 0.931778 | 87.32% | 0.0023 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `powershell` are scored by `filegroups/scripts`, `filetypes/power
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 96,303 (5,559 mal / 90,744 ben) |
-| Feature spec | 6070 features (`route_specific`) |
+| Train rows | 96,842 (5,569 mal / 91,273 ben) |
+| Feature spec | 6106 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

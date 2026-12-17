@@ -1,7 +1,7 @@
 {
   "version": 28,
   "abi_version": 20,
-  "feature_layout_hash": "89dc711beea5f172aa742ef86c3b21f90a90b1ee24d7a27391986c5d49b200a7",
+  "feature_layout_hash": "f30eeec68212be64e3ecf815e7ab8da56222a9e73623c7956b2ffe8ca8cfdefa",
   "presence_vocab": [
     "metadata",
     "metadata/build",
@@ -49,6 +49,7 @@
     "well-known/tool",
     "well-known/tool/detection",
     "well-known/tool/development",
+    "well-known/tool/offensive",
     "well-known/tool/packaging"
   ],
   "filetype_vocab": [
@@ -268,6 +269,7 @@
     "present:well-known/tool",
     "present:well-known/tool/detection",
     "present:well-known/tool/development",
+    "present:well-known/tool/offensive",
     "present:well-known/tool/packaging",
     "maxcrit:metadata",
     "maxcrit:metadata/build",
@@ -315,6 +317,7 @@
     "maxcrit:well-known/tool",
     "maxcrit:well-known/tool/detection",
     "maxcrit:well-known/tool/development",
+    "maxcrit:well-known/tool/offensive",
     "maxcrit:well-known/tool/packaging",
     "agg:max_crit",
     "agg:category_breadth",
@@ -579,7 +582,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 356,
+  "total_features": 358,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

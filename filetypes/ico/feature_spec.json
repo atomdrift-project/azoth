@@ -1,14 +1,13 @@
 {
   "version": 28,
   "abi_version": 20,
-  "feature_layout_hash": "4238b2a9275cd7a38a0e9e51fa2eee2cc2e39da1d24293e9a16080af6d93e8b8",
+  "feature_layout_hash": "356dff23789d9d26a44e6ca0acc343fb04cac844fd42dca67ca0132a57511b63",
   "presence_vocab": [
     "metadata",
     "metadata/encoded-payload",
     "metadata/encoded-payload/base64",
     "metadata/encoded-payload/hex",
     "metadata/file",
-    "metadata/file/extension",
     "metadata/file/format",
     "metadata/format",
     "metadata/format/media",
@@ -102,7 +101,6 @@
     "present:metadata/encoded-payload/base64",
     "present:metadata/encoded-payload/hex",
     "present:metadata/file",
-    "present:metadata/file/extension",
     "present:metadata/file/format",
     "present:metadata/format",
     "present:metadata/format/media",
@@ -116,7 +114,6 @@
     "maxcrit:metadata/encoded-payload/base64",
     "maxcrit:metadata/encoded-payload/hex",
     "maxcrit:metadata/file",
-    "maxcrit:metadata/file/extension",
     "maxcrit:metadata/file/format",
     "maxcrit:metadata/format",
     "maxcrit:metadata/format/media",
@@ -290,7 +287,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 192,
+  "total_features": 190,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",

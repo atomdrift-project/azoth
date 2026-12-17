@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `7z` slice of the locked test partition: 1,159 malware / 138 benign (1,297 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `7z` slice of the locked test partition: 1,159 malware / 139 benign (1,298 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.999603 | 0.996705 | 0.949275 | 90.42% | - |
+| 0.999473 | 0.995953 | 0.945934 | 89.82% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `7z` sl
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.998779 | 0.989631 | 0.949275 | 90.42% | 0.0415 | — |
+| 0.998594 | 0.988489 | 0.945455 | 89.73% | 0.0420 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,7 +35,7 @@ Files matching `7z` are scored by `filegroups/archives`, `filetypes/7z`, `genera
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 7,159 (6,316 mal / 843 ben) |
+| Train rows | 7,176 (6,322 mal / 854 ben) |
 | Feature spec | 20951 features (`accepted_pinned`) |
 | n_estimators | 400 |
 | num_leaves | 96 |

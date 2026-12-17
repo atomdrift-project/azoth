@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `xml` slice of the locked test partition: 331 malware / 58,735 benign (59,066 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `xml` slice of the locked test partition: 332 malware / 58,878 benign (59,210 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.868443 | 0.986793 | 0.737643 | 58.61% | - |
+| 0.860043 | 0.989633 | 0.433962 | 27.71% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `xml` s
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.852972 | 0.985160 | 0.600423 | 42.90% | 0.0079 | — |
+| 0.845300 | 0.987076 | 0.441315 | 28.31% | 0.0078 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -28,15 +28,15 @@ Each curve plots recall at the route's pool-adjusted false-positive-rate level. 
 
 ## Routing
 
-Files matching `xml` are scored by `filegroups/config`, `filetypes/xml`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
+Files matching `xml` are scored by `filegroups/config`, `filetypes/xml`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
 
 ## Training
 
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 351,326 (3,085 mal / 348,241 ben) |
-| Feature spec | 781 features (`route_specific`) |
+| Train rows | 352,223 (3,088 mal / 349,135 ben) |
+| Feature spec | 787 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `vbs` slice of the locked test partition: 1,938 malware / 896 benign (2,834 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `vbs` slice of the locked test partition: 1,940 malware / 903 benign (2,843 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.999555 | 0.999023 | 0.972185 | 94.69% | - |
+| 0.999561 | 0.999030 | 0.969198 | 94.07% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `vbs` s
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.999555 | 0.999010 | 0.972185 | 94.69% | 0.0108 | — |
+| 0.999566 | 0.999019 | 0.969198 | 94.07% | 0.0109 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `vbs` are scored by `filegroups/scripts`, `filetypes/vbs`, `gener
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 16,491 (11,070 mal / 5,421 ben) |
-| Feature spec | 5830 features (`route_specific`) |
+| Train rows | 16,549 (11,084 mal / 5,465 ben) |
+| Feature spec | 5834 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

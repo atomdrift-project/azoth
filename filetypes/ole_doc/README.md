@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `ole_doc` slice of the locked test partition: 10,691 malware / 3,559 benign (14,250 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `ole_doc` slice of the locked test partition: 10,691 malware / 3,826 benign (14,517 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.999921 | 0.999754 | 0.989127 | 97.86% | - |
+| 0.999917 | 0.999757 | 0.988027 | 97.64% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `ole_do
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.999937 | 0.999807 | 0.988601 | 97.76% | 0.0042 | — |
+| 0.999934 | 0.999813 | 0.987404 | 97.52% | 0.0042 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `ole_doc` are scored by `filegroups/documents`, `filetypes/ole_do
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 86,439 (65,845 mal / 20,594 ben) |
-| Feature spec | 39875 features (`route_specific`) |
+| Train rows | 88,009 (65,851 mal / 22,158 ben) |
+| Feature spec | 39886 features (`route_specific`) |
 | n_estimators | 250 |
 | num_leaves | 96 |
 | max_depth | 12 |

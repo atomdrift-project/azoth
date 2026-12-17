@@ -1,7 +1,7 @@
 {
   "schema": "azoth.model_config.v1",
   "route": "filetypes/groovy",
-  "updated_at": "2026-12-16T12:10:32.570082+00:00",
+  "updated_at": "2026-12-17T07:51:01.993806+00:00",
   "train_config": {
     "learner": "azoth",
     "seed": 42,

@@ -6,7 +6,7 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `applescript` slice of the locked test partition: 27 malware / 202 benign (229 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `applescript` slice of the locked test partition: 27 malware / 203 benign (230 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
@@ -35,8 +35,8 @@ Files matching `applescript` are scored by `filegroups/scripts`, `filetypes/appl
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 1,389 (106 mal / 1,283 ben) |
-| Feature spec | 17724 features (`route_specific`) |
+| Train rows | 1,397 (106 mal / 1,291 ben) |
+| Feature spec | 17729 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

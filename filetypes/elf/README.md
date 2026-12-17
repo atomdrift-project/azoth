@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `elf` slice of the locked test partition: 25,646 malware / 173,149 benign (198,795 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `elf` slice of the locked test partition: 25,657 malware / 178,856 benign (204,513 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.999969 | 0.999995 | 0.997870 | 99.57% | - |
+| 0.999942 | 0.999986 | 0.994474 | 98.90% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `elf` s
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.999991 | 0.999999 | 0.997870 | 99.57% | 0.0002 | PR +0.006691 / ROC +0.006699 |
+| 0.999993 | 0.999999 | 0.995006 | 99.01% | 0.0002 | PR +0.006693 / ROC +0.006699 |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `elf` are scored by `filegroups/native`, `filetypes/elf`, `genera
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 1,198,958 (156,290 mal / 1,042,668 ben) |
-| Feature spec | 39618 features (`route_specific`) |
+| Train rows | 1,234,013 (156,347 mal / 1,077,666 ben) |
+| Feature spec | 39976 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `github_actions` slice of the locked test partition: 20 malware / 55,064 benign (55,084 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `github_actions` slice of the locked test partition: 20 malware / 55,850 benign (55,870 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.699504 | 0.999602 | 0.095238 | 5.00% | - |
+| 0.806080 | 0.996205 | 0.181818 | 10.00% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `github
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.091546 | 0.998198 | 0.000000 | 0.00% | 0.0036 | — |
+| 0.166061 | 0.999085 | 0.000000 | 0.00% | 0.0023 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `github_actions` are scored by `filegroups/config`, `filetypes/gi
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 331,892 (116 mal / 331,776 ben) |
-| Feature spec | 17808 features (`route_specific`) |
+| Train rows | 336,446 (116 mal / 336,330 ben) |
+| Feature spec | 18063 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

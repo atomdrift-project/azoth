@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `dex` slice of the locked test partition: 86 malware / 123 benign (209 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `dex` slice of the locked test partition: 87 malware / 128 benign (215 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.999601 | 0.999716 | 0.988506 | 100.00% | - |
+| 0.999480 | 0.999641 | 0.982857 | 98.85% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `dex` s
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.999601 | 0.999716 | 0.988506 | 100.00% | 0.0061 | — |
+| 0.999480 | 0.999641 | 0.982857 | 98.85% | 0.0088 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,7 +35,7 @@ Files matching `dex` are scored by `filegroups/bytecode`, `filetypes/dex`, `gene
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 1,083 (445 mal / 638 ben) |
+| Train rows | 1,119 (447 mal / 672 ben) |
 | Feature spec | 6638 features (`accepted_pinned`) |
 | n_estimators | 400 |
 | num_leaves | 32 |

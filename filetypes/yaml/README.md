@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `yaml` slice of the locked test partition: 20 malware / 40,242 benign (40,262 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `yaml` slice of the locked test partition: 19 malware / 44,796 benign (44,815 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.773820 | 0.973684 | 0.687500 | 55.00% | - |
+| 0.760996 | 0.970528 | 0.709677 | 57.89% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `yaml` 
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.771290 | 0.918477 | 0.687500 | 55.00% | 0.0003 | — |
+| 0.754100 | 0.915120 | 0.709677 | 57.89% | 0.0002 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,7 +35,7 @@ Files matching `yaml` are scored by `filegroups/config`, `filetypes/yaml`, `gene
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 240,462 (59 mal / 240,403 ben) |
+| Train rows | 268,071 (59 mal / 268,012 ben) |
 | Feature spec | 3040 features (`accepted_pinned`) |
 | n_estimators | 250 |
 | num_leaves | 32 |

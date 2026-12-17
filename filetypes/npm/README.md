@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `npm` slice of the locked test partition: 3,909 malware / 162,305 benign (166,214 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `npm` slice of the locked test partition: 3,972 malware / 162,825 benign (166,797 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.978313 | 0.997936 | 0.851656 | 74.32% | - |
+| 0.979960 | 0.997906 | 0.851236 | 74.12% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `npm` s
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.978616 | 0.997771 | 0.747918 | 59.73% | 0.0032 | — |
+| 0.979498 | 0.997745 | 0.818033 | 69.21% | 0.0033 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -28,14 +28,14 @@ Each curve plots recall at the route's pool-adjusted false-positive-rate level. 
 
 ## Routing
 
-Files matching `npm` are scored by `filetypes/npm`, `general`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
+Files matching `npm` are scored by `filegroups/archives`, `filetypes/npm`. The ensemble's decisions apply the saved routing policy, including every level at or below the requested level. Ranking metrics use the signed distance from that policy's decision boundary. See [`route_policies.md`](../../route_policies.md).
 
 ## Training
 
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 998,293 (24,064 mal / 974,229 ben) |
+| Train rows | 1,001,595 (24,399 mal / 977,196 ben) |
 | Feature spec | 31846 features (`accepted_pinned`) |
 | n_estimators | 800 |
 | num_leaves | 96 |

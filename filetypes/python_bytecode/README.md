@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `python_bytecode` slice of the locked test partition: 208 malware / 155,249 benign (155,457 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `python_bytecode` slice of the locked test partition: 220 malware / 162,938 benign (163,158 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.956936 | 0.998740 | 0.876344 | 78.37% | - |
+| 0.968237 | 0.999173 | 0.897756 | 81.82% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `python
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.897467 | 0.998541 | 0.851648 | 74.52% | 0.0002 | — |
+| 0.965674 | 0.995840 | 0.900498 | 82.27% | 0.0002 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `python_bytecode` are scored by `filegroups/bytecode`, `filetypes
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 935,472 (1,116 mal / 934,356 ben) |
-| Feature spec | 17147 features (`route_specific`) |
+| Train rows | 982,555 (1,172 mal / 981,383 ben) |
+| Feature spec | 17927 features (`route_specific`) |
 | n_estimators | 250 |
 | num_leaves | 96 |
 | max_depth | 12 |

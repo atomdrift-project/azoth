@@ -6,7 +6,7 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Performance
 
-Training-time benchmark only (no test-partition rows for `machine_code`). ROC 0.988676, PR 0.998940, F1 0.9909 on 1,413 rows (1,303 mal / 110 ben).
+Training-time benchmark only (no test-partition rows for `machine_code`). ROC 0.991029, PR 0.999186, F1 0.9916 on 1,416 rows (1,305 mal / 111 ben).
 
 ## Routing
 
@@ -17,8 +17,8 @@ Files matching `machine_code` are scored by none. The ensemble's decisions apply
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 5,950 (5,287 mal / 663 ben) |
-| Feature spec | 9207 features (`route_specific`) |
+| Train rows | 5,970 (5,305 mal / 665 ben) |
+| Feature spec | 9247 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 15 |
 | max_depth | 6 |

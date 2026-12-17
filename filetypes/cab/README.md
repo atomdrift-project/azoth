@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `cab` slice of the locked test partition: 170 malware / 52 benign (222 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `cab` slice of the locked test partition: 170 malware / 54 benign (224 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 1.000000 | 1.000000 | 0.181818 | 10.00% | - |
+| 0.999791 | 0.999346 | 0.181818 | 10.00% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `cab` s
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 1.000000 | 1.000000 | 0.000000 | 0.00% | 0.0082 | — |
+| 0.999931 | 0.999782 | 0.000000 | 0.00% | 0.0095 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,7 +35,7 @@ Files matching `cab` are scored by `filegroups/archives`, `filetypes/cab`, `gene
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 1,241 (976 mal / 265 ben) |
+| Train rows | 1,249 (978 mal / 271 ben) |
 | Feature spec | 19201 features (`accepted_pinned`) |
 | n_estimators | 400 |
 | num_leaves | 15 |

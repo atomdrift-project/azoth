@@ -6,7 +6,7 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `bmp` slice of the locked test partition: 11 malware / 115 benign (126 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `bmp` slice of the locked test partition: 11 malware / 116 benign (127 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
@@ -35,8 +35,8 @@ Files matching `bmp` are scored by `filegroups/images`, `filetypes/bmp`, `genera
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 744 (69 mal / 675 ben) |
-| Feature spec | 199 features (`route_specific`) |
+| Train rows | 753 (69 mal / 684 ben) |
+| Feature spec | 201 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

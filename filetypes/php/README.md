@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `php` slice of the locked test partition: 734 malware / 226,695 benign (227,429 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `php` slice of the locked test partition: 737 malware / 267,124 benign (267,861 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.976667 | 0.999886 | 0.883827 | 79.29% | - |
+| 0.982130 | 0.999932 | 0.878234 | 78.29% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `php` s
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.684887 | 0.991545 | 0.010840 | 0.54% | 0.0024 | — |
+| 0.938062 | 0.994781 | 0.032043 | 1.63% | 0.0014 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `php` are scored by `filegroups/scripts`, `general`. The ensemble
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 1,363,037 (4,382 mal / 1,358,655 ben) |
-| Feature spec | 1438 features (`route_specific`) |
+| Train rows | 1,605,327 (4,383 mal / 1,600,944 ben) |
+| Feature spec | 1440 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

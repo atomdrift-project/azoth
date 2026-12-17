@@ -6,7 +6,7 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Performance
 
-Training-time benchmark only (no test-partition rows for `audio`). ROC 1.000000, PR 1.000000, F1 1.0000 on 2,381 rows (19 mal / 2,362 ben).
+Training-time benchmark only (no test-partition rows for `audio`). ROC 0.994040, PR 0.953279, F1 0.9744 on 2,411 rows (20 mal / 2,391 ben).
 
 ## Routing
 
@@ -17,7 +17,7 @@ Files matching `audio` are scored by none. The ensemble's decisions apply the sa
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 14,029 (107 mal / 13,922 ben) |
+| Train rows | 14,216 (107 mal / 14,109 ben) |
 | Feature spec | 247 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |

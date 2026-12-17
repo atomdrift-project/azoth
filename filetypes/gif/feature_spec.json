@@ -1,7 +1,7 @@
 {
   "version": 28,
   "abi_version": 20,
-  "feature_layout_hash": "f9fd9c687566f45d35ccb49c7f110b6ba87775ec098cd864e2b60c997a6b5bfd",
+  "feature_layout_hash": "11e7b18cd08570c3cce0cd0419660ae04bcf6cf3d00b6187665a4bc6c6130a07",
   "presence_vocab": [
     "metadata",
     "metadata/encoded-payload",
@@ -56,6 +56,8 @@
     "objectives/anti-static/obfuscation/payload/container + third_party/SigBase/SUSP/GIF/Anomalies"
   ],
   "ghost_vocab": [
+    "metadata/format",
+    "metadata/format/media",
     "metadata/package",
     "metadata/package/files",
     "metadata/package/testing"
@@ -79,10 +81,12 @@
     "file_entropy",
     "file_size",
     "file_size_bytes",
+    "media_freeform_max_token_bytes",
     "media_gap_bytes",
     "media_stowaway_bytes",
     "media_stowaway_entropy",
-    "media_trailing_bytes"
+    "media_trailing_bytes",
+    "media_trailing_max_token_bytes"
   ],
   "crit_unigram_vocab": [],
   "crit_bigram_vocab": [
@@ -335,10 +339,12 @@
     "metrics:file_entropy",
     "metrics:file_size",
     "metrics:file_size_bytes",
+    "metrics:media_freeform_max_token_bytes",
     "metrics:media_gap_bytes",
     "metrics:media_stowaway_bytes",
     "metrics:media_stowaway_entropy",
     "metrics:media_trailing_bytes",
+    "metrics:media_trailing_max_token_bytes",
     "filetype:gif",
     "struct:tiny_executable",
     "struct:zero_findings",
@@ -438,6 +444,8 @@
     "tierbi:s:micro-behaviors + s:micro-behaviors/data",
     "tierbi:s:micro-behaviors + s:micro-behaviors/data/embedded",
     "tierbi:s:micro-behaviors/data + s:micro-behaviors/data/embedded",
+    "ghost:metadata/format",
+    "ghost:metadata/format/media",
     "ghost:metadata/package",
     "ghost:metadata/package/files",
     "ghost:metadata/package/testing",
@@ -485,7 +493,7 @@
     "missing:pe*metadata/binary/symbols",
     "missing:pe*metadata/binary/linking"
   ],
-  "total_features": 299,
+  "total_features": 303,
   "standardized": false,
   "metric_transforms": {
     "binary_overall_entropy": "identity",
@@ -510,10 +518,12 @@
     "file_entropy": "identity",
     "file_size": "log1p_abs",
     "file_size_bytes": "log1p_abs",
+    "media_freeform_max_token_bytes": "log1p_abs",
     "media_gap_bytes": "log1p_abs",
     "media_stowaway_bytes": "log1p_abs",
     "media_stowaway_entropy": "identity",
-    "media_trailing_bytes": "log1p_abs"
+    "media_trailing_bytes": "log1p_abs",
+    "media_trailing_max_token_bytes": "log1p_abs"
   },
   "metric_getters": [],
   "metric_reference_year": 0,

@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `jsp` s
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 1.000000 | 1.000000 | 0.000000 | 0.00% | 0.0094 | — |
+| 1.000000 | 1.000000 | 0.000000 | 0.00% | 0.0049 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `jsp` are scored by `filegroups/scripts`, `general`. The ensemble
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 503 (265 mal / 238 ben) |
-| Feature spec | 7200 features (`route_specific`) |
+| Train rows | 508 (266 mal / 242 ben) |
+| Feature spec | 7223 features (`route_specific`) |
 | n_estimators | 400 |
 | num_leaves | 96 |
 | max_depth | 12 |

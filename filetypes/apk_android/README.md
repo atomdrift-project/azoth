@@ -6,11 +6,11 @@ False-positive-rate levels use the [shared pool-adjusted FP allowance](https://g
 
 ## Ensemble Performance
 
-Routed ensemble (general + filegroup + filetype where applicable) on the `apk_android` slice of the locked test partition: 849 malware / 225 benign (1,074 rows).
+Routed ensemble (general + filegroup + filetype where applicable) on the `apk_android` slice of the locked test partition: 851 malware / 225 benign (1,076 rows).
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier |
 |---:|---:|---:|---:|---:|
-| 0.994996 | 0.985101 | 0.818308 | 69.49% | - |
+| 0.995548 | 0.985776 | 0.800562 | 66.98% | - |
 
 ## Specialist Performance
 
@@ -18,7 +18,7 @@ Routed ensemble (general + filegroup + filetype where applicable) on the `apk_an
 
 | PR AUC | ROC AUC | F1 | Recall @ FPR500 | Brier | Δ vs EMBER 2024 |
 |---:|---:|---:|---:|---:|---:|
-| 0.995651 | 0.987517 | 0.818308 | 69.49% | 0.0192 | — |
+| 0.996316 | 0.988594 | 0.800562 | 66.98% | 0.0193 | — |
 
 ## Recall by false-positive-rate level (pool-adjusted)
 
@@ -35,8 +35,8 @@ Files matching `apk_android` are scored by `filegroups/archives`, `filetypes/apk
 | Parameter | Value |
 |---|---:|
 | Algorithm | LightGBM binary classifier |
-| Train rows | 6,203 (4,963 mal / 1,240 ben) |
-| Feature spec | 35845 features (`route_specific`) |
+| Train rows | 6,223 (4,970 mal / 1,253 ben) |
+| Feature spec | 36017 features (`route_specific`) |
 | n_estimators | 250 |
 | num_leaves | 96 |
 | max_depth | 12 |
